@@ -2,7 +2,7 @@ import {
   getWritingPost,
   getWritingPosts,
   type WritingPostMeta,
-} from "@/lib/content/writing";
+} from "@/data/registry/writing";
 
 export type BlogPostMeta = WritingPostMeta;
 

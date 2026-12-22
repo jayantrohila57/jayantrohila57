@@ -24,7 +24,6 @@ import {
 import {
   type ComposerEditorController,
   type ComposerItemValue,
-  type ComposerQuery,
   type ComposerValue,
   type UseComposerEditorOptions,
   useComposerEditor,
@@ -437,7 +436,7 @@ function useComposerInputLayout() {
           scroll.style.setProperty(property, value);
         }
       }
-      if (!frame || frame.dataset.layout !== "adaptive" || !controls.size) {
+      if (frame?.dataset.layout !== "adaptive" || !controls.size) {
         frame?.removeAttribute("data-multiline");
         return;
       }

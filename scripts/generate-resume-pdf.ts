@@ -1,7 +1,7 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
-import { resumeData } from "../src/lib/resume-data";
+import { resumeData } from "../src/data/registry/resume-data";
 
 const PAGE_WIDTH = 612;
 const PAGE_HEIGHT = 792;

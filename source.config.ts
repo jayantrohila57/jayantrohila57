@@ -4,11 +4,13 @@ import {
   updatesFrontmatterSchema,
   workFrontmatterSchema,
   writingFrontmatterSchema,
-} from "./content/frontmatter-schemas";
+} from "./src/data/registry/content/frontmatter-schemas";
+
+import { REGISTRY_CONTENT_ROOT } from "./src/data/registry/paths";
 
 export const writing = defineCollections({
   type: "doc",
-  dir: "content/writing",
+  dir: `${REGISTRY_CONTENT_ROOT}/writing`,
   schema: writingFrontmatterSchema,
   postprocess: {
     includeProcessedMarkdown: true,
@@ -17,19 +19,19 @@ export const writing = defineCollections({
 
 export const updates = defineCollections({
   type: "doc",
-  dir: "content/updates",
+  dir: `${REGISTRY_CONTENT_ROOT}/updates`,
   schema: updatesFrontmatterSchema,
 });
 
 export const work = defineCollections({
   type: "doc",
-  dir: "content/work",
+  dir: `${REGISTRY_CONTENT_ROOT}/work`,
   schema: workFrontmatterSchema,
 });
 
 export const stack = defineCollections({
   type: "doc",
-  dir: "content/stack",
+  dir: `${REGISTRY_CONTENT_ROOT}/stack`,
   schema: stackFrontmatterSchema,
 });
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import { getAbsoluteUrl, siteConfig } from "@/data/registry/site";
 import { getGoogleSiteVerification } from "@/lib/google-site-verification";
 import { toMetaDescription } from "@/lib/meta-description";
-import { getAbsoluteUrl, siteConfig } from "./site";
 
 const ogImageUrl = `${siteConfig.siteUrl}/api/image?type=og`;
 const twitterImageUrl = `${siteConfig.siteUrl}/api/image?type=twitter`;

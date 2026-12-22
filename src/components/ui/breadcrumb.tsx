@@ -19,7 +19,7 @@ export function BreadcrumbList({
   return (
     <ol
       className={cn(
-        "wrap-break-word flex flex-wrap items-center gap-1.5 text-muted-foreground text-sm sm:gap-2.5",
+        "wrap-break-word flex flex-wrap items-center gap-1.5 text-muted-foreground text-xs/relaxed",
         className,
       )}
       data-slot="breadcrumb-list"
@@ -34,7 +34,7 @@ export function BreadcrumbItem({
 }: React.ComponentProps<"li">): React.ReactElement {
   return (
     <li
-      className={cn("inline-flex items-center gap-1.5", className)}
+      className={cn("inline-flex items-center gap-1", className)}
       data-slot="breadcrumb-item"
       {...props}
     />
@@ -80,7 +80,7 @@ export function BreadcrumbSeparator({
   return (
     <li
       aria-hidden="true"
-      className={cn("opacity-80 [&>svg]:size-4", className)}
+      className={cn("opacity-80 [&>svg]:size-3.5", className)}
       data-slot="breadcrumb-separator"
       role="presentation"
       {...props}
@@ -97,12 +97,15 @@ export function BreadcrumbEllipsis({
   return (
     <span
       aria-hidden="true"
-      className={className}
+      className={cn(
+        "inline-flex size-4 items-center justify-center",
+        className,
+      )}
       data-slot="breadcrumb-ellipsis"
       role="presentation"
       {...props}
     >
-      <MoreHorizontal className="size-4" />
+      <MoreHorizontal className="size-3.5" />
       <span className="sr-only">More</span>
     </span>
   );

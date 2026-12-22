@@ -8,8 +8,8 @@ import {
   MoreHorizontalIcon,
 } from "lucide-react";
 import type * as React from "react";
-import { cn } from "@/lib/utils";
 import { type Button, buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 export function Pagination({
   className,
@@ -31,7 +31,7 @@ export function PaginationContent({
 }: React.ComponentProps<"ul">): React.ReactElement {
   return (
     <ul
-      className={cn("flex flex-row items-center gap-1", className)}
+      className={cn("flex flex-row items-center gap-0.5", className)}
       data-slot="pagination-content"
       {...props}
     />
@@ -85,11 +85,11 @@ export function PaginationPrevious({
   return (
     <PaginationLink
       aria-label="Go to previous page"
-      className={cn("max-sm:aspect-square max-sm:p-0", className)}
+      className={cn("ps-2! max-sm:aspect-square max-sm:px-0!", className)}
       size="default"
       {...props}
     >
-      <ChevronLeftIcon className="sm:-ms-1 rtl:rotate-180" />
+      <ChevronLeftIcon className="rtl:rotate-180" />
       <span className="max-sm:hidden">Previous</span>
     </PaginationLink>
   );
@@ -102,12 +102,12 @@ export function PaginationNext({
   return (
     <PaginationLink
       aria-label="Go to next page"
-      className={cn("max-sm:aspect-square max-sm:p-0", className)}
+      className={cn("pe-2! max-sm:aspect-square max-sm:px-0!", className)}
       size="default"
       {...props}
     >
       <span className="max-sm:hidden">Next</span>
-      <ChevronRightIcon className="sm:-me-1 rtl:rotate-180" />
+      <ChevronRightIcon className="rtl:rotate-180" />
     </PaginationLink>
   );
 }
@@ -119,11 +119,11 @@ export function PaginationEllipsis({
   return (
     <span
       aria-hidden
-      className={cn("flex min-w-7 justify-center", className)}
+      className={cn("flex size-7 items-center justify-center", className)}
       data-slot="pagination-ellipsis"
       {...props}
     >
-      <MoreHorizontalIcon className="size-5 sm:size-4" />
+      <MoreHorizontalIcon className="size-3.5" />
       <span className="sr-only">More pages</span>
     </span>
   );

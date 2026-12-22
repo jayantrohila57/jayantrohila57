@@ -1,6 +1,7 @@
-import { elsewhereLinks, getAbsoluteUrl, siteConfig } from "@/config/site";
-import type { PortfolioProject } from "@/data/portfolio";
-import { getProjectOgImage } from "@/lib/project-media";
+import { publicDirectory } from "@/data/registry/navigation-registry";
+import type { PortfolioProject } from "@/data/registry/portfolio";
+import { getProjectOgImage } from "@/data/registry/project-media";
+import { getAbsoluteUrl, siteConfig } from "@/data/registry/site";
 
 function generateStructuredData(type: string, data: Record<string, unknown>) {
   return JSON.stringify({
@@ -24,7 +25,11 @@ export function personStructuredData() {
       addressLocality: "Noida",
       addressCountry: "IN",
     },
-    sameAs: elsewhereLinks.map((link) => link.href),
+    sameAs: publicDirectory
+      .filter((link) =>
+        ["GitHub", "LinkedIn", "HackerRank"].includes(link.label),
+      )
+      .map((link) => link.href),
     worksFor: {
       "@type": "Organization",
       name: siteConfig.author.employer,

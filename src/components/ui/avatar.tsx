@@ -14,7 +14,7 @@ export function Avatar({
   return (
     <AvatarPrimitive.Root
       className={cn(
-        "relative isolate inline-flex size-(--avatar-size,--spacing(8)) shrink-0 select-none items-center justify-center overflow-hidden rounded-full align-middle font-medium text-[calc(var(--avatar-size,--spacing(8))*0.375)]/none",
+        "relative isolate inline-flex size-(--avatar-size,--spacing(8)) shrink-0 select-none items-center justify-center overflow-hidden rounded-full align-middle font-medium text-[calc(var(--avatar-size,--spacing(8))*0.4375)]/none",
         className,
       )}
       data-slot="avatar"
@@ -71,7 +71,7 @@ export function AvatarGroup({
         "flex w-fit items-center",
         "[--avatar-group-size:var(--avatar-size,--spacing(8))]",
         "[--avatar-group-gap:var(--avatar-gap,calc(var(--avatar-group-size)/16))]",
-        "[--avatar-group-overlap:var(--avatar-overlap,calc(var(--avatar-group-size)*0.3))]",
+        "[--avatar-group-overlap:var(--avatar-overlap,calc(var(--avatar-group-size)*0.25))]",
         "[--avatar-group-cut-end:calc(var(--avatar-group-size)*1.5-var(--avatar-group-overlap))]",
         "[--avatar-group-cut-radius:calc(var(--avatar-group-size)/2+var(--avatar-group-gap))]",
         "[--avatar-group-cut-start:calc(var(--avatar-group-overlap)-var(--avatar-group-size)/2)]",
@@ -106,7 +106,7 @@ export function AvatarGroupCount({
 }: AvatarPrimitive.Root.Props): React.ReactElement {
   return (
     <Avatar
-      className={cn("text-muted-foreground", className)}
+      className={cn("text-muted-foreground text-xs/relaxed", className)}
       data-slot="avatar-group-count"
       {...props}
     >

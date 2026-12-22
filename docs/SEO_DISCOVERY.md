@@ -15,7 +15,7 @@ Ported from pre-rebuild production eras (#26–#29 Fumadocs portfolio shell and 
 | Robots | `src/app/robots.ts` | Allow public site; disallow `/api/`, `/playground/`, legacy `/private/`, `/admin/` |
 | JSON-LD | `src/components/json-ld.tsx`, `src/lib/structured-data.ts` | `Person`, `WebSite`, `ProfilePage` — job title **Product Engineer (Consultant) · aiQmen**, employer, sameAs (incl. work GitHub), no fake metrics |
 | PWA manifest | `src/app/manifest.ts` | `standalone`, theme/background colors, icons + screenshots via `/api/image` |
-| Viewport / theme | `src/config/site.ts` `baseViewport` | `theme-color`, dark `colorScheme` |
+| Viewport / theme | `src/data/registry/site.ts` `baseViewport` | `theme-color`, dark `colorScheme` |
 | MS tiles | `public/browserconfig.xml` | Tile logo + `#0b0d0f` |
 | Analytics | `src/app/layout.tsx` | **Google Analytics only** when `NEXT_PUBLIC_GA_ID` starts with `G-`; no placeholder IDs; no GTM unless a separate env is added later |
 | Vercel Analytics | `@vercel/analytics` | Unchanged |

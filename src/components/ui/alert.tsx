@@ -3,7 +3,7 @@ import type * as React from "react";
 import { cn } from "@/lib/utils";
 
 const alertVariants = cva(
-  "relative grid w-full items-start gap-x-2 gap-y-0.5 rounded-xl border px-3.5 py-3 text-card-foreground text-sm has-[>svg]:has-data-[slot=alert-action]:grid-cols-[calc(var(--spacing)*4)_1fr_auto] has-[>svg]:grid-cols-[calc(var(--spacing)*4)_1fr] has-data-[slot=alert-action]:grid-cols-[1fr_auto] has-[>svg]:gap-x-2 [&>svg]:h-lh [&>svg]:w-4",
+  "relative grid w-full items-start gap-x-1.5 gap-y-0.5 rounded-lg border px-2 py-1.5 text-card-foreground text-xs/relaxed has-[>svg]:has-data-[slot=alert-action]:grid-cols-[calc(var(--spacing)*3.5)_1fr_auto] has-[>svg]:grid-cols-[calc(var(--spacing)*3.5)_1fr] has-data-[slot=alert-action]:grid-cols-[1fr_auto] has-[>svg]:gap-x-1.5 [&>svg]:translate-y-0.5 [&>svg]:size-3.5",
   {
     defaultVariants: {
       variant: "default",
@@ -58,7 +58,7 @@ export function AlertDescription({
   return (
     <div
       className={cn(
-        "flex flex-col gap-2.5 text-muted-foreground [svg~&]:col-start-2",
+        "flex flex-col gap-1.5 text-muted-foreground [svg~&]:col-start-2",
         className,
       )}
       data-slot="alert-description"

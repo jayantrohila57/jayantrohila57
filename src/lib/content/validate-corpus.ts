@@ -3,18 +3,20 @@ import path from "node:path";
 import yaml from "js-yaml";
 import type { z } from "zod";
 import {
+  assertKnownProject,
+  assertKnownStackSlugs,
+  assertNoDenylist,
+} from "@/data/registry/content/content-validation";
+import {
   stackFrontmatterSchema,
   updatesFrontmatterSchema,
   workFrontmatterSchema,
   writingFrontmatterSchema,
-} from "../../../content/frontmatter-schemas";
-import {
-  assertKnownProject,
-  assertKnownStackSlugs,
-  assertNoDenylist,
-} from "../../../content/content-validation";
+} from "@/data/registry/content/frontmatter-schemas";
 
-const CONTENT_ROOT = path.join(process.cwd(), "content");
+import { REGISTRY_CONTENT_ROOT } from "@/data/registry/paths";
+
+const CONTENT_ROOT = path.join(process.cwd(), REGISTRY_CONTENT_ROOT);
 
 const COLLECTIONS = [
   { name: "writing", dir: "writing", schema: writingFrontmatterSchema },
@@ -40,7 +42,7 @@ function readMdxFile(filePath: string): string {
   return fs.readFileSync(filePath, "utf8");
 }
 
-function slugFromFilePath(collectionDir: string, filePath: string): string {
+function slugFromFilePath(_collectionDir: string, filePath: string): string {
   const base = path.basename(filePath);
   return base.replace(/\.mdx?$/i, "");
 }

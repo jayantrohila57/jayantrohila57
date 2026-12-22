@@ -11,7 +11,7 @@ export function Meter({
 }: MeterPrimitive.Root.Props): React.ReactElement {
   return (
     <MeterPrimitive.Root
-      className={cn("flex w-full flex-col gap-2", className)}
+      className={cn("flex w-full flex-col gap-3", className)}
       {...props}
     >
       {children ? (
@@ -31,7 +31,7 @@ export function MeterLabel({
 }: MeterPrimitive.Label.Props): React.ReactElement {
   return (
     <MeterPrimitive.Label
-      className={cn("font-medium text-foreground text-sm", className)}
+      className={cn("font-medium text-foreground text-xs/relaxed", className)}
       data-slot="meter-label"
       {...props}
     />
@@ -44,7 +44,10 @@ export function MeterTrack({
 }: MeterPrimitive.Track.Props): React.ReactElement {
   return (
     <MeterPrimitive.Track
-      className={cn("block h-2 w-full overflow-hidden bg-input", className)}
+      className={cn(
+        "block h-1 w-full overflow-hidden rounded-md bg-input",
+        className,
+      )}
       data-slot="meter-track"
       {...props}
     />
@@ -70,7 +73,7 @@ export function MeterValue({
 }: MeterPrimitive.Value.Props): React.ReactElement {
   return (
     <MeterPrimitive.Value
-      className={cn("text-foreground text-sm tabular-nums", className)}
+      className={cn("text-foreground text-xs/relaxed tabular-nums", className)}
       data-slot="meter-value"
       {...props}
     />
