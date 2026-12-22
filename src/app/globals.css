@@ -279,3 +279,44 @@
     font-family: var(--font-mono);
   }
 }
+
+/* Keep Shiki's two token palettes synchronized with the site theme.
+   CSS counters are purely visual: copying code never includes line numbers. */
+.article-code pre,
+.article-code pre span {
+  color: var(--shiki-light, inherit);
+}
+.article-code pre {
+  counter-reset: code-line;
+  white-space: pre;
+}
+.dark .article-code pre,
+.dark .article-code pre span {
+  color: var(--shiki-dark, inherit);
+}
+
+.article-code pre .line {
+  counter-increment: code-line;
+}
+.article-code pre .line::before {
+  content: counter(code-line);
+  display: inline-block;
+  width: 2.75rem;
+  margin-inline-end: 0.75rem;
+  padding-inline-end: 0.6rem;
+  color: var(--muted-foreground);
+  border-inline-end: 1px solid var(--border);
+  text-align: end;
+  user-select: none;
+}
+.article-code[data-wrap="true"] pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.article-prose :not(pre) > code:not(.shiki):not([class*="language-"]) {
+  border-radius: 0.25rem;
+  background: var(--muted);
+  padding: 0.1em 0.3em;
+  font-size: 0.875em;
+}

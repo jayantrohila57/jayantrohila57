@@ -7,6 +7,8 @@ export const publicIdentity = {
   location: "Noida, India",
   siteUrl: "https://jayantrohila.com",
   contactEmail: "jrohila55@gmail.com",
+  contactPhone: "+917500310305",
+  contactPhoneDisplay: "+91 75003 10305",
   social: {
     github: "https://github.com/jayantrohila57",
     linkedin: "https://www.linkedin.com/in/jayant-rohila/",

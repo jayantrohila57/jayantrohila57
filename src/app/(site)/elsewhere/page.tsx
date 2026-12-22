@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { DirectoryLinks } from "@/components/site/directory-links";
 import { PageFrame } from "@/components/site/page-frame";
 import { identityPageTitle } from "@/data/registry/identity";
-import { linkCategories } from "@/data/registry/link-categories";
+import { directoryLinkCategories } from "@/data/registry/link-categories";
 import { publicDirectory } from "@/data/registry/navigation-registry";
 import { pageRegistry } from "@/data/registry/pages";
 
@@ -31,7 +31,7 @@ export default function ElsewherePage() {
               {page.categoryCountLabel}
             </dt>
             <dd className="mt-0.5 text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">
-              {linkCategories.length}
+              {directoryLinkCategories.length}
             </dd>
           </div>
         </dl>

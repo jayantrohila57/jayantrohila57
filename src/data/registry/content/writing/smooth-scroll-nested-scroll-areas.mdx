@@ -9,6 +9,11 @@ tags:
   - lenis
   - ux
   - nextjs
+references:
+  - label: "Lenis source and scroll prevention options"
+    href: "https://github.com/darkroomengineering/lenis"
+  - label: "Original portfolio scroll conventions"
+    href: "https://github.com/jayantrohila57/jayantrohila57/blob/b30491cbc27fea438a67629d8b242ba4255d0d31/docs/LENIS.md"
 ---
 
 I run Lenis on this portfolio for smooth in-page scrolling. It works
@@ -44,7 +49,7 @@ I run Lenis on this portfolio for smooth in-page scrolling. It works
       
 
       
-```
+```tsx title="lenis-init.tsx"
 // src/components/lenis-init.tsx (excerpt)
 const lenis = new Lenis({
   smoothWheel: true,
@@ -81,7 +86,7 @@ const lenis = new Lenis({
       
 
       
-```
+```ts title="lenis-prevent.ts"
 // src/lib/lenis-prevent.ts (excerpt)
 export function shouldLenisPreventScroll(node: HTMLElement): boolean {
   if (node.hasAttribute("data-lenis-prevent")) return true;
@@ -135,7 +140,7 @@ export function shouldLenisPreventScroll(node: HTMLElement): boolean {
       
 
       
-```
+```tsx title="Nested scroll examples"
 <Command.List
   className="lenis-prevent max-h-80 overflow-y-auto p-2"
   data-lenis-prevent=""

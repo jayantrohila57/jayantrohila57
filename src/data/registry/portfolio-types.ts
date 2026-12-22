@@ -1,5 +1,5 @@
 import type { WorkEngagement } from "@/data/registry/work-engagement";
-import type { ProjectCaseStudy } from "./types";
+import type { ProjectCaseStudy, ProjectReference } from "./types";
 
 export type ProjectVisualType =
   | "dashboard"
@@ -34,6 +34,7 @@ export type PortfolioProject = {
   links: { live?: string; github?: string };
   sections: ProjectSection[];
   caseStudy?: ProjectCaseStudy;
+  references?: ProjectReference[];
   ogTitle?: string;
   ogDescription?: string;
   /** Sort key from content layer (not shown in UI). */

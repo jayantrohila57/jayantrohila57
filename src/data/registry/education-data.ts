@@ -69,6 +69,18 @@ export const educationRecords: readonly EducationRecord[] = [
   },
   {
     kind: "certification",
+    credential: "Build Collaborative Multi-Agent Systems with ADK & MCP",
+    institution: "Google",
+    issuer: "google",
+    period: "Oct 25, 2026",
+    issuedOn: "2026-10-25",
+    credentialType: "skill-badge",
+    summary:
+      "A hands-on badge for building collaborative multi-agent systems with the Agent Development Kit and Model Context Protocol.",
+    href: "https://www.skills.google/public_profiles/a8886ac2-1d1f-426e-b8cc-4ef6e759a59a/badges/29101224",
+  },
+  {
+    kind: "certification",
     credential: "Create Your First Gemini Enterprise Application",
     institution: "Google",
     issuer: "google",

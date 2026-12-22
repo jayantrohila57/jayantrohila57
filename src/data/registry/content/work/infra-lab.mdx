@@ -4,26 +4,59 @@ summary: A modular Docker Compose starting point for repeatable local infrastruc
 repo: https://github.com/jayantrohila57/infra-lab
 years: '2026'
 role: Independent developer
-stack: [Docker Compose, Bash, GitHub Actions]
+stack:
+  - Docker Compose
+  - Bash
+  - GitHub Actions
 featured: false
 order: 8
 eyebrow: Infrastructure lab
 description: Shared networking, environment naming, and operational scripts without a bundled application.
 status: Open source · Local template
-categories: [Infrastructure labs]
+categories:
+  - Infrastructure labs
 workEngagement: personal
 visualType: architecture
-sections:
-  - id: design
-    title: Template design
-    body:
-      - Services live in optional Compose fragments. The repository provides shared networking and project naming so experiments can add just the services they need.
-  - id: operations
-    title: Operations
-    body:
-      - Scripts cover deployment, status, health checks, backups, and restores. Restores verify the archive and take a safety snapshot before replacing local data.
-  - id: scope
-    title: What is included
-    body:
-      - This is a template, not a hosted service. It does not ship an application or a cloud emulator, and local runtime data stays out of Git.
+caseStudy:
+  atGlance:
+    role: Independent infrastructure template developer
+    duration: '2026'
+    team: Independent project
+    stack: Docker Compose · Bash · GitHub Actions
+  problem: >-
+    Local infrastructure experiments repeat Compose plumbing and often leave data recovery,
+    environment identity and operations undocumented.
+  contribution: >-
+    Created reusable Compose foundations: optional service fragments, shared network,
+    project/environment naming and operational scripts.
+  architecture:
+    - label: Environment identity
+      description: Project/environment variables namespace stack resources.
+    - label: Compose includes
+      description: Optional service fragments share the local network.
+    - label: Persistent state
+      description: Runtime data and backup archives remain outside Git.
+    - label: Operations
+      description: Locked deploy, health, backup and restore procedures.
+  features:
+    - Composable service fragments and shared network.
+    - Environment presets and predictable resource naming.
+    - Deploy, stop, status and health runner.
+    - Checksum-verified backup and restoration with rollback.
+  decisions:
+    - Avoid shipping a mandatory application or fixed services.
+    - Use Compose resource namespacing rather than fixed container names.
+    - Serialize backup and restore; stop relevant data-holding services before archiving.
+  challenges:
+    - Allow independent experiments while keeping common operations predictable.
+    - Protect local state and preserve recovery paths.
+  outcome: A reusable source template for local Compose infrastructure labs.
+  maturity: No bundled application, hosted service or production infrastructure claim.
+references:
+  - label: Infra Lab README
+    href: https://github.com/jayantrohila57/infra-lab/blob/main/README.md
+    description: Compose design and operations.
+  - label: Operational scripts
+    href: https://github.com/jayantrohila57/infra-lab/tree/main/scripts
+    description: Source implementation.
 ---

@@ -35,4 +35,11 @@ export const stack = defineCollections({
   schema: stackFrontmatterSchema,
 });
 
-export default defineConfig({});
+export default defineConfig({
+  mdxOptions: {
+    rehypeCodeOptions: {
+      addLanguageClass: true,
+      themes: { light: "github-light", dark: "github-dark" },
+    },
+  },
+});

@@ -93,7 +93,8 @@ const config = {
         destination: "/writing#engineering",
         permanent: true,
       },
-      { source: "/interests", destination: "/", permanent: true },
+      { source: "/interests", destination: "/personal", permanent: true },
+      { source: "/changelog", destination: "/updates", permanent: true },
     ];
   },
 };

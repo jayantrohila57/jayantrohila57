@@ -1,0 +1,67 @@
+---
+title: CodeThread Black
+summary: A dark Visual Studio Code theme designed for a focused editing experience.
+repo: https://github.com/jayantrohila57/codethread-black
+live: https://marketplace.visualstudio.com/items?itemName=JayantRohila.codethread-black
+years: 2022–2026
+role: Creator & publisher
+stack:
+  - Visual Studio Code
+  - JSON
+featured: false
+order: 11
+eyebrow: Editor tooling
+description: A public editor color theme distributed through the Visual Studio Marketplace.
+status: Open source · Published extension
+categories:
+  - Developer tooling
+workEngagement: personal
+visualType: editor
+caseStudy:
+  atGlance:
+    role: Creator and extension publisher
+    duration: 2022–2026
+    team: Independent project
+    stack: Visual Studio Code · JSON
+  problem: >-
+    Too many surrounding borders and colors can distract from source code. A native editor theme can
+    prioritize syntax without adding application behavior.
+  contribution: >-
+    Designed a dark VS Code color theme with black editor chrome, restrained tokens and official
+    marketplace distribution.
+  architecture:
+    - label: Extension manifest
+      description: Metadata declares the contributed dark theme.
+    - label: Theme definition
+      description: JSON specifies editor, syntax and terminal colors.
+    - label: VS Code renderer
+      description: Native editor applies the declared color scopes.
+    - label: Marketplace
+      description: Users install and select the versioned extension.
+  features:
+    - Black editor chrome with restrained syntax palette.
+    - Custom selection and terminal colors.
+    - Installable VS Code extension.
+    - Public source and original editor screenshot.
+  decisions:
+    - Use VS Code's native color-theme mechanism.
+    - Keep the palette concentrated around code.
+    - Use standard Marketplace installation and updates.
+  challenges:
+    - Maintain useful contrast across syntax, terminal and selection states.
+    - Keep manifest, theme and distributed package aligned.
+  outcome: >-
+    Version 2.2.6 is published on the Visual Studio Marketplace, with 2,342 installs recorded on 22
+    December 2026.
+  maturity: Install counts are a dated snapshot, not a live counter.
+references:
+  - label: Marketplace
+    href: https://marketplace.visualstudio.com/items?itemName=JayantRohila.codethread-black
+    description: Official extension listing.
+  - label: Theme README
+    href: https://github.com/jayantrohila57/codethread-black/blob/master/README.md
+    description: Theme palette and installation.
+  - label: Manifest
+    href: https://github.com/jayantrohila57/codethread-black/blob/master/package.json
+    description: Theme contribution and editor requirements.
+---

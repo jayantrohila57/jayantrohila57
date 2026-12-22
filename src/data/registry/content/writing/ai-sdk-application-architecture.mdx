@@ -1,0 +1,24 @@
+---
+title: "Beyond chat: AI SDK application architecture"
+summary: "Model streaming is only one part of a reliable AI application."
+date: "2026-11-03"
+category: "ai"
+format: "article"
+tags: ["ai", "architecture", "nextjs", "typescript"]
+references: [{"label": "Original LinkedIn post", "href": "https://www.linkedin.com/posts/jayant-rohila_aisdk-nextjs-typescript-activity-7523350449458937856-1k6W", "description": "Public post by Jayant Rohila"}]
+distribution: {"linkedin": "https://www.linkedin.com/posts/jayant-rohila_aisdk-nextjs-typescript-activity-7523350449458937856-1k6W"}
+---
+
+*Adapted from my original public LinkedIn post. The original is linked in References.*
+
+## The SDK is a starting point
+
+The Vercel AI SDK makes model streaming, interactive chat and tool calls easier to implement with Next.js. A working demo is not the same as a reliable application: the surrounding system still has to manage data, authorization and failure paths.
+
+## Chat and tool lifecycle
+
+Conversations need persistence and restoration. Tool calls may read data, require authorization or confirmation, validate parameters and record outcomes in the conversation. Handle interruptions, reconnects and tool failures without silently losing context.
+
+## Memory, retrieval and observability
+
+Separate long-term memory from active conversation state. Retrieve and curate relevant context rather than loading everything. Track token use, latency, errors and cost, and coordinate agents when a problem benefits from specialized responsibilities.

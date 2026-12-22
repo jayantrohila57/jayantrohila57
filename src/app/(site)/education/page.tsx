@@ -9,6 +9,7 @@ import {
   SectionAccordion,
 } from "@/components/site/section-accordion";
 import { SectionHeading } from "@/components/site/section-heading";
+import { Timeline, TimelineItem } from "@/components/site/timeline";
 import { anchors, institutionAnchor } from "@/data/registry/anchors";
 import { educationRecords } from "@/data/registry/education-data";
 import { identityPageTitle } from "@/data/registry/identity";
@@ -39,24 +40,14 @@ export default function EducationPage() {
           title={page.degreesLabel}
           eyebrow={page.academicLabel}
         >
-          <ol className="pb-1">
+          <Timeline>
             {degrees.map(
               ({ credential, institution, period, institutionLink }, index) => (
-                <li
+                <TimelineItem
                   key={institution}
-                  className="group relative grid gap-x-8 gap-y-1.5 pb-7 ps-6 last:pb-0 sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:ps-0"
+                  active={index === 0}
+                  period={<p className="font-mono">{period}</p>}
                 >
-                  <span
-                    aria-hidden="true"
-                    className="absolute start-1.5 top-2 h-full border-s border-border group-last:hidden sm:start-30"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className={`absolute start-1.5 top-2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-foreground/60 sm:start-30 ${index === 0 ? "bg-foreground" : "bg-background"}`}
-                  />
-                  <p className="font-mono text-xs leading-5 text-muted-foreground tabular-nums">
-                    {period}
-                  </p>
                   <div className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-3">
                     <span className="col-start-1 row-start-1 grid size-9 place-items-center self-start rounded-md bg-muted/55 text-muted-foreground">
                       <Landmark
@@ -94,10 +85,10 @@ export default function EducationPage() {
                       </LinkHoverCard>
                     </div>
                   </div>
-                </li>
+                </TimelineItem>
               ),
             )}
-          </ol>
+          </Timeline>
         </CollapsibleSection>
         <CollapsibleSection
           id={anchors.educationCredentials}

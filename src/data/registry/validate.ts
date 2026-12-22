@@ -1,15 +1,20 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { legalLinks, rssNav } from "./legal";
 import { linkCategories } from "./link-categories";
 import {
   contactNav,
   homeNav,
   mainNav,
+  openSourceNav,
   profileNav,
   resumeFile,
   resumeNav,
+  skillsNav,
+  updatesNav,
 } from "./navigation";
 import { REGISTRY_CONTENT_ROOT } from "./paths";
+import { personalNav } from "./personal";
 import { publicLinks } from "./public-links";
 import { brandAssets } from "./svgl-assets";
 
@@ -37,9 +42,15 @@ export function validatePublicRegistry() {
     homeNav,
     ...mainNav,
     ...profileNav,
+    personalNav,
+    skillsNav,
+    updatesNav,
+    openSourceNav,
     resumeNav,
     contactNav,
     resumeFile,
+    ...legalLinks,
+    rssNav,
   ];
   const paths = new Set<string>(routes.map(({ href }) => href));
   if (paths.size !== routes.length) throw new Error("Duplicate registry route");

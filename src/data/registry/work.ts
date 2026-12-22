@@ -22,6 +22,7 @@ type WorkFrontmatter = {
   ogTitle?: string;
   ogDescription?: string;
   caseStudy?: ProjectCaseStudy;
+  references?: PortfolioProject["references"];
   sections?: PortfolioProject["sections"];
 };
 
@@ -49,6 +50,7 @@ export function mapWorkPageToProject(
     },
     sections: data.sections ?? [],
     caseStudy: data.caseStudy,
+    references: data.references ?? [],
     ogTitle: data.ogTitle,
     ogDescription: data.ogDescription,
     order: data.order,

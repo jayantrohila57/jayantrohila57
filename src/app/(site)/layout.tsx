@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { FragmentNavigation } from "@/components/site/fragment-navigation";
+import { SiteCallToAction } from "@/components/site/site-call-to-action";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 
@@ -26,6 +27,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       >
         {children}
       </main>
+      <SiteCallToAction />
       <SiteFooter />
     </div>
   );

@@ -3,23 +3,33 @@ import {
   ArrowRight,
   ArrowUp,
   ArrowUpRight,
+  MapPin,
   Plus,
+  Rss,
 } from "lucide-react";
 import { LinkBrandMark } from "@/components/site/brand-mark";
 import { LinkHoverCard } from "@/components/site/link-hover-card";
+import { NewsletterSignup } from "@/components/site/newsletter-signup";
 import {
   CollapsibleSection,
   SectionAccordion,
 } from "@/components/site/section-accordion";
 import { SectionHeading } from "@/components/site/section-heading";
 import { SiteAvatar } from "@/components/site/site-avatar";
+import { ThemePicker } from "@/components/site/site-preferences";
 import {
   anchors,
   footerGroupAnchor,
   footerSectionAnchor,
   footerZoneAnchor,
 } from "@/data/registry/anchors";
-import { homeNav, type NavItem } from "@/data/registry/navigation";
+import { publicIdentity } from "@/data/registry/identity";
+import { legalLinks, rssNav } from "@/data/registry/legal";
+import {
+  directContactNav,
+  homeNav,
+  type NavItem,
+} from "@/data/registry/navigation";
 import {
   directoryNav,
   footerZones,
@@ -75,36 +85,68 @@ function FooterLink({ item }: { item: NavItem }) {
 
 export function SiteFooter() {
   return (
-    <footer id={anchors.footer} className="scroll-mt-16 bg-muted/25">
+    <footer
+      id={anchors.footer}
+      className="scroll-mt-16 border-t border-border bg-muted/25"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
+        <div className="grid gap-7 pt-8 pb-7 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,1.2fr)] lg:gap-x-10">
+          <div className="min-w-0">
             <LinkHoverCard
               href={homeNav.href}
               previewTitle={homeNav.label}
               description={homeNav.description}
               className={`inline-flex min-h-8 items-center gap-2 rounded-md ${focus}`}
             >
-              <SiteAvatar />
-              <span className="text-sm font-semibold">
+              <SiteAvatar className="size-8" />
+              <span className="text-base font-semibold">
                 {siteConfig.author.name}
               </span>
             </LinkHoverCard>
-            <p className="mt-0.5 text-sm text-muted-foreground">
+            <p className="mt-2 max-w-64 text-sm leading-relaxed text-muted-foreground">
               {shellCopy.footerBio}
             </p>
+            {directoryNav && (
+              <LinkHoverCard
+                href={directoryNav.href}
+                previewTitle={directoryNav.label}
+                description={directoryNav.description}
+                className={`mt-3 inline-flex min-h-7 w-fit items-center gap-1.5 rounded-sm text-xs font-medium hover:underline hover:underline-offset-4 pointer-coarse:min-h-11 ${focus}`}
+              >
+                Browse all {publicDirectory.length} public links
+                <ArrowRight aria-hidden className="size-3.5" />
+              </LinkHoverCard>
+            )}
           </div>
-          {directoryNav && (
-            <LinkHoverCard
-              href={directoryNav.href}
-              previewTitle={directoryNav.label}
-              description={directoryNav.description}
-              className={`inline-flex min-h-8 w-fit shrink-0 items-center gap-2 rounded-md border border-border bg-background px-3 text-sm font-medium hover:bg-muted pointer-coarse:min-h-11 ${focus}`}
-            >
-              Browse all {publicDirectory.length} public links{" "}
-              <ArrowRight aria-hidden className="size-3.5" />
-            </LinkHoverCard>
-          )}
+
+          <div className="min-w-0">
+            <h2 className="mb-2 text-sm font-semibold">
+              {shellCopy.footerContactLabel}
+            </h2>
+            <address className="grid gap-1 text-sm not-italic">
+              {directContactNav.map((item) => (
+                <LinkHoverCard
+                  key={item.href}
+                  href={item.href}
+                  previewTitle={item.label}
+                  description={item.description}
+                  className={`flex min-h-6 min-w-0 items-center gap-2 rounded-sm text-muted-foreground hover:text-foreground hover:underline hover:underline-offset-4 pointer-coarse:min-h-11 ${focus}`}
+                >
+                  <LinkBrandMark href={item.href} className="size-4" />
+                  <span className="min-w-0 break-words text-xs">
+                    {item.description}
+                  </span>
+                </LinkHoverCard>
+              ))}
+              <div className="flex min-h-6 min-w-0 items-center gap-2 text-muted-foreground">
+                <MapPin aria-hidden className="size-4 shrink-0" />
+                <span className="text-xs">{publicIdentity.location}</span>
+              </div>
+            </address>
+          </div>
+          <div className="min-w-0 sm:col-span-2 lg:col-span-1">
+            <NewsletterSignup />
+          </div>
         </div>
 
         <nav aria-label="Footer sitemap">
@@ -121,15 +163,19 @@ export function SiteFooter() {
               >
                 <div
                   className={
-                    zone.groups.length > 2
-                      ? "grid grid-cols-1 gap-x-7 gap-y-5 md:grid-cols-2 xl:grid-cols-3 xl:gap-x-8"
-                      : "grid grid-cols-1 gap-x-8 gap-y-5 md:grid-cols-2"
+                    zone.id === "profiles"
+                      ? "grid grid-cols-1 items-start gap-x-7 gap-y-6 sm:grid-cols-2 lg:grid-cols-4"
+                      : "grid grid-cols-1 items-start gap-x-7 gap-y-6 lg:grid-cols-2"
                   }
                 >
                   {zone.groups.map((group) => (
                     <section
                       key={group.id}
-                      className="min-w-0"
+                      className={
+                        group.id === "social"
+                          ? "min-w-0 sm:col-span-2 lg:col-span-2"
+                          : "min-w-0"
+                      }
                       aria-labelledby={footerGroupAnchor(group.id)}
                     >
                       <SectionHeading
@@ -137,7 +183,7 @@ export function SiteFooter() {
                         permalink={false}
                         id={footerGroupAnchor(group.id)}
                         label={group.label}
-                        className="mb-2.5 text-[13px] font-semibold tracking-tight"
+                        className="mb-2.5 text-sm font-semibold tracking-tight"
                       >
                         <LinkHoverCard
                           href={group.overview.href}
@@ -156,64 +202,75 @@ export function SiteFooter() {
                       </SectionHeading>
                       <div
                         className={
-                          group.sections.length > 2
-                            ? "grid grid-cols-1 gap-x-5 gap-y-4 min-[400px]:grid-cols-2 md:grid-cols-1 xl:grid-cols-[repeat(auto-fit,minmax(8.75rem,1fr))]"
-                            : "grid grid-cols-1 gap-x-5 gap-y-4 min-[400px]:grid-cols-2 md:grid-cols-1 lg:grid-cols-2"
+                          group.columns.length > 1
+                            ? "grid grid-cols-1 items-start gap-x-7 gap-y-4 min-[420px]:grid-cols-2"
+                            : "grid grid-cols-1"
                         }
                       >
-                        {group.sections.map((section) => {
-                          const more = section.links.slice(visiblePerSection);
-                          return (
-                            <div key={section.label} className="min-w-0">
-                              <SectionHeading
-                                as="h4"
-                                permalink={false}
-                                id={footerSectionAnchor(group.id, section.id)}
-                                className="mb-0.5 font-mono text-[10px] leading-4 tracking-wide text-muted-foreground uppercase"
-                              >
-                                {section.label}
-                              </SectionHeading>
-                              <ul>
-                                {section.links
-                                  .slice(0, visiblePerSection)
-                                  .map((item) => (
-                                    <li key={item.href}>
-                                      <FooterLink item={item} />
-                                    </li>
-                                  ))}
-                              </ul>
-                              {more.length > 0 && (
-                                <details className="group/more">
-                                  <summary
-                                    className={`flex min-h-6 w-fit cursor-pointer list-none items-center gap-1 rounded-sm text-xs font-medium hover:underline hover:underline-offset-4 pointer-coarse:min-h-11 [&::-webkit-details-marker]:hidden ${focus}`}
+                        {group.columns.map((column) => (
+                          <div
+                            key={column[0]?.id}
+                            className="grid min-w-0 gap-4"
+                          >
+                            {column.map((section) => {
+                              const more =
+                                section.links.slice(visiblePerSection);
+                              return (
+                                <div key={section.label} className="min-w-0">
+                                  <SectionHeading
+                                    as="h4"
+                                    permalink={false}
+                                    id={footerSectionAnchor(
+                                      group.id,
+                                      section.id,
+                                    )}
+                                    className="mb-1 text-xs font-medium leading-4 text-muted-foreground"
                                   >
-                                    <Plus
-                                      aria-hidden
-                                      className="size-3 group-open/more:rotate-45"
-                                    />
-                                    <span className="group-open/more:hidden">
-                                      Show {more.length} more
-                                    </span>
-                                    <span className="hidden group-open/more:inline">
-                                      Show fewer
-                                    </span>
-                                    <span className="sr-only">
-                                      {" "}
-                                      in {section.label}
-                                    </span>
-                                  </summary>
+                                    {section.label}
+                                  </SectionHeading>
                                   <ul>
-                                    {more.map((item) => (
-                                      <li key={item.href}>
-                                        <FooterLink item={item} />
-                                      </li>
-                                    ))}
+                                    {section.links
+                                      .slice(0, visiblePerSection)
+                                      .map((item) => (
+                                        <li key={item.href}>
+                                          <FooterLink item={item} />
+                                        </li>
+                                      ))}
                                   </ul>
-                                </details>
-                              )}
-                            </div>
-                          );
-                        })}
+                                  {more.length > 0 && (
+                                    <details className="group/more">
+                                      <summary
+                                        className={`flex min-h-6 w-fit cursor-pointer list-none items-center gap-1 rounded-sm text-xs font-medium hover:underline hover:underline-offset-4 pointer-coarse:min-h-11 [&::-webkit-details-marker]:hidden ${focus}`}
+                                      >
+                                        <Plus
+                                          aria-hidden
+                                          className="size-3 group-open/more:rotate-45"
+                                        />
+                                        <span className="group-open/more:hidden">
+                                          Show {more.length} more
+                                        </span>
+                                        <span className="hidden group-open/more:inline">
+                                          Show fewer
+                                        </span>
+                                        <span className="sr-only">
+                                          {" "}
+                                          in {section.label}
+                                        </span>
+                                      </summary>
+                                      <ul>
+                                        {more.map((item) => (
+                                          <li key={item.href}>
+                                            <FooterLink item={item} />
+                                          </li>
+                                        ))}
+                                      </ul>
+                                    </details>
+                                  )}
+                                </div>
+                              );
+                            })}
+                          </div>
+                        ))}
                       </div>
                     </section>
                   ))}
@@ -252,9 +309,44 @@ export function SiteFooter() {
               © {new Date().getUTCFullYear()} {siteConfig.author.name}.{" "}
               {shellCopy.copyrightNotice}
             </p>
-            <a href="#site-top" className={linkStyle}>
-              Back to top <ArrowUp aria-hidden className="size-3.5" />
-            </a>
+            <nav
+              aria-label="Legal and subscription links"
+              className="flex flex-wrap items-center gap-x-4"
+            >
+              {legalLinks.map((item) => (
+                <FooterLink key={item.href} item={item} />
+              ))}
+            </nav>
+            <div className="flex items-center gap-1">
+              <ThemePicker label="Footer appearance" />
+              <a
+                href={rssNav.href}
+                aria-label={rssNav.label}
+                title={rssNav.label}
+                className={`grid size-8 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground pointer-coarse:size-11 ${focus}`}
+              >
+                <Rss aria-hidden className="size-4" />
+              </a>
+              <LinkHoverCard
+                href={publicIdentity.social.github}
+                previewTitle="GitHub"
+                aria-label="GitHub profile"
+                className={`grid size-8 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground pointer-coarse:size-11 ${focus}`}
+              >
+                <LinkBrandMark
+                  href={publicIdentity.social.github}
+                  className="size-4"
+                />
+              </LinkHoverCard>
+              <a
+                href="#site-top"
+                aria-label="Back to top"
+                title="Back to top"
+                className={`grid size-8 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground pointer-coarse:size-11 ${focus}`}
+              >
+                <ArrowUp aria-hidden className="size-4" />
+              </a>
+            </div>
           </div>
         </div>
       </div>

@@ -4,26 +4,67 @@ summary: A self-hosted CoreDNS lab with local zone management and optional Linux
 repo: https://github.com/jayantrohila57/dns-lab
 years: '2026'
 role: Independent developer
-stack: [CoreDNS, Docker Compose, Go, Bash, React, Vite]
+stack:
+  - CoreDNS
+  - Docker Compose
+  - Go
+  - Bash
+  - React
+  - Vite
 featured: false
 order: 9
 eyebrow: Infrastructure lab
-description: A reusable local setup for learning authoritative DNS and managing development records without a cloud control plane.
+description: >-
+  A reusable local setup for learning authoritative DNS and managing development records without a
+  cloud control plane.
 status: Open source · Local lab
-categories: [Infrastructure labs]
+categories:
+  - Infrastructure labs
 workEngagement: personal
 visualType: architecture
-sections:
-  - id: layout
-    title: How it fits together
-    body:
-      - CoreDNS serves authoritative records from zone files in a Compose stack. A local Go API and React interface let you manage those records without editing zone files manually.
-  - id: host-integration
-    title: Host integration
-    body:
-      - Optional systemd-resolved integration can direct only the lab domains to the local resolver on Linux. The lab can also run independently without changing host DNS.
-  - id: checks
-    title: What the lab checks
-    body:
-      - The repo includes checks for records, forwarding, health, and readiness. Runtime configuration and backups remain local.
+caseStudy:
+  atGlance:
+    role: Independent DNS lab developer
+    duration: '2026'
+    team: Independent project
+    stack: CoreDNS · Docker Compose · Go · Bash · React · Vite
+  problem: >-
+    Local development DNS often requires hand-editing zone files. A local control plane can provide
+    record operations with validation and recovery.
+  contribution: Built a CoreDNS Compose lab with optional Linux split DNS, a Go zone API and React DNS Manager.
+  architecture:
+    - label: DNS Manager UI
+      description: React/Vite views for zones, records and health.
+    - label: Zone API
+      description: Go API validates records with revision preconditions.
+    - label: Zone files
+      description: Local writes use backups and safe replacement; authoritative serial is checked.
+    - label: CoreDNS
+      description: Authoritative records, forwarding, readiness and optional split DNS.
+  features:
+    - Local authoritative records and zone inventory.
+    - Go record CRUD API and React DNS Manager.
+    - Optional systemd-resolved split DNS registration.
+    - Record, forwarding, transport and readiness validation.
+  decisions:
+    - Use revision preconditions to detect stale edits.
+    - Keep the API local-only and limit writes to managed zones.
+    - Verify reload by authoritative serial, with backup state for recovery.
+  challenges:
+    - Coordinate zone-file writes, reload and failure recovery.
+    - Keep unrelated host DNS traffic outside the lab.
+  outcome: A local DNS infrastructure lab with control-plane foundations.
+  maturity: >-
+    Trusted local use only; API documentation notes no automatic crash recovery or public
+    authentication.
+references:
+  - label: DNS Lab README
+    href: https://github.com/jayantrohila57/dns-lab/blob/main/README.md
+    description: Deployment and resolver integration.
+  - label: Zone API contract
+    href: https://github.com/jayantrohila57/dns-lab/blob/main/apps/api/README.md
+    description: Revision handling and recovery scope.
+  - label: DNS Manager architecture
+    href: https://github.com/jayantrohila57/dns-lab/blob/main/apps/web/README.md
+    description: Frontend architecture.
 ---

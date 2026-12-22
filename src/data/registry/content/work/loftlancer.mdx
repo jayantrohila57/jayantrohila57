@@ -1,6 +1,6 @@
 ---
 title: Loftlancer
-summary: Environment and secrets manager for organizations, projects, and environments.
+summary: A planning, validation and delivery workspace for freelance software builders.
 repo: https://github.com/jayantrohila57/loftlancer
 live: https://loftlancer.com
 years: 2025–2026
@@ -9,57 +9,71 @@ stack:
   - Next.js
   - React
   - TypeScript
-  - tRPC
-  - Drizzle ORM
-  - Better Auth
+  - pnpm
   - Turborepo
+  - Better Auth
 featured: true
 order: 1
-eyebrow: PROJECT / DEVELOPER TOOL
+eyebrow: PRODUCT / SOFTWARE DELIVERY
 description: >-
-  Web dashboard and pnpm/Turbo monorepo for storing and organizing environment variables across organizations, projects,
-  and environments. Values are encrypted at rest, with an audit timeline and notifications.
-status: Open source · Live app
+  Loftlancer helps freelance software builders clarify client ideas, validate an agreed scope before
+  implementation, and keep AI-assisted development aligned with the plan.
+status: Public repository · Live product
 categories:
   - product
   - systems
   - frontend
 workEngagement: personal
-visualType: terminal
-ogDescription: Environment and secrets manager across dev, staging, and production.
+visualType: dashboard
+ogDescription: Planning and validation workspace for freelance software delivery.
 caseStudy:
   atGlance:
-    role: Solo builder — monorepo, UI, encryption, auth
+    role: Product designer and solo engineer
     duration: 2025–2026
-    team: Solo
-    stack: Next.js · TypeScript · Turbo monorepo · Better Auth · PostgreSQL
+    team: Independent project
+    stack: Next.js · React · TypeScript · pnpm · Turborepo · Better Auth
   problem: >-
-    Environment variables and secrets scatter across repos, machines, and deploy targets — engineers need a single place
-    to manage values per project and environment without exposing secrets in plain text.
+    Freelance projects often begin before requirements are understood. Vague briefs turn into
+    conflicting expectations when clients, developers and coding agents work from different
+    interpretations.
   contribution: >-
-    Built the pnpm/Turbo monorepo and web dashboard: encrypted secret storage, per-environment views, audit timeline,
-    notifications, and GitHub OAuth via Better Auth.
-  challenges:
-    - >-
-      Encryption at rest — AES-256-GCM with a dedicated crypto package so the web app never stores raw secrets in the
-      database.
-    - Monorepo boundaries — shared api, actions, auth, db, crypto, notifications, and env packages consumed by the apps.
-    - Developer UX — tabs for dev / staging / production and masked values in the UI for day-to-day rotation workflows.
+    Defined the planning-first product direction and built the public web surfaces, authenticated
+    workspace and shared monorepo foundations.
+  architecture:
+    - label: Public web
+      description: Marketing pages, product positioning and help center.
+    - label: App shells
+      description: Independent web, auth, Studio and console entry points.
+    - label: Domain modules
+      description: Product screens and typed APIs composed from reusable features.
+    - label: Shared providers
+      description: Authentication, UI primitives and platform integrations.
   features:
-    - Project-scoped variable groups and environment tabs
-    - Encrypted values, audit timeline, and notifications
-    - Better Auth + GitHub OAuth for the management surface
-    - Org roles (Owner, Manager, Member) via a canonical actions layer
+    - Planning and validation before implementation are the current public product direction.
+    - Public marketing pages and help center.
+    - Account, sign-in and organization-management foundations.
+    - Separate Studio and console surfaces in the documented workspace.
   decisions:
-    - Prioritized clarity for engineers over generic CRUD — the UI emphasizes per-environment context.
-    - Stacked on Next.js, tRPC, Drizzle, and Vercel for a familiar full-stack shape with a small operational footprint.
-  metrics: []
+    - Keep routes thin; put domain behavior in modules and repeated capabilities in features.
+    - Centralize provider implementations so independently composed apps share foundations.
+    - Use server-first composition and isolate interactive client components.
+  challenges:
+    - Distinguish the active product direction from earlier tooling experiments.
+    - Keep account, organization and public marketing routes coherent across app boundaries.
   outcome: >-
-    Working open-source repository and live app that demonstrate secure configuration management — no claimed production
-    team adoption.
+    A live public product and source-accessible monorepo communicating the planning and validation
+    direction.
   maturity: >-
-    Next steps for a team rollout would be rotation reminders and CI integrations that pull secrets without logging
-    values.
+    Active development; the public positioning does not establish that every planned capability is
+    shipped.
+references:
+  - label: Live product
+    href: https://loftlancer.com/en-us
+    description: Current product positioning.
+  - label: Monorepo documentation
+    href: https://github.com/jayantrohila57/loftlancer/blob/loftlancer-production/docs/README.md
+    description: App, module, feature and provider architecture.
+  - label: Help-center development
+    href: https://github.com/jayantrohila57/loftlancer/pull/35
+    description: Merged public web work.
 ---
-
-

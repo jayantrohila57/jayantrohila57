@@ -1,29 +1,59 @@
 import { anchors } from "./anchors";
+import { publicIdentity } from "./identity";
 import {
   contactNav,
   educationNav,
   experienceNav,
   mainNav,
+  openSourceNav,
   profileNav,
   resumeFile,
   resumeNav,
+  skillsNav,
+  updatesNav,
 } from "./navigation";
+import { personalNav } from "./personal";
 
-import { heroHeadline, longAbout, siteConfig } from "./site";
+import {
+  heroHeadline,
+  heroSupportingLine,
+  longAbout,
+  siteConfig,
+} from "./site";
 
 const projectsNav = mainNav[0];
 
 export const pageRegistry = {
   home: {
     headline: heroHeadline,
+    supportingLine: heroSupportingLine,
+    experienceTitle: "Recent experience",
+    engineeringTitle: "How I build",
+    toolsTitle: "Tools I use",
+    labTitle: "Experiments and labs",
     navLabel: "Explore portfolio",
     featuredTitle: "Selected projects",
-    links: [...mainNav, ...profileNav],
+    links: [
+      ...mainNav,
+      ...profileNav,
+      personalNav,
+      skillsNav,
+      updatesNav,
+      openSourceNav,
+    ],
     featuredDescription:
       "Public projects, side experiments, and the decisions behind them.",
     actions: [
       { label: "Explore projects", destination: projectsNav },
       { label: "Get in touch", destination: contactNav },
+      {
+        label: "Follow on GitHub",
+        destination: {
+          label: "GitHub",
+          href: publicIdentity.social.github,
+          description: "Follow my public work on GitHub",
+        },
+      },
     ],
   },
   work: {
@@ -47,6 +77,11 @@ export const pageRegistry = {
         title: "Infrastructure labs",
         category: "Infrastructure labs",
       },
+      {
+        id: "creative-experiments",
+        title: "Creative experiments",
+        category: "Creative experiments",
+      },
     ],
   },
   writing: {
@@ -55,7 +90,11 @@ export const pageRegistry = {
     eyebrow: "02 / Notes",
     description: "Engineering notes on building for the web.",
     sectionId: anchors.writingIndex,
-    sectionLabel: "Engineering writing",
+    sectionLabel: "How I build",
+    caseStudiesLabel: "Case studies",
+    postsLabel: "Articles & engineering notes",
+    notesLabel: "Learning & milestones",
+    updates: updatesNav,
     listLabel: "Articles",
   },
   about: {
@@ -64,7 +103,21 @@ export const pageRegistry = {
     eyebrow: "03 / Profile",
     description: longAbout,
     listLabel: "Explore my background",
-    links: [experienceNav, educationNav, projectsNav, resumeNav, contactNav],
+    strengthsLabel: "What I bring",
+    strengths: [
+      "Building React and Next.js interfaces for workflows with lots of data and state.",
+      "Connecting product UI to typed APIs and PostgreSQL-backed systems.",
+      "Owning implementation from reusable components to testing and delivery.",
+    ],
+    links: [
+      experienceNav,
+      educationNav,
+      personalNav,
+      skillsNav,
+      projectsNav,
+      resumeNav,
+      contactNav,
+    ],
   },
   experience: {
     illustration: "experience",
@@ -72,6 +125,9 @@ export const pageRegistry = {
     eyebrow: "Profile / Career",
     description: "My professional roles and what I worked on in each one.",
     sectionLabel: "Career history",
+    currentLabel: "Current role",
+    websiteLabel: "Company website",
+    stackLabel: "Tech stack",
     related: [projectsNav, educationNav, resumeNav],
   },
   education: {
@@ -116,6 +172,8 @@ export const pageRegistry = {
     description:
       "Get in touch about product engineering, open-source work, or a project.",
     listLabel: "Contact options",
+    contactNote:
+      "Reach me by email, phone, WhatsApp, or my public profiles. For product engineering and project inquiries, a link to the team, repo, or problem is helpful context.",
     support: {
       id: anchors.support,
       title: "Support my work",
@@ -128,8 +186,32 @@ export const pageRegistry = {
     eyebrow: "Profile / Résumé",
     description: siteConfig.author.jobTitle,
     download: { href: resumeFile.href, label: "Download résumé PDF" },
-    related: [experienceNav, educationNav, projectsNav],
+    related: [experienceNav, educationNav, skillsNav, projectsNav],
     skillsLabel: "Technical skills",
+    summaryLabel: "Professional summary",
+    projectsLabel: "Selected projects",
+  },
+  openSource: {
+    nav: openSourceNav,
+    eyebrow: "Projects / Public source",
+    description:
+      "Explore my public GitHub repositories, licensing information and release activity. Repository metadata is a dated snapshot, not a live counter.",
+    sectionTitle: "Public repositories",
+    releasesTitle: "Published packages and extensions",
+    communityTitle: "Community contributions",
+    contributionsTitle: "Merged contributions",
+    contributionsDescription:
+      "Source-linked changes from my public repository history. Routine synchronization merges and excluded entries are omitted from the curated list.",
+    snapshotLabel: "GitHub snapshot",
+    listedLabel: "Published license",
+    unlistedLabel: "License not identified",
+  },
+  updates: {
+    nav: updatesNav,
+    eyebrow: "Writing / Changelog",
+    description:
+      "A dated record of publicly released work, with links to the original release notes.",
+    sectionTitle: "Release timeline",
   },
   project: {
     eyebrow: "Portfolio / Project",
@@ -138,11 +220,16 @@ export const pageRegistry = {
     demoLabel: "Open project",
     back: { href: mainNav[0].href, title: "All projects" },
     stackLabel: "Technology stack",
+    contributionsLabel: "Recent development activity",
     factsLabel: "At a glance",
+    referencesLabel: "Architecture and source references",
   },
   article: {
     eyebrow: "Writing",
     linksLabel: "Article navigation",
+    referencesLabel: "References",
+    relatedLabel: "Related writing",
+    publishedLabel: "Published",
     back: { href: mainNav[1].href, title: "All writing" },
   },
 } as const;
@@ -151,6 +238,31 @@ export const relatedPagesLabel = "Keep exploring";
 
 export const shellCopy = {
   copyrightNotice: "All rights reserved.",
+  footerContactLabel: "Contact",
   footerBio:
     "Product engineering, open source, and notes on building for the web.",
+} as const;
+
+export const siteCallToAction = {
+  eyebrow: "Let's collaborate",
+  title: "Let’s build something together.",
+  description:
+    "Building a web product, improving a system, or exploring an AI feature? Let’s talk about what you have in mind.",
+  contactLabel: "Choose how to get in touch",
+  contactPage: { label: "All contact details", destination: contactNav },
+  secondary: { label: "View résumé", destination: resumeNav },
+} as const;
+
+export const newsletterCopy = {
+  title: "Stay in the loop.",
+  description:
+    "Occasional updates on projects, experiments, and engineering notes.",
+  emailLabel: "Email address",
+  placeholder: "you@example.com",
+  submitLabel: "Subscribe",
+  subscribedLabel: "Subscribed",
+  consent: "By subscribing, you agree to receive these updates by email.",
+  success: "Thanks! Your email has been added to the list.",
+  invalidEmail: "Please enter a valid email address.",
+  error: "Could not save your email right now. Please try again later.",
 } as const;

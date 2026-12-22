@@ -13,6 +13,9 @@ const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
   title: publicIdentity.name,
+  alternates: {
+    types: { "application/rss+xml": `${publicIdentity.siteUrl}/rss.xml` },
+  },
   robots: { index: false, follow: false },
 };
 

@@ -1,0 +1,24 @@
+---
+title: "Prompt structure and cache reuse"
+summary: "Keep reusable instructions and context stable, then append dynamic request content."
+date: "2026-10-27"
+category: "ai"
+format: "article"
+tags: ["ai", "caching", "architecture"]
+references: [{"label": "Original LinkedIn post", "href": "https://www.linkedin.com/feed/update/urn:li:activity:7520868693225070592/", "description": "Public post by Jayant Rohila"}]
+distribution: {"linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7520868693225070592/"}
+---
+
+*Adapted from my original public LinkedIn post. The original is linked in References.*
+
+## The observation
+
+While working with an LLM application, I noticed more input tokens were being charged at the regular rate than expected. The prompts mixed frequently changing content with instructions that were otherwise identical.
+
+## A different arrangement
+
+I moved fixed instructions to the beginning, followed them with reusable context, and placed request-specific information at the end. This improved opportunities for the provider to reuse an identical prompt prefix.
+
+## What changed
+
+I observed better cache reuse and a smaller quantity of input billed at the ordinary rate without changing the model. The exact benefit depends on how the provider implements prompt caching, so the practical lesson is to measure the effect on your own requests.

@@ -1,7 +1,13 @@
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import yaml from "js-yaml";
 import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
-import { resumeData } from "../src/data/registry/resume-data";
+import { workFrontmatterSchema } from "../src/data/registry/content/frontmatter-schemas";
+import { REGISTRY_CONTENT_ROOT } from "../src/data/registry/paths";
+import {
+  resumeData,
+  resumeProjectSlugs,
+} from "../src/data/registry/resume-data";
 
 const PAGE_WIDTH = 612;
 const PAGE_HEIGHT = 792;
@@ -70,7 +76,7 @@ async function main() {
   drawLine(resumeData.name, 18, true);
   drawLine(resumeData.headline, 12);
   drawLine(
-    `${resumeData.location} · ${resumeData.email}`,
+    `${resumeData.location} · ${resumeData.email} · ${resumeData.phone}`,
     10,
     false,
     rgb(0.25, 0.25, 0.25),
@@ -104,12 +110,31 @@ async function main() {
   y -= SECTION_GAP;
 
   drawLine("EDUCATION", 10, true);
-  for (const item of resumeData.education) {
-    const cert = "href" in item && item.href ? ` — ${item.href}` : "";
-    drawLine(
-      `${item.credential}, ${item.institution} (${item.period})${cert}`,
-      9,
-    );
+  for (const item of resumeData.education.filter(
+    (record) => record.kind === "degree",
+  )) {
+    drawLine(`${item.credential}, ${item.institution} (${item.period})`, 9);
+  }
+  y -= SECTION_GAP;
+  const certificates = resumeData.education.filter(
+    (item) => item.kind === "certification",
+  );
+  const certificateLines = certificates.reduce(
+    (sum, item) =>
+      sum +
+      wrapText(
+        `${item.credential}, ${item.institution} (${item.period}) — ${item.href}`,
+        font,
+        9,
+        maxWidth,
+      ).length,
+    0,
+  );
+  ensureSpace((certificateLines + 1) * LINE_HEIGHT);
+  drawLine("CERTIFICATIONS", 10, true);
+  for (const item of certificates) {
+    drawLine(`${item.credential}, ${item.institution} (${item.period})`, 9);
+    drawLine(item.href, 8, false, rgb(0.2, 0.2, 0.5));
   }
   y -= SECTION_GAP;
 
@@ -120,10 +145,18 @@ async function main() {
   y -= SECTION_GAP;
 
   drawLine("SELECTED PROJECTS", 10, true);
-  for (const project of resumeData.projects) {
-    drawLine(`${project.name} — ${project.summary}`, 9);
+  for (const slug of resumeProjectSlugs) {
+    const raw = readFileSync(
+      join(process.cwd(), REGISTRY_CONTENT_ROOT, "work", `${slug}.mdx`),
+      "utf8",
+    );
+    const frontmatter = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/u);
+    if (!frontmatter) throw new Error(`Missing frontmatter for ${slug}`);
+    const project = workFrontmatterSchema.parse(yaml.load(frontmatter[1]));
+    ensureSpace(LINE_HEIGHT * 3);
+    drawLine(`${project.title} — ${project.summary}`, 9);
     drawLine(
-      project.liveHref ? `${project.liveHref} · ${project.href}` : project.href,
+      [project.live, project.repo].filter(Boolean).join(" · "),
       8,
       false,
       rgb(0.2, 0.2, 0.5),
@@ -131,6 +164,16 @@ async function main() {
     y -= 2;
   }
 
+  const pages = pdf.getPages();
+  pages.forEach((current, index) => {
+    current.drawText(`${resumeData.name} · ${index + 1} / ${pages.length}`, {
+      x: MARGIN,
+      y: MARGIN - 22,
+      size: 8,
+      font,
+      color: rgb(0.4, 0.4, 0.4),
+    });
+  });
   const bytes = await pdf.save();
   const outPath = join(process.cwd(), "public", "resume.pdf");
   writeFileSync(outPath, bytes);

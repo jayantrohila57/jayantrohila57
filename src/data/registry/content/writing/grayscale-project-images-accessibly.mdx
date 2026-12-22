@@ -9,6 +9,13 @@ tags:
   - css
   - accessibility
   - portfolio
+references:
+  - label: "Hover-capable input"
+    href: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/hover"
+  - label: "Keyboard focus within"
+    href: "https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-within"
+  - label: "Reduced motion"
+    href: "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion"
 ---
 
 Project thumbnails on this site default to grayscale and return to full color when the user hovers or focuses the card. The effect is subtle — it keeps the grid calm while still rewarding exploration. The implementation is a single utility class in global CSS, applied through a tiny helper so JSX stays consistent.
@@ -17,7 +24,7 @@ Project thumbnails on this site default to grayscale and return to full color wh
 
 Styles live in `src/app/global.css` under `.content-image`. The React helper exports a constant class name from `src/lib/content-image.ts` so media components do not hard-code strings.
 
-```
+```css title="global.css"
 /* global.css (excerpt) */
 .content-image {
   transition: filter 300ms ease;
@@ -59,7 +66,7 @@ When `prefers-reduced-motion: reduce` is set, the transition on the filter is di
 
 Any screenshot or preview image inside a project card should use the helper class on the `img` or media wrapper. Do not duplicate filter logic in Tailwind arbitrary values — one CSS block keeps behavior aligned with accessibility media queries.
 
-```
+```tsx title="Media component"
 import { contentImageClass } from "@/lib/content-image";
 
 <img
@@ -69,4 +76,4 @@ import { contentImageClass } from "@/lib/content-image";
 />
 ```
 
-If you add motion beyond filter (scale, parallax), gate those effects behind the same reduced-motion query or skip them entirely. The grayscale pattern is intentionally boring: predictable, testable, and easy to explain in a design review.
+<ArticleCallout type="tip" title="Accessibility check">If you add motion beyond filter (scale, parallax), gate those effects behind the same reduced-motion query or skip them entirely.</ArticleCallout> The grayscale pattern is intentionally boring: predictable, testable, and easy to explain in a design review.

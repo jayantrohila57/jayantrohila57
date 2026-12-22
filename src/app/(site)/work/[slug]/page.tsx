@@ -1,21 +1,26 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { BrandMark } from "@/components/site/brand-mark";
 import { IndexLinks } from "@/components/site/index-links";
 import { PageFrame } from "@/components/site/page-frame";
 import { PageSection } from "@/components/site/page-section";
+import { ProjectArchitecture } from "@/components/site/project-architecture";
+import {
+  ProjectPreview,
+  RepositoryActions,
+} from "@/components/site/project-list";
 import { anchors, technologyAnchor } from "@/data/registry/anchors";
 import { brandForTechnology } from "@/data/registry/brands";
+import { getProjectContributions } from "@/data/registry/contribution-data";
 import { identityPageTitle } from "@/data/registry/identity";
 import { publicDirectory } from "@/data/registry/navigation-registry";
 import { pageRegistry } from "@/data/registry/pages";
-import {
-  getProjectScreenshotPath,
-  projectHasScreenshot,
-  projectScreenshotSize,
-} from "@/data/registry/project-media";
+import { getProjectPreview } from "@/data/registry/project-media";
 import { getPublicProjectSections } from "@/data/registry/project-sections";
+import {
+  getRepositoryRecord,
+  repositorySnapshotDate,
+} from "@/data/registry/repository-data";
 import { getAllWorkProjects, getWorkProject } from "@/data/registry/work";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -33,6 +38,8 @@ export default async function ProjectPage({ params }: Props) {
   const project = getWorkProject((await params).slug);
   if (!project) notFound();
   const sections = getPublicProjectSections(project);
+  const repository = getRepositoryRecord(project.slug);
+  const contributions = getProjectContributions(project.slug);
   const packageLink = publicDirectory.find(
     (item) =>
       item.subcategory === "packages" &&
@@ -79,6 +86,17 @@ export default async function ProjectPage({ params }: Props) {
             ["Timeframe", project.caseStudy?.atGlance.duration ?? project.year],
             ["Role", project.caseStudy?.atGlance.role ?? project.role],
             ["Team", project.caseStudy?.atGlance.team],
+            ["Repository language", repository?.language],
+            ["Repository created", repository?.createdOn],
+            ["Last public code push", repository?.lastPushOn],
+            [
+              "Repository license",
+              repository ? (repository.license ?? "Not identified") : undefined,
+            ],
+            [
+              "Repository snapshot",
+              repository ? repositorySnapshotDate : undefined,
+            ],
           ]
             .filter(([, value]) => Boolean(value))
             .map(([key, value]) => (
@@ -89,26 +107,33 @@ export default async function ProjectPage({ params }: Props) {
             ))}
         </dl>
       </PageSection>
-      {projectHasScreenshot(project.slug) && (
-        <div className="overflow-hidden rounded-xl border border-border bg-muted/30">
-          <Image
-            alt={`${project.title} interface`}
-            src={getProjectScreenshotPath(project.slug)}
-            {...projectScreenshotSize}
-            className="h-auto w-full"
-            sizes="(min-width: 1152px) 1088px, 100vw"
-          />
-        </div>
-      )}
+      <div className="space-y-2">
+        <ProjectPreview project={project} />
+        <p className="text-xs text-muted-foreground">
+          {getProjectPreview(project.slug)?.kind === "repository"
+            ? "Repository illustration"
+            : (getProjectPreview(project.slug)?.label ?? "Project preview")}
+        </p>
+      </div>
       <PageSection
         id={anchors.projectLinks}
         title={pageRegistry.project.linksLabel}
       >
+        <div className="mb-4">
+          <RepositoryActions project={project} />
+        </div>
         <IndexLinks items={items} label={pageRegistry.project.linksLabel} />
       </PageSection>
       {sections.map((section) => (
-        <PageSection key={section.id} id={section.id} title={section.title}>
-          {section.list ? (
+        <PageSection
+          key={section.id}
+          id={section.id}
+          title={section.title}
+          aliases={section.aliases}
+        >
+          {section.flow ? (
+            <ProjectArchitecture steps={section.flow} />
+          ) : section.list ? (
             <ul className="max-w-3xl list-disc space-y-1.5 ps-5 text-sm leading-relaxed text-muted-foreground">
               {section.body.map((item) => (
                 <li key={item}>{item}</li>
@@ -123,6 +148,36 @@ export default async function ProjectPage({ params }: Props) {
           )}
         </PageSection>
       ))}
+      {Boolean(project.references?.length) && (
+        <PageSection
+          id={anchors.projectReferences}
+          title={pageRegistry.project.referencesLabel}
+        >
+          <IndexLinks
+            label={pageRegistry.project.referencesLabel}
+            items={(project.references ?? []).map((ref) => ({
+              title: ref.label,
+              href: ref.href,
+              description: ref.description,
+            }))}
+          />
+        </PageSection>
+      )}
+      {contributions.length > 0 && (
+        <PageSection
+          id="development-activity"
+          title={pageRegistry.project.contributionsLabel}
+        >
+          <IndexLinks
+            label={pageRegistry.project.contributionsLabel}
+            items={contributions.slice(0, 5).map((item) => ({
+              title: item.title,
+              href: item.href,
+              meta: `Merged ${item.mergedOn}`,
+            }))}
+          />
+        </PageSection>
+      )}
       {project.stack.length > 0 && (
         <PageSection
           id={anchors.projectStack}

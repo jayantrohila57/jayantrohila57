@@ -1,0 +1,24 @@
+---
+title: "Building a financial AI system: retrieval and computation"
+summary: "A local proof of concept that separates document retrieval from precise financial computation."
+date: "2026-10-29"
+category: "ai"
+format: "article"
+tags: ["ai", "architecture", "nextjs"]
+references: [{"label": "Original LinkedIn post", "href": "https://www.linkedin.com/posts/jayant-rohila_building-a-financial-ai-system-is-less-about-activity-7521612245227819008-kGAR", "description": "Public post by Jayant Rohila"}]
+distribution: {"linkedin": "https://www.linkedin.com/posts/jayant-rohila_building-a-financial-ai-system-is-less-about-activity-7521612245227819008-kGAR"}
+---
+
+*Adapted from my original public LinkedIn post. The original is linked in References.*
+
+## A local prototype
+
+I experimented with Next.js, Vercel AI SDK, local Gemma inference through Ollama, EmbeddingGemma, PostgreSQL with pgvector and hybrid semantic/keyword retrieval. The interface used AI Elements to explore a chat-based financial analysis workflow.
+
+## Retrieval does not replace calculation
+
+Searching for relevant evidence and calculating a correct balance are different tasks. Semantic retrieval can locate context, but totals, filters and recurring transaction analysis need exact structured operations. Keeping those responsibilities separate makes the results easier to validate.
+
+## Specialized responsibilities
+
+The prototype explored specialized workers for balances, transactions, recurring payments and charges, with chat coordinating their responses. The next areas to investigate were parsing, validation and orchestration. This is a technical experiment and does not publish anybody’s financial information.

@@ -66,9 +66,9 @@ export const projectPageSeo: Record<
   { title: string; description: string }
 > = {
   loftlancer: {
-    title: projectSeoTitle("Loftlancer", "Environment and secrets manager"),
+    title: projectSeoTitle("Loftlancer", "Planning and validation workspace"),
     description:
-      "Loftlancer is an environment and secrets manager for organizations, projects, and environments (dev, staging, production) — built by Jayant Rohila with Next.js, tRPC, Drizzle, and Better Auth.",
+      "Loftlancer is a planning, validation and delivery workspace for freelance software builders by Jayant Rohila.",
   },
   lucsum: {
     title: projectSeoTitle(

@@ -10,6 +10,9 @@ export const PROJECT_SLUGS = [
   "tideview",
   "infra-lab",
   "dns-lab",
+  "cube",
+  "codethread-black",
+  "floci",
 ] as const;
 
 export type ProjectSlug = (typeof PROJECT_SLUGS)[number];

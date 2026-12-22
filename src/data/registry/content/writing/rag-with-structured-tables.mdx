@@ -1,0 +1,24 @@
+---
+title: "RAG needs to preserve structured tables"
+summary: "Keep table relationships intact and separate retrieval from precise structured calculations."
+date: "2026-11-14"
+category: "ai"
+format: "article"
+tags: ["ai", "architecture"]
+references: [{"label": "Original LinkedIn post", "href": "https://www.linkedin.com/posts/jayant-rohila_rag-aiengineering-llm-activity-7527343795592544256-ZH3N", "description": "Public post by Jayant Rohila"}]
+distribution: {"linkedin": "https://www.linkedin.com/posts/jayant-rohila_rag-aiengineering-llm-activity-7527343795592544256-ZH3N"}
+---
+
+*Adapted from my original public LinkedIn post. The original is linked in References.*
+
+## What can go wrong
+
+Extracting a PDF into plain text can destroy the relationship between column headers and values. Fixed-size chunks can separate transactions from their headers. Vector search can help identify relevant content, but cannot guarantee correct sums or comparisons.
+
+## Preserve the structure
+
+Document parsing approaches such as Docling, Unstructured or LlamaParse can help retain table structure. Chunk based on the structure of a document and preserve the relevant headers, rows and references. A summary may be useful for embeddings, while the underlying rows remain available for retrieval and verification.
+
+## Retrieve, then compute
+
+The pipeline should move from document parsing to appropriate chunking and retrieval. Use structured queries or calculations for exact numeric results. Finally compose the response using both the evidence and the computed result.

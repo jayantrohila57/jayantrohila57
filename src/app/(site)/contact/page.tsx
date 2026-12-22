@@ -23,11 +23,15 @@ export default function ContactPage() {
       illustration={page.illustration}
     >
       <PageSection id={anchors.contactOptions} title={page.listLabel}>
+        <p className="mb-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+          {page.contactNote}
+        </p>
         <IndexLinks
           label={page.listLabel}
           items={contactLinks.map((item) => ({
             title: item.label,
             href: item.href,
+            description: item.description,
             external: true,
           }))}
         />

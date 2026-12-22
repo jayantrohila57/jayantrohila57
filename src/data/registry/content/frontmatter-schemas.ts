@@ -41,6 +41,13 @@ const caseStudyAtGlanceSchema = z.object({
 const caseStudySchema = z.object({
   atGlance: caseStudyAtGlanceSchema,
   problem: z.string(),
+  architecture: z
+    .array(
+      z.object({ label: z.string().min(1), description: z.string().min(1) }),
+    )
+    .min(2)
+    .max(6)
+    .optional(),
   contribution: z.string(),
   challenges: z.array(z.string()),
   features: z.array(z.string()),
@@ -74,10 +81,23 @@ export const writingFrontmatterSchema = z.object({
     .regex(/^\d{4}-\d{2}-\d{2}$/)
     .optional(),
   category: categorySchema,
+  format: z.enum(["article", "note"]).default("article"),
   tags: tagSchema,
   project: projectRefSchema,
   stack: z.array(z.string()).optional(),
   sources: z.array(sourceEntrySchema).optional(),
+  references: z
+    .array(
+      z.object({
+        label: z.string().min(1),
+        href: z
+          .string()
+          .url()
+          .refine((value) => value.startsWith("https://")),
+        description: z.string().optional(),
+      }),
+    )
+    .optional(),
   distribution: distributionSchema,
   og: z.string().optional(),
 });
@@ -125,6 +145,18 @@ export const workFrontmatterSchema = z
     ogTitle: z.string().optional(),
     ogDescription: z.string().optional(),
     caseStudy: caseStudySchema.optional(),
+    references: z
+      .array(
+        z.object({
+          label: z.string().min(1),
+          href: z
+            .string()
+            .url()
+            .refine((value) => value.startsWith("https://")),
+          description: z.string().optional(),
+        }),
+      )
+      .optional(),
     sections: z.array(projectSectionSchema).optional(),
   })
   .superRefine((data, _ctx) => {

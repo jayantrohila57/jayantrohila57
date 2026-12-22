@@ -11,6 +11,8 @@ import {
   HeartHandshake,
   LayoutGrid,
   Mail,
+  MessageCircle,
+  Phone,
   Search,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -49,7 +51,11 @@ function ResultIcon({ entry }: { entry: SearchEntry }) {
     entry.kind === "file"
       ? ArrowDownToLine
       : entry.kind === "action"
-        ? Mail
+        ? entry.href.startsWith("tel:")
+          ? Phone
+          : entry.href.startsWith("https://wa.me/")
+            ? MessageCircle
+            : Mail
         : entry.category === "support"
           ? HeartHandshake
           : entry.kind === "section"

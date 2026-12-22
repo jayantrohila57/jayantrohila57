@@ -9,7 +9,6 @@ export const CONTENT_DENYLIST = [
   "Image Editor",
   "Google Review App",
   "RD Group",
-  "Codethread Black",
   "jayantaiqmen",
 ] as const;
 

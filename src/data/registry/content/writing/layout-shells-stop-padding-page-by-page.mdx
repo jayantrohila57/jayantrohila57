@@ -10,6 +10,11 @@ tags:
   - css
   - design-systems
   - nextjs
+references:
+  - label: "Playwright locator geometry"
+    href: "https://playwright.dev/docs/api/class-locator"
+  - label: "Original layout notes"
+    href: "https://github.com/jayantrohila57/jayantrohila57/blob/b30491cbc27fea438a67629d8b242ba4255d0d31/docs/LAYOUT.md"
 ---
 
 For a while I fixed spacing on jayantrohila.com the way most of us do: add `px-4` on a section, bleed a divider with negative margin, wrap a grid cell in another padding class, and hope the rails still line up. It worked until it did not — text sitting on the column border, double borders in bento grids, and footers that looked inset on one breakpoint and flush on another.
@@ -20,7 +25,7 @@ The structural fix was to stop treating padding as a per-page concern and introd
 
 `MainShell` wraps the header, main, and footer. It is the only place that applies `max-w-5xl`, centering, and `border-x` rails, plus `data-page-column` for audits and tests.
 
-```
+```tsx title="main-shell.tsx"
 // src/components/layout/shells/main-shell.tsx
 export function MainShell({ children, className }: MainShellProps) {
   return (
@@ -51,7 +56,7 @@ Each band on a page is a `SectionShell`. It renders a rail-to-rail top rule via 
 
 `ContentShell` is the shared page and section header: eyebrow, title, description, optional action — same type scale everywhere. `GridShell` and `GridCell` implement rail-to-rail grids with `gap-px` so borders meet without double lines. Cells always include cell padding (`shell-cell` in CSS) so text never touches a border.
 
-```
+```tsx title="grid-shell.tsx"
 // src/components/layout/shells/grid-shell.tsx (excerpt)
 export function GridShell({ children, columns = "grid-cols-1", ... }) {
   return (

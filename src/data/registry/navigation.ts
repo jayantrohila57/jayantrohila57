@@ -91,3 +91,66 @@ export const resumeFile = {
   kind: "file",
   keywords: ["pdf", "cv", "resume"],
 } as const satisfies NavItem;
+
+export const emailNav = {
+  label: "Send an email",
+  href: `mailto:${publicIdentity.contactEmail}`,
+  description: publicIdentity.contactEmail,
+  keywords: ["email", "mail", "contact"],
+  kind: "action",
+  parent: "/contact",
+} as const satisfies NavItem;
+
+export const phoneNav = {
+  label: "Call",
+  href: `tel:${publicIdentity.contactPhone}`,
+  description: publicIdentity.contactPhoneDisplay,
+  kind: "action",
+  parent: "/contact",
+  keywords: ["phone", "mobile", "telephone", "call"],
+} as const satisfies NavItem;
+
+export const whatsappNav = {
+  label: "WhatsApp",
+  href: `https://wa.me/${publicIdentity.contactPhone.slice(1)}`,
+  description: "Start a WhatsApp conversation",
+  kind: "action",
+  parent: "/contact",
+  keywords: ["message", "chat", "whatsapp"],
+} as const satisfies NavItem;
+
+export const directContactNav = [emailNav, whatsappNav, phoneNav] as const;
+
+export const updatesNav = {
+  label: "Updates",
+  href: "/updates",
+  description: "A chronological record of verified project releases",
+  parent: "/writing",
+  kind: "page",
+  keywords: ["changelog", "release", "milestones", "updates"],
+} as const satisfies NavItem;
+
+export const skillsNav = {
+  label: "Skills & stack",
+  href: "/skills",
+  description: "Technical skills, technologies and documented experience",
+  kind: "page",
+  parent: "/about",
+  keywords: ["skills", "tech stack", "technologies", "tools", "competencies"],
+} as const satisfies NavItem;
+
+export const openSourceNav = {
+  label: "Open source",
+  href: "/open-source",
+  description: "Public repositories, languages, licences and release history",
+  parent: "/work",
+  kind: "page",
+  keywords: [
+    "github",
+    "repositories",
+    "open source",
+    "license",
+    "packages",
+    "contributions",
+  ],
+} as const satisfies NavItem;

@@ -1,0 +1,24 @@
+---
+title: "Indexing and retrieval in a complete RAG system"
+summary: "RAG quality depends on the full ingestion and retrieval pipeline, not similarity search alone."
+date: "2026-10-31"
+category: "ai"
+format: "article"
+tags: ["ai", "architecture"]
+references: [{"label": "Original LinkedIn post", "href": "https://www.linkedin.com/posts/jayant-rohila_rag-vectordatabase-aiengineering-activity-7522155417318232064-aJZg", "description": "Public post by Jayant Rohila"}]
+distribution: {"linkedin": "https://www.linkedin.com/posts/jayant-rohila_rag-vectordatabase-aiengineering-activity-7522155417318232064-aJZg"}
+---
+
+*Adapted from my original public LinkedIn post. The original is linked in References.*
+
+## Indexing
+
+Parse documents, identify meaningful chunks, keep source references and metadata, and generate embeddings. Maintain a strategy for changed or deleted documents so stale information does not survive indefinitely.
+
+## Retrieval
+
+Rewrite or clarify a query if necessary. Combine semantic and keyword search where useful, apply relevant filters and permissions, rerank results, and build a context that fits the token budget. Return answers with traceable sources.
+
+## Evaluation
+
+Assess retrieval relevance and whether the answer remains grounded in the supplied evidence. Monitor failures and design recovery paths. A vector database is a component of the system; similarity search by itself does not deliver a trustworthy answer.

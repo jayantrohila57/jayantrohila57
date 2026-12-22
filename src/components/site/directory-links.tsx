@@ -4,7 +4,6 @@ import {
   ArrowUpRight,
   BriefcaseBusiness,
   GitFork,
-  GitPullRequest,
   Globe,
   HeartHandshake,
   NotebookPen,
@@ -23,7 +22,7 @@ import { SectionHeading } from "@/components/site/section-heading";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { anchors, directoryGroupAnchor } from "@/data/registry/anchors";
-import { linkCategories } from "@/data/registry/link-categories";
+import { directoryLinkCategories } from "@/data/registry/link-categories";
 
 const icons = {
   professional: BriefcaseBusiness,
@@ -31,7 +30,6 @@ const icons = {
   support: HeartHandshake,
   openSource: GitFork,
   writing: NotebookPen,
-  activity: GitPullRequest,
 };
 
 import type { NavItem } from "@/data/registry/navigation";
@@ -39,7 +37,7 @@ import type { NavItem } from "@/data/registry/navigation";
 export function DirectoryLinks({ links }: { links: readonly NavItem[] }) {
   const [query, setQuery] = useState("");
   const words = query.trim().toLowerCase().split(/\s+/u).filter(Boolean);
-  const groups = linkCategories.map((category) => ({
+  const groups = directoryLinkCategories.map((category) => ({
     ...category,
     links: links.filter((link) => {
       if (link.category !== category.id) return false;
@@ -54,7 +52,7 @@ export function DirectoryLinks({ links }: { links: readonly NavItem[] }) {
     function followCategory() {
       const id = readFragment();
       if (
-        linkCategories.some(
+        directoryLinkCategories.some(
           (category) =>
             category.id === id ||
             category.subcategories.some(
@@ -155,7 +153,9 @@ export function DirectoryLinks({ links }: { links: readonly NavItem[] }) {
             No matching links. Try a platform like GitHub or a topic like AI.
           </p>
         )}
-        <SectionAccordion sectionIds={linkCategories.map(({ id }) => id)}>
+        <SectionAccordion
+          sectionIds={directoryLinkCategories.map(({ id }) => id)}
+        >
           {groups
             .filter((group) => group.links.length > 0)
             .map((group) => {

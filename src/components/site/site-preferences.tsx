@@ -66,7 +66,7 @@ const modes = [
 
 const noop = () => () => {};
 
-export function ThemePicker() {
+export function ThemePicker({ label = "Appearance" }: { label?: string } = {}) {
   const { theme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(
     noop,
@@ -79,9 +79,7 @@ export function ThemePicker() {
   return (
     <Popover>
       <PopoverTrigger
-        render={
-          <Button variant="ghost" size="icon-lg" aria-label="Appearance" />
-        }
+        render={<Button variant="ghost" size="icon-lg" aria-label={label} />}
       >
         <ActiveIcon aria-hidden />
       </PopoverTrigger>

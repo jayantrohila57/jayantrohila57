@@ -3,6 +3,7 @@ export type PageIllustrationKind =
   | "contact"
   | "education"
   | "experience"
+  | "personal"
   | "projects"
   | "resume"
   | "writing";
@@ -20,6 +21,35 @@ export function PageIllustration({ kind }: { kind: PageIllustrationKind }) {
       className="block h-auto w-full text-foreground/75"
       data-page-illustration={kind}
     >
+      {kind === "personal" && (
+        <g>
+          <path d="M62 82v-7a42 42 0 0 1 84 0v7" className="fill-none" />
+          <rect
+            x="55"
+            y="73"
+            width="20"
+            height="32"
+            rx="5"
+            className="fill-background"
+          />
+          <rect
+            x="133"
+            y="73"
+            width="20"
+            height="32"
+            rx="5"
+            className="fill-background"
+          />
+          <path
+            d="M75 105h58M89 86v-9m8 17V69m8 29V65m8 29V69m8 17v-9"
+            className="opacity-55"
+          />
+          <path
+            d="M174 61h20m-10-10v20m19 27 8-8m-8 0 8 8"
+            className="opacity-65"
+          />
+        </g>
+      )}
       {kind === "education" && (
         <g data-illustration="education">
           <path

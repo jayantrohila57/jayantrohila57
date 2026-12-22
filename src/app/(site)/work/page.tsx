@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { IndexLinks } from "@/components/site/index-links";
 import { PageFrame } from "@/components/site/page-frame";
+import { ProjectList } from "@/components/site/project-list";
 import { RelatedPages } from "@/components/site/related-pages";
 import {
   CollapsibleSection,
@@ -41,19 +41,11 @@ export default function WorkPage() {
                   <SectionHeading
                     as="h3"
                     id={group.id}
-                    className="mb-1.5 text-base font-semibold"
+                    className="mb-3 text-base font-semibold"
                   >
                     {group.title}
                   </SectionHeading>
-                  <IndexLinks
-                    label={group.title}
-                    items={grouped.map((project) => ({
-                      title: project.title,
-                      href: `/work/${project.slug}`,
-                      description: project.summary,
-                      meta: project.status,
-                    }))}
-                  />
+                  <ProjectList label={group.title} projects={grouped} />
                 </section>
               ) : null;
             })}

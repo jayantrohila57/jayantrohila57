@@ -3,6 +3,7 @@ import { homePageDescription, homePageTitle } from "@/data/registry/page-seo";
 
 import { publicIdentity } from "./identity";
 import { resumeFile, resumeNav } from "./navigation";
+import { resumeRevision } from "./resume-data";
 
 export const publicHeadline = publicIdentity.headline;
 
@@ -20,7 +21,7 @@ export const specializationLine =
 
 /** Longer bio for page body, JSON-LD, and social image cards — not for HTML meta snippets. */
 export const longAbout =
-  "Product Engineer in Noida working across React/Next.js, the full stack, and AI features. I ship product interfaces — dashboards, forms, and multi-step workflows — and own features through typed APIs, auth, PostgreSQL, and LLM integrations. Open-source case studies include Loftlancer, Feature Kits, Modelry, and Lucsum. ~2.5 years in production software (Binmile, now aiQmen).";
+  "Product Engineer in Noida working across React/Next.js, the full stack, and AI features. I ship product interfaces — dashboards, forms, and multi-step workflows — and own features through typed APIs, auth, PostgreSQL, and LLM integrations. Open-source case studies include Loftlancer, Feature Kits, Modelry, and Lucsum. Building production software since 2024 (Binmile, now aiQmen).";
 
 /** ~150 chars for meta / OG / Twitter descriptions. */
 export const metaDescription = homePageDescription;
@@ -86,7 +87,7 @@ export const siteConfig = {
 
   resumePath: resumeNav.href,
   resumePdfPath: resumeFile.href,
-  resumeUpdatedLabel: "PDF · updated Oct 2026",
+  resumeUpdatedLabel: `PDF · updated ${resumeRevision}`,
 };
 
 export const baseViewport: Viewport = {

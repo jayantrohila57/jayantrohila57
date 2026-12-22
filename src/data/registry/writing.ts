@@ -11,6 +11,9 @@ export type WritingPostMeta = {
   publishedAt: string;
   summary: string;
   tags: string[];
+  category: string;
+  format: "article" | "note";
+  references: readonly { label: string; href: string; description?: string }[];
   readingTimeMinutes: number;
 };
 
@@ -26,18 +29,27 @@ function estimateReadingMinutes(text: string): number {
 }
 
 export function getWritingPosts(): WritingPostMeta[] {
-  return getWritingPages().map((doc) => {
-    const slug = slugFromDoc(doc);
-    const bodyText = textFromStructuredData(doc.structuredData);
-    return {
-      slug,
-      title: doc.title,
-      publishedAt: doc.date,
-      summary: doc.summary,
-      tags: doc.tags ?? [],
-      readingTimeMinutes: estimateReadingMinutes(bodyText),
-    };
-  });
+  return getWritingPages()
+    .map((doc) => {
+      const slug = slugFromDoc(doc);
+      const bodyText = textFromStructuredData(doc.structuredData);
+      return {
+        slug,
+        title: doc.title,
+        publishedAt: doc.date,
+        summary: doc.summary,
+        tags: doc.tags ?? [],
+        category: doc.category,
+        format: doc.format,
+        references: doc.references ?? [],
+        readingTimeMinutes: estimateReadingMinutes(bodyText),
+      };
+    })
+    .sort(
+      (a, b) =>
+        b.publishedAt.localeCompare(a.publishedAt) ||
+        a.title.localeCompare(b.title),
+    );
 }
 
 export function getWritingPost(slug: string) {
@@ -45,4 +57,22 @@ export function getWritingPost(slug: string) {
   if (!page) return undefined;
   const meta = getWritingPosts().find((p) => p.slug === slug);
   return meta ? { doc: page, meta } : undefined;
+}
+
+export function getRelatedWriting(current: WritingPostMeta, limit = 3) {
+  return getWritingPosts()
+    .filter((post) => post.slug !== current.slug)
+    .map((post) => ({
+      post,
+      score:
+        post.tags.filter((tag) => current.tags.includes(tag)).length * 2 +
+        Number(post.category === current.category),
+    }))
+    .sort(
+      (a, b) =>
+        b.score - a.score ||
+        b.post.publishedAt.localeCompare(a.post.publishedAt),
+    )
+    .slice(0, limit)
+    .map(({ post }) => post);
 }

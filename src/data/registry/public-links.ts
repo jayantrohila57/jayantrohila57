@@ -1,8 +1,158 @@
 import type { PublicLink } from "@/data/registry/link-categories";
+import { contributionRecords } from "./contribution-data";
 import { publicIdentity } from "./identity";
 
 // Reviewed public destinations only. Private catalog evidence never enters this file.
-export const publicLinks = [
+const reviewedLinks = [
+  {
+    category: "writing",
+    subcategory: "published-posts",
+    title: "Testing disaster recovery in containerized infrastructure",
+    href: "https://www.linkedin.com/feed/update/urn:li:activity:7532726707917791232/",
+    detail: "Public LinkedIn post",
+  },
+  {
+    category: "writing",
+    subcategory: "published-posts",
+    title:
+      "Observability at scale: from a Todo application to ten million users",
+    href: "https://www.linkedin.com/feed/update/urn:li:activity:7532012716568346624/",
+    detail: "Public LinkedIn post",
+  },
+  {
+    category: "writing",
+    subcategory: "published-posts",
+    title: "Independent plan review with the Elephant–Goldfish Model",
+    href: "https://www.linkedin.com/feed/update/urn:li:activity:7522529510362152960/",
+    detail: "Public LinkedIn post",
+  },
+  {
+    category: "writing",
+    subcategory: "published-posts",
+    title: "Understanding the agent loop",
+    href: "https://www.linkedin.com/feed/update/urn:li:activity:7522309741105045504/",
+    detail: "Public LinkedIn post",
+  },
+  {
+    category: "writing",
+    subcategory: "published-posts",
+    title: "What makes an agent harness reliable?",
+    href: "https://www.linkedin.com/feed/update/urn:li:activity:7521963727684915200/",
+    detail: "Public LinkedIn post",
+  },
+  {
+    category: "writing",
+    subcategory: "published-posts",
+    title: "Prompt structure and cache reuse",
+    href: "https://www.linkedin.com/feed/update/urn:li:activity:7520868693225070592/",
+    detail: "Public LinkedIn post",
+  },
+  {
+    category: "activity",
+    subcategory: "releases",
+    title: "Portcn v0.0.1",
+    href: "https://github.com/jayantrohila57/portcn/releases/tag/v0.0.1",
+    detail: "Initial CLI foundation",
+  },
+  {
+    category: "activity",
+    subcategory: "releases",
+    title: "Portcn v0.1.0",
+    href: "https://github.com/jayantrohila57/portcn/releases/tag/v0.1.0",
+    detail: "Listener discovery and terminal dashboard",
+  },
+  {
+    category: "activity",
+    subcategory: "releases",
+    title: "Portcn v0.2.0",
+    href: "https://github.com/jayantrohila57/portcn/releases/tag/v0.2.0",
+    detail: "Terminal workflow improvements",
+  },
+  {
+    category: "activity",
+    subcategory: "releases",
+    title: "Portcn v0.3.0",
+    href: "https://github.com/jayantrohila57/portcn/releases/tag/v0.3.0",
+    detail: "Port-conflict diagnosis",
+  },
+  {
+    category: "activity",
+    subcategory: "releases",
+    title: "Portcn v0.4.0",
+    href: "https://github.com/jayantrohila57/portcn/releases/tag/v0.4.0",
+    detail: "Service exposure and project attribution",
+  },
+  {
+    category: "activity",
+    subcategory: "releases",
+    title: "Portcn v0.6.0",
+    href: "https://github.com/jayantrohila57/portcn/releases/tag/v0.6.0",
+    detail: "Bounded waits and macOS discovery",
+  },
+  {
+    category: "activity",
+    subcategory: "releases",
+    title: "Portcn v0.6.1",
+    href: "https://github.com/jayantrohila57/portcn/releases/tag/v0.6.1",
+    detail: "Platform support clarification",
+  },
+  {
+    category: "activity",
+    subcategory: "releases",
+    title: "Tideview v0.0.1",
+    href: "https://github.com/jayantrohila57/tideview/releases/tag/v0.0.1",
+    detail: "First npm release",
+  },
+  {
+    category: "activity",
+    subcategory: "releases",
+    title: "Tideview v0.1.0",
+    href: "https://github.com/jayantrohila57/tideview/releases/tag/v0.1.0",
+    detail: "Plugin and runtime foundations",
+  },
+  {
+    category: "professional",
+    subcategory: "developer-profiles",
+    title: "VS Code Marketplace",
+    href: "https://marketplace.visualstudio.com/publishers/JayantRohila",
+    detail: "Public extension publisher profile",
+  },
+  {
+    category: "professional",
+    subcategory: "developer-profiles",
+    title: "Google Skills",
+    href: "https://www.skills.google/public_profiles/a8886ac2-1d1f-426e-b8cc-4ef6e759a59a",
+    detail: "Public Google Skills credential profile",
+  },
+  {
+    category: "professional",
+    subcategory: "developer-profiles",
+    title: "Stack Overflow \u00b7 contribution",
+    href: "https://stackoverflow.com/a/76960121",
+    detail:
+      "Public answer on deploying Sanity Studio with Next.js and Netlify (August 2023)",
+  },
+  {
+    category: "social",
+    subcategory: "communities",
+    title: "Reddit",
+    href: "https://www.reddit.com/user/JAYANT_ROHILA/",
+    detail: "Public community profile",
+  },
+  {
+    category: "social",
+    subcategory: "video",
+    title: "Twitch",
+    href: "https://www.twitch.tv/jayantrohila57",
+    detail: "Public Twitch profile",
+  },
+  {
+    category: "writing",
+    subcategory: "writing-profiles",
+    title: "Hashnode",
+    href: "https://hashnode.com/@jayantrohila",
+    detail: "Public writing profile",
+  },
   {
     category: "professional",
     subcategory: "career",
@@ -153,7 +303,7 @@ export const publicLinks = [
   {
     category: "open-source",
     subcategory: "repositories",
-    title: "Blender POC",
+    title: "Cube",
     href: "https://github.com/jayantrohila57/blender-poc",
     detail: "Public GitHub repository",
   },
@@ -599,3 +749,17 @@ export const publicLinks = [
     detail: "GitHub release",
   },
 ] satisfies readonly PublicLink[];
+
+const reviewedHrefs = new Set(reviewedLinks.map((item) => item.href));
+export const publicLinks: readonly PublicLink[] = [
+  ...reviewedLinks,
+  ...contributionRecords
+    .filter((item) => !reviewedHrefs.has(item.href))
+    .map((item) => ({
+      category: "activity" as const,
+      subcategory: "pull-requests" as const,
+      title: item.title,
+      href: item.href,
+      detail: `Merged public change · ${item.slug} · ${item.mergedOn}`,
+    })),
+];

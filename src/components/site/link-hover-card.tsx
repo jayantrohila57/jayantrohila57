@@ -71,7 +71,8 @@ export function LinkHoverCard({
     ? new URL(href).hostname.replace(/^www\./u, "")
     : undefined;
   const supported =
-    isExternal || (href.startsWith("/") && !href.startsWith("//"));
+    (isExternal && !href.startsWith("https://wa.me/")) ||
+    (href.startsWith("/") && !href.startsWith("//"));
   const image = metadata?.image !== badImage ? metadata?.image : undefined;
   const logo = metadata?.logo !== badLogo ? metadata?.logo : undefined;
   const brand = brandForHref(href);

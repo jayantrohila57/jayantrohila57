@@ -61,6 +61,11 @@ export const linkCategories = [
   },
 ] as const;
 
+/** Activity belongs on project and release pages, not the external links directory. */
+export const directoryLinkCategories = linkCategories.filter(
+  (category) => category.id !== "activity",
+);
+
 export type LinkCategory = (typeof linkCategories)[number]["id"];
 
 export type PublicLink = {

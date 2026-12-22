@@ -1,14 +1,15 @@
 import { type DefaultTreeAdapterTypes, parse } from "parse5";
+import { educationRecords } from "@/data/registry/education-data";
+import { experienceRecords } from "@/data/registry/experience-data";
 import { publicIdentity } from "@/data/registry/identity";
 import {
   getNavItem,
-  publicDirectory,
+  navigationRegistry,
 } from "@/data/registry/navigation-registry";
-import {
-  getProjectScreenshotPath,
-  projectHasScreenshot,
-} from "@/data/registry/project-media";
+import { getProjectPreview } from "@/data/registry/project-media";
+import { repositoryActionLinks } from "@/data/registry/repository-data";
 import { getAllWorkProjects } from "@/data/registry/work";
+import { getWritingPosts } from "@/data/registry/writing";
 import { fetchPublic, httpsUrl } from "./public-fetch";
 import type { LinkPreviewData } from "./types";
 
@@ -18,11 +19,23 @@ type Element = DefaultTreeAdapterTypes.Element;
 const ttl = 60 * 60 * 1000;
 const errorTtl = 10 * 60 * 1000;
 const allowed = new Set([
-  ...publicDirectory.map((item) => item.href),
+  ...navigationRegistry
+    .filter((item) => item.kind === "external")
+    .map((item) => item.href),
+  ...repositoryActionLinks.map((item) => item.href),
+  ...experienceRecords.map((item) => item.website),
+  ...getWritingPosts().flatMap((post) =>
+    post.references.map((reference) => reference.href),
+  ),
+  ...educationRecords.map((item) =>
+    item.kind === "degree" ? item.institutionLink.href : item.href,
+  ),
   ...getAllWorkProjects().flatMap((project) =>
-    [project.links.github, project.links.live].filter((url): url is string =>
-      Boolean(url),
-    ),
+    [
+      project.links.github,
+      project.links.live,
+      ...(project.references ?? []).map((ref) => ref.href),
+    ].filter((url): url is string => Boolean(url)),
   ),
 ]);
 const projects = new Map(
@@ -116,8 +129,8 @@ export function getLinkPreview(href: string): Promise<Metadata> {
       description: entry?.description,
       siteName: publicIdentity.name,
       image:
-        project && projectHasScreenshot(project.slug)
-          ? getProjectScreenshotPath(project.slug)
+        project && getProjectPreview(project.slug)?.kind === "screenshot"
+          ? getProjectPreview(project.slug)?.src
           : undefined,
     });
   }

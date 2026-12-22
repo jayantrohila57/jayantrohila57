@@ -1,0 +1,24 @@
+---
+title: "Understanding the agent loop"
+summary: "Build reliable agent execution around interpreting, planning, acting, observing and iterating."
+date: "2026-10-31"
+category: "ai"
+format: "article"
+tags: ["ai", "architecture"]
+references: [{"label": "Original LinkedIn post", "href": "https://www.linkedin.com/feed/update/urn:li:activity:7522309741105045504/", "description": "Public post by Jayant Rohila"}]
+distribution: {"linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7522309741105045504/"}
+---
+
+*Adapted from my original public LinkedIn post. The original is linked in References.*
+
+## How the loop progresses
+
+An agent first interprets the request and retrieves relevant context, then chooses its next step. It executes that step with an available tool or delegate, observes the result, updates its understanding and repeats until a completion or stop condition is reached.
+
+## Architectural considerations
+
+The surrounding application must budget and compress context, validate tool parameters, retain intermediate execution state and handle timeouts or failures. Iteration limits, authorization and approvals constrain actions; monitoring traces, tool calls, latency and cost makes problems easier to diagnose.
+
+## Loop versus harness
+
+The loop describes the sequence of decisions and actions. The harness supplies the operational infrastructure that helps that sequence run reliably and securely. The language model, tools, loop and harness therefore have distinct responsibilities.

@@ -18,6 +18,13 @@ export default function AboutPage() {
       description={page.description}
       illustration={page.illustration}
     >
+      <PageSection id={anchors.aboutStrengths} title={page.strengthsLabel}>
+        <ul className="max-w-3xl list-disc space-y-2 ps-5 text-sm leading-relaxed text-muted-foreground">
+          {page.strengths.map((strength) => (
+            <li key={strength}>{strength}</li>
+          ))}
+        </ul>
+      </PageSection>
       <PageSection id={anchors.aboutLinks} title={page.listLabel}>
         <IndexLinks
           label={page.listLabel}

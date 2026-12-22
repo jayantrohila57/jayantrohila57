@@ -1,18 +1,30 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { BrandMark } from "@/components/site/brand-mark";
 import { IndexLinks } from "@/components/site/index-links";
 import { LinkHoverCard } from "@/components/site/link-hover-card";
 import { PageSection } from "@/components/site/page-section";
 import { pageSectionGap } from "@/components/site/page-section-styles";
+import {
+  EngineeringPractices,
+  PublicToolbox,
+} from "@/components/site/profile-content";
+import { ProjectList } from "@/components/site/project-list";
 import { SectionHeading } from "@/components/site/section-heading";
 import { Button } from "@/components/ui/button";
-import { anchors } from "@/data/registry/anchors";
+import { anchors, experienceAnchor } from "@/data/registry/anchors";
+import { experienceRecords } from "@/data/registry/experience-data";
+import { experienceNav } from "@/data/registry/navigation";
 import { pageRegistry } from "@/data/registry/pages";
+import {
+  publicLabSlugs,
+  publicProjectLinks,
+} from "@/data/registry/profile-content";
 import { siteConfig } from "@/data/registry/site";
 import { getAllWorkProjects } from "@/data/registry/work";
 import { cn } from "@/lib/utils";
 
 const page = pageRegistry.home;
-const [workAction, contactAction] = page.actions;
+const [workAction, contactAction, githubAction] = page.actions;
 
 export default function HomePage() {
   const featured = getAllWorkProjects().filter((project) => project.featured);
@@ -42,6 +54,9 @@ export default function HomePage() {
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground">
           {page.headline}
         </p>
+        <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
+          {page.supportingLine}
+        </p>
         <div className="mt-7 flex flex-wrap gap-2.5">
           <Button
             size="xl"
@@ -66,20 +81,56 @@ export default function HomePage() {
           >
             {contactAction.label}
           </Button>
+          <Button
+            size="xl"
+            variant="outline"
+            render={
+              <LinkHoverCard
+                href={githubAction.destination.href}
+                previewTitle={githubAction.destination.label}
+                description={githubAction.destination.description}
+              />
+            }
+          >
+            <BrandMark brand="github" className="size-4" />
+            {githubAction.label}
+          </Button>
         </div>
       </div>
       <PageSection id={anchors.homeWork} title={page.featuredTitle}>
         <p className="mb-4 text-sm text-muted-foreground">
           {page.featuredDescription}
         </p>
+        <ProjectList label={page.featuredTitle} projects={featured} />
+      </PageSection>
+      <PageSection id={anchors.homeExperience} title={page.experienceTitle}>
         <IndexLinks
-          label={page.featuredTitle}
-          items={featured.map((project) => ({
-            title: project.title,
-            href: `/work/${project.slug}`,
-            description: project.summary,
-            meta: project.status,
+          label={page.experienceTitle}
+          items={experienceRecords.slice(0, 2).map((entry) => ({
+            title: entry.organization,
+            href: `${experienceNav.href}#${experienceAnchor(entry.organization)}`,
+            description: `${entry.title} · ${entry.period}`,
           }))}
+        />
+        <LinkHoverCard
+          href={experienceNav.href}
+          previewTitle={experienceNav.label}
+          className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline"
+        >
+          {experienceNav.label}
+          <ArrowRight aria-hidden="true" className="size-4" />
+        </LinkHoverCard>
+      </PageSection>
+      <PageSection id={anchors.homeEngineering} title={page.engineeringTitle}>
+        <EngineeringPractices />
+      </PageSection>
+      <PageSection id={anchors.homeTools} title={page.toolsTitle}>
+        <PublicToolbox />
+      </PageSection>
+      <PageSection id={anchors.homeLab} title={page.labTitle}>
+        <IndexLinks
+          label={page.labTitle}
+          items={publicProjectLinks(publicLabSlugs)}
         />
       </PageSection>
       <PageSection id={anchors.homeExplore} title={page.navLabel}>

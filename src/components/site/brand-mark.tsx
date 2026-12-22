@@ -1,4 +1,4 @@
-import { Globe } from "lucide-react";
+import { Globe, Mail, MessageCircle, Phone } from "lucide-react";
 import Image from "next/image";
 import { type Brand, brandForHref } from "@/data/registry/brands";
 import { brandAssets } from "@/data/registry/svgl-assets";
@@ -58,6 +58,19 @@ export function LinkBrandMark({
 }) {
   const brand = brandForHref(href);
   if (brand) return <BrandMark brand={brand} className={className} />;
+  const actionIcon = href.startsWith("mailto:")
+    ? Mail
+    : href.startsWith("tel:")
+      ? Phone
+      : href.startsWith("https://wa.me/")
+        ? MessageCircle
+        : undefined;
+  if (actionIcon) {
+    const Icon = actionIcon;
+    return (
+      <Icon aria-hidden="true" className={cn("size-4 shrink-0", className)} />
+    );
+  }
   if (!/^https?:\/\//iu.test(href)) return null;
   return (
     <Globe

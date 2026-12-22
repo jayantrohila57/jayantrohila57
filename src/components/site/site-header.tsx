@@ -11,6 +11,7 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { LinkBrandMark } from "@/components/site/brand-mark";
 import { LinkHoverCard } from "@/components/site/link-hover-card";
 import { SiteAvatar } from "@/components/site/site-avatar";
 import { SiteCommand } from "@/components/site/site-command";
@@ -32,14 +33,13 @@ import {
   type NavItem,
   resumeNav,
 } from "@/data/registry/navigation";
+import type { HeaderGroup } from "@/data/registry/navigation-registry";
 import type { SearchEntry } from "@/data/registry/search-index";
 import { siteConfig } from "@/data/registry/site";
 import { cn } from "@/lib/utils";
 
 const focus =
   "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
-
-type HeaderGroup = { item: NavItem; links: NavItem[] };
 
 export function SiteHeader({
   groups,
@@ -55,7 +55,7 @@ export function SiteHeader({
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md">
-      <div className="mx-auto grid min-h-16 max-w-6xl grid-cols-[1fr_auto] items-center gap-2 px-4 sm:px-6 lg:grid-cols-[1fr_auto_1fr] lg:gap-4 lg:px-8">
+      <div className="mx-auto grid min-h-16 max-w-6xl grid-cols-[1fr_auto] items-center gap-2 px-4 sm:px-6 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-4 lg:px-8">
         <LinkHoverCard
           previewTitle={siteConfig.author.name}
           description={homeNav.description}
@@ -74,17 +74,17 @@ export function SiteHeader({
 
         <NavigationMenu.Root
           aria-label="Primary"
-          className="hidden lg:block"
+          className="hidden justify-self-center lg:block"
           delay={90}
           closeDelay={160}
         >
           <NavigationMenu.List className="flex items-center gap-1">
-            {groups.map(({ item, links }) => (
+            {groups.map(({ item, columns }) => (
               <NavigationMenu.Item key={item.href} value={item.href}>
                 <NavigationMenu.Trigger
                   className={cn(
                     focus,
-                    "group flex min-h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground data-popup-open:bg-muted data-popup-open:text-foreground",
+                    "group flex min-h-9 items-center gap-1 rounded-lg px-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground data-popup-open:bg-muted data-popup-open:text-foreground",
                     isActive(item.href) && "bg-muted text-foreground",
                   )}
                 >
@@ -97,7 +97,7 @@ export function SiteHeader({
                   </NavigationMenu.Icon>
                 </NavigationMenu.Trigger>
                 <NavigationMenu.Content
-                  className="max-h-[min(65vh,30rem)] w-[min(24rem,var(--available-width))] overflow-auto p-2"
+                  className="max-h-[min(74vh,37rem)] w-[min(52rem,calc(100vw-2rem),var(--available-width))] overflow-auto p-3"
                   data-lenis-prevent
                 >
                   <LinkHoverCard
@@ -113,7 +113,7 @@ export function SiteHeader({
                     }
                     className={cn(
                       focus,
-                      "mb-1 flex items-center justify-between gap-2 rounded-lg bg-muted/55 px-3 py-2.5 hover:bg-muted",
+                      "mb-3 flex items-center justify-between gap-2 rounded-lg bg-muted/55 px-3 py-3 hover:bg-muted",
                     )}
                   >
                     <span>
@@ -126,41 +126,36 @@ export function SiteHeader({
                     </span>
                     <ArrowRight aria-hidden className="size-4 shrink-0" />
                   </LinkHoverCard>
-                  <ul>
-                    {links.map((link) => (
-                      <li key={link.href}>
-                        <LinkHoverCard
-                          href={link.href}
-                          previewTitle={link.label}
-                          description={link.description}
-                          render={
-                            <NavigationMenu.Link
-                              render={<Link href={link.href} />}
-                              closeOnClick
-                              active={pathname === link.href}
-                            />
-                          }
-                          className={cn(
-                            focus,
-                            "flex items-center justify-between gap-3 rounded-lg px-3 py-2 hover:bg-muted",
-                          )}
-                        >
-                          <span className="min-w-0">
-                            <span className="block text-sm font-medium">
-                              {link.label}
-                            </span>
-                            <span className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">
-                              {link.description}
-                            </span>
-                          </span>
-                          <ArrowRight
-                            aria-hidden
-                            className="size-3.5 shrink-0 text-muted-foreground"
-                          />
-                        </LinkHoverCard>
-                      </li>
+                  <div
+                    data-header-grid=""
+                    className={cn(
+                      "grid min-w-0 gap-x-3 gap-y-4",
+                      columns.length === 1
+                        ? "grid-cols-1"
+                        : columns.length === 2
+                          ? "grid-cols-2"
+                          : "grid-cols-3",
+                    )}
+                  >
+                    {columns.map((column) => (
+                      <div key={column.label} className="min-w-0">
+                        <p className="mb-1 px-2 text-xs font-semibold text-muted-foreground">
+                          {column.label}
+                        </p>
+                        <ul>
+                          {column.links.map((link) => (
+                            <li key={link.href}>
+                              <HeaderMenuLink
+                                item={link}
+                                pathname={pathname}
+                                compact={item.href === "/elsewhere"}
+                              />
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     ))}
-                  </ul>
+                  </div>
                 </NavigationMenu.Content>
               </NavigationMenu.Item>
             ))}
@@ -300,6 +295,71 @@ export function SiteHeader({
         </div>
       </div>
     </header>
+  );
+}
+
+function HeaderMenuLink({
+  item,
+  pathname,
+  compact = false,
+}: {
+  item: NavItem;
+  pathname: string;
+  compact?: boolean;
+}) {
+  const external = /^https:\/\//u.test(item.href);
+  return (
+    <LinkHoverCard
+      href={item.href}
+      previewTitle={item.label === "Browse all" ? item.description : item.label}
+      aria-label={
+        item.label === "Browse all"
+          ? `Browse all: ${item.description}`
+          : undefined
+      }
+      description={item.description}
+      render={
+        <NavigationMenu.Link
+          render={
+            <Link
+              href={item.href}
+              target={external ? "_blank" : undefined}
+              rel={external ? "noreferrer" : undefined}
+            />
+          }
+          closeOnClick
+          active={pathname === item.href}
+        />
+      }
+      className={cn(
+        focus,
+        "group flex gap-2.5 rounded-md px-2 hover:bg-muted",
+        compact ? "min-h-9 items-center py-1.5" : "min-h-13 items-start py-2",
+      )}
+    >
+      {external && <LinkBrandMark href={item.href} className="mt-0.5 size-4" />}
+      <span className="min-w-0 flex-1">
+        <span className="block text-sm font-medium leading-snug">
+          {item.label}
+        </span>
+        {!compact && (
+          <span className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+            {item.description}
+          </span>
+        )}
+      </span>
+      {external ? (
+        <ArrowUpRight
+          aria-hidden
+          className="mt-0.5 size-3.5 shrink-0 text-muted-foreground"
+        />
+      ) : (
+        <ArrowRight
+          aria-hidden
+          className="mt-0.5 size-3.5 shrink-0 text-muted-foreground"
+        />
+      )}
+    </LinkHoverCard>
   );
 }
 

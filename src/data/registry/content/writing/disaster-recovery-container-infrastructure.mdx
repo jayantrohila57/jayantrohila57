@@ -1,0 +1,24 @@
+---
+title: "Testing disaster recovery in containerized infrastructure"
+summary: "A practical recovery drill uncovered rollback, filesystem permission and concurrency risks in containerized infrastructure."
+date: "2026-11-29"
+category: "engineering"
+format: "article"
+tags: ["architecture", "product"]
+references: [{"label": "Original LinkedIn post", "href": "https://www.linkedin.com/feed/update/urn:li:activity:7532726707917791232/", "description": "Public post by Jayant Rohila"}]
+distribution: {"linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7532726707917791232/"}
+---
+
+*Adapted from my original public LinkedIn post. The original is linked in References.*
+
+## Design for restoration
+
+Creating an archive does not by itself prove that recovery will work. In a containerized lab I tested graceful shutdown before cold backups, compressed snapshots of persistent data, integrity checks using SHA-256 and staging before replacing live data. The process keeps a safety snapshot of the pre-restore state and has a rollback path.
+
+## When the first restore failed
+
+The drill intentionally removed a test resource. The first restore failed because filesystem ownership and permissions prevented the recovered infrastructure from functioning. Automatic rollback restored the pre-recovery state. After fixing permissions, a subsequent test restored the resource with its original identity.
+
+## Concurrency and recovery objectives
+
+Backup and restore operations must not modify data at the same time. The lab used process-owned execution locks and stale-lock detection, followed by regression tests. The next work is measuring recovery point and recovery time objectives, especially as deployments grow to include many interconnected services.
