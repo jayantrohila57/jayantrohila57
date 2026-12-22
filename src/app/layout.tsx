@@ -2,6 +2,7 @@ import "lenis/dist/lenis.css";
 import "./globals.css";
 
 import type { Metadata, Viewport } from "next";
+import { cacheLife } from "next/cache";
 import { Geist_Mono, Inter } from "next/font/google";
 import type { ReactNode } from "react";
 import { SiteAnalytics } from "@/components/site/site-analytics";
@@ -17,7 +18,17 @@ const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
 export const metadata: Metadata = baseMetadata;
 export const viewport: Viewport = baseViewport;
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+async function getPublicAnalyticsConfig() {
+  "use cache";
+  cacheLife("max");
+  return getAnalyticsConfig();
+}
+
+export default async function RootLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
   return (
     <html
       suppressHydrationWarning
@@ -26,7 +37,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     >
       <body className="relative isolate font-sans">
         <SiteThemeProvider>
-          <SiteAnalytics config={getAnalyticsConfig()}>
+          <SiteAnalytics config={await getPublicAnalyticsConfig()}>
             {children}
           </SiteAnalytics>
         </SiteThemeProvider>

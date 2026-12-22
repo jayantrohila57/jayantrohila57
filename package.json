@@ -11,7 +11,10 @@
     "types:check": "next typegen && tsc --noEmit",
     "lint": "biome check",
     "format": "biome format --write",
-    "verify:analytics": "tsx --test scripts/analytics-events.test.ts"
+    "verify:analytics": "tsx --test scripts/analytics-events.test.ts",
+    "verify:hardening": "node scripts/verify-hardening.mjs",
+    "verify:seo": "node scripts/verify-seo.mjs",
+    "test": "tsx --test scripts/*.test.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
@@ -19,17 +22,16 @@
     "@vercel/analytics": "^2.0.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "cn": "^0.5.2",
-    "fumadocs-core": "^16.17.8",
-    "fumadocs-mdx": "^15.4.10",
+    "fumadocs-core": "^17.0.3",
+    "fumadocs-mdx": "^16.1.6",
     "ipaddr.js": "^2.5.0",
     "lenis": "^1.3.32",
     "lucide-react": "^1.94.0",
-    "next": "16.3.8",
+    "next": "16.5.3",
     "next-themes": "^0.4.6",
     "parse5": "^8.1.1",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "tailwind-merge": "^3.7.3",
     "tw-animate-css": "^1.5.0",
     "zod": "^4.6.7"
@@ -41,18 +43,22 @@
     "safari >= 16.4"
   ],
   "devDependencies": {
-    "@biomejs/biome": "^2.5.14",
+    "@biomejs/biome": "^2.6.11",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/mdx": "^2.0.14",
-    "@types/node": "^26.6.1",
-    "@types/react": "^19.3.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "js-yaml": "^5.5.0",
+    "js-yaml": "^5.6.1",
     "pdf-lib": "^1.17.1",
     "postcss": "^8.5.35",
     "shadcn": "^4.24.1",
     "tailwindcss": "^4.3.5",
-    "tsx": "^4.21.0",
-    "typescript": "^7.0.2"
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  },
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=22.15.0"
   }
 }

@@ -12,7 +12,6 @@ export function SiteAvatar({ className }: { className?: string }) {
       )}
       height={48}
       src={githubAvatar}
-      unoptimized
       width={48}
     />
   );

@@ -16,7 +16,7 @@ import {
   Search,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { BrandMark } from "@/components/site/brand-mark";
 import { Button } from "@/components/ui/button";
 import {
@@ -34,6 +34,7 @@ import {
   CommandList,
   CommandPanel,
 } from "@/components/ui/command";
+import { Skeleton } from "@/components/ui/skeleton";
 import { brandForHref } from "@/data/registry/brands";
 import { searchSite, searchSummary } from "@/data/registry/search";
 import type { SearchEntry } from "@/data/registry/search-index";
@@ -74,11 +75,35 @@ function ResultIcon({ entry }: { entry: SearchEntry }) {
   );
 }
 
-export function SiteCommand({ items }: { items: readonly SearchEntry[] }) {
+let searchIndexRequest: Promise<readonly SearchEntry[]> | undefined;
+function loadSearchIndex() {
+  searchIndexRequest ??= fetch("/api/search-index", {
+    credentials: "omit",
+    signal: AbortSignal.timeout(10000),
+  })
+    .then(async (response) => {
+      if (!response.ok) throw new Error("Search index unavailable");
+      return (await response.json()) as readonly SearchEntry[];
+    })
+    .catch((error) => {
+      searchIndexRequest = undefined;
+      throw error;
+    });
+  return searchIndexRequest;
+}
+
+export function SiteCommand() {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const results = useMemo(() => searchSite(items, query), [items, query]);
+  const [items, setItems] = useState<readonly SearchEntry[]>();
+  const [loadError, setLoadError] = useState(false);
+  const load = useCallback(() => {
+    if (items) return;
+    setLoadError(false);
+    void loadSearchIndex().then(setItems, () => setLoadError(true));
+  }, [items]);
+  const results = useMemo(() => searchSite(items ?? [], query), [items, query]);
   const isBrowse = !query.trim();
   const groups = useMemo(() => {
     const drafts: ResultGroup[] = searchZones.map((zone) => ({
@@ -125,6 +150,11 @@ export function SiteCommand({ items }: { items: readonly SearchEntry[] }) {
     if (open) trackPortfolioEvent({ name: "search_open" });
   }, [open]);
 
+  useEffect(() => {
+    if (open && !items)
+      void loadSearchIndex().then(setItems, () => setLoadError(true));
+  }, [open, items]);
+
   function visit(item: SearchEntry) {
     trackPortfolioEvent({ name: "search_result_select", href: item.href });
     setOpen(false);
@@ -163,6 +193,8 @@ export function SiteCommand({ items }: { items: readonly SearchEntry[] }) {
             variant="ghost"
             aria-label="Search site"
             aria-keyshortcuts="Meta+K Control+K"
+            onPointerEnter={load}
+            onFocus={load}
           />
         }
       >
@@ -185,12 +217,39 @@ export function SiteCommand({ items }: { items: readonly SearchEntry[] }) {
         >
           <CommandInput
             aria-label="Search the entire site"
-            placeholder="Search pages, projects, posts, and profiles…"
+            placeholder="Search the entire site…"
           />
           <CommandPanel className="mt-1">
-            <CommandEmpty className="not-empty:p-6 text-sm">
-              No matching pages or links.
-            </CommandEmpty>
+            {!items ? (
+              loadError ? (
+                <div
+                  role="status"
+                  className="space-y-3 p-4 text-sm text-muted-foreground"
+                >
+                  <p>
+                    Search is temporarily unavailable. Check your connection and
+                    try again.
+                  </p>
+                  <Button variant="outline" onClick={load}>
+                    Retry search
+                  </Button>
+                </div>
+              ) : (
+                <div role="status" aria-busy="true" className="space-y-3 p-4">
+                  <span className="sr-only">Loading the site search index</span>
+                  {["pages", "work", "profiles"].map((zone) => (
+                    <Skeleton
+                      key={zone}
+                      className="h-10 w-full motion-reduce:animate-none"
+                    />
+                  ))}
+                </div>
+              )
+            ) : (
+              <CommandEmpty className="not-empty:p-6 text-sm">
+                No matching pages or links.
+              </CommandEmpty>
+            )}
             <CommandList
               data-lenis-prevent
               className="max-h-[min(58dvh,32rem)] not-empty:scroll-py-9 not-empty:p-2"
@@ -212,7 +271,10 @@ export function SiteCommand({ items }: { items: readonly SearchEntry[] }) {
                         {group.total}
                       </span>
                     </CommandGroupLabel>
-                    <div className="ms-3 ps-3" data-command-tree="">
+                    <div
+                      className="ms-2 ps-2 sm:ms-3 sm:ps-3"
+                      data-command-tree=""
+                    >
                       {group.items.map((item) => (
                         <CommandItem
                           key={item.href}
@@ -222,10 +284,10 @@ export function SiteCommand({ items }: { items: readonly SearchEntry[] }) {
                         >
                           <ResultIcon entry={item} />
                           <div className="min-w-0 flex-1">
-                            <span className="block truncate text-sm font-semibold">
+                            <span className="block text-sm font-semibold [overflow-wrap:anywhere] lg:truncate">
                               {item.label}
                             </span>
-                            <span className="block truncate text-xs text-muted-foreground">
+                            <span className="line-clamp-2 text-xs text-muted-foreground [overflow-wrap:anywhere] lg:truncate">
                               {searchSummary(item, query)}
                             </span>
                           </div>
@@ -251,12 +313,29 @@ export function SiteCommand({ items }: { items: readonly SearchEntry[] }) {
         </Command>
         <CommandFooter>
           <span aria-live="polite">
-            {isBrowse
-              ? `${results.length} indexed · Showing highlights`
-              : `${results.length} ${results.length === 1 ? "result" : "results"}`}
+            {!items
+              ? loadError
+                ? "Search unavailable"
+                : "Loading index…"
+              : isBrowse
+                ? `${results.length} indexed · Showing highlights`
+                : `${results.length} ${results.length === 1 ? "result" : "results"}`}
           </span>
-          <span className="hidden sm:inline">↑ ↓ Navigate · Enter to open</span>
-          <span>Esc to close</span>
+          <span className="hidden pointer-fine:sm:inline">
+            ↑ ↓ Navigate · Enter to open
+          </span>
+          <span className="hidden pointer-fine:sm:inline">Esc to close</span>
+          <CommandDialogPrimitive.Close
+            render={
+              <Button
+                variant="ghost"
+                size="sm"
+                className="min-h-11 shrink-0 pointer-fine:sm:hidden"
+              />
+            }
+          >
+            Close
+          </CommandDialogPrimitive.Close>
         </CommandFooter>
       </CommandDialogPopup>
     </CommandDialog>

@@ -216,7 +216,7 @@
   --muted: --alpha(var(--color-white) / 4%);
   --muted-foreground: color-mix(
     in srgb,
-    var(--color-neutral-500) 90%,
+    var(--color-neutral-500) 85%,
     var(--color-white)
   );
   --accent: --alpha(var(--color-white) / 4%);

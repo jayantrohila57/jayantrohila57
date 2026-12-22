@@ -1,3 +1,4 @@
+import { readdirSync } from "node:fs";
 import { createMDX } from "fumadocs-mdx/next";
 import { isIndexingEnabled } from "./src/lib/seo/indexing.mjs";
 
@@ -11,6 +12,10 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "DENY" },
   {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=(), payment=()",
+  },
+  {
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
@@ -18,7 +23,7 @@ const securityHeaders = [
       "form-action 'self'",
       "frame-ancestors 'none'",
       "object-src 'none'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com",
+      `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com https://www.google-analytics.com`,
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https:",
       "font-src 'self' data: https://fonts.gstatic.com",
@@ -27,7 +32,27 @@ const securityHeaders = [
   },
 ];
 
+// Build an exact allowlist from the content registry, not a second source of truth.
+function contentSlugs(collection) {
+  const slugs = readdirSync(
+    new URL(`./src/data/registry/content/${collection}/`, import.meta.url),
+  )
+    .filter((file) => /\.mdx?$/u.test(file))
+    .map((file) => file.replace(/\.mdx?$/u, ""));
+  if (!slugs.length || slugs.some((slug) => !/^[a-z0-9-]+$/u.test(slug)))
+    throw new Error(`Invalid public ${collection} route registry`);
+  return slugs;
+}
+
 const config = {
+  cacheComponents: true,
+  env: {
+    PORTFOLIO_PUBLIC_ROUTE_SLUGS: JSON.stringify({
+      work: contentSlugs("work"),
+      writing: contentSlugs("writing"),
+    }),
+  },
+  partialPrefetching: true,
   reactStrictMode: true,
   productionBrowserSourceMaps: false,
   poweredByHeader: false,
@@ -35,6 +60,15 @@ const config = {
     const noindex = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
     return [
       { source: "/:path*", headers: securityHeaders },
+      {
+        source: "/sw.js",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "no-cache, no-store, must-revalidate",
+          },
+        ],
+      },
       ...(isIndexingEnabled()
         ? [
             // A production deployment URL or an accidental alias is not canonical.
@@ -115,6 +149,8 @@ const config = {
   },
 };
 
-const withMDX = createMDX();
+const withMDX = createMDX({
+  macro: { include: ["src/data/registry/source.ts"] },
+});
 
 export default withMDX(config);

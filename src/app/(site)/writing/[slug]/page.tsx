@@ -27,8 +27,6 @@ import { cn } from "@/lib/utils";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return getWritingPosts().map(({ slug }) => ({ slug }));
 }

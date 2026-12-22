@@ -1,9 +1,6 @@
 import { fetchPublic, isRasterImage } from "@/lib/link-preview/public-fetch";
 import { getLinkPreview, isAllowedPreview } from "@/lib/link-preview/server";
 
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
-
 function mediaLink(
   href: string,
   kind: "image" | "logo",
@@ -18,8 +15,13 @@ export async function GET(request: Request) {
   const href = query.get("href") ?? "";
   if (!isAllowedPreview(href)) return new Response(null, { status: 404 });
 
-  const metadata = await getLinkPreview(href);
   const asset = query.get("asset");
+  if (asset && asset !== "image" && asset !== "logo")
+    return new Response(null, {
+      status: 400,
+      headers: { "Cache-Control": "no-store" },
+    });
+  const metadata = await getLinkPreview(href);
   if (asset) {
     const source =
       asset === "image"
@@ -37,13 +39,17 @@ export async function GET(request: Request) {
         headers: {
           "Content-Type": contentType,
           "X-Content-Type-Options": "nosniff",
-          "Cache-Control": "public, max-age=3600",
+          "Cache-Control":
+            "public, max-age=3600, s-maxage=3600, stale-while-revalidate=300",
         },
       });
     } catch {
       return new Response(null, {
         status: 404,
-        headers: { "Cache-Control": "public, max-age=300" },
+        headers: {
+          "Cache-Control":
+            "public, max-age=300, s-maxage=300, stale-while-revalidate=60",
+        },
       });
     }
   }
@@ -53,6 +59,11 @@ export async function GET(request: Request) {
       image: mediaLink(href, "image", metadata.image),
       logo: mediaLink(href, "logo", metadata.logo),
     },
-    { headers: { "Cache-Control": "public, max-age=300" } },
+    {
+      headers: {
+        "Cache-Control":
+          "public, max-age=300, s-maxage=300, stale-while-revalidate=60",
+      },
+    },
   );
 }

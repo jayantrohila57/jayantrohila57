@@ -240,12 +240,7 @@ export function getRepositoryRecord(slug: string) {
 }
 
 export type RepositoryActionKind =
-  | "source"
-  | "issues"
-  | "pulls"
-  | "releases"
-  | "stars"
-  | "forks";
+  "source" | "issues" | "pulls" | "releases" | "stars" | "forks";
 export type RepositoryAction = {
   kind: RepositoryActionKind;
   label: string;

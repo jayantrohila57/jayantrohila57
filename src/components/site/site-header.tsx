@@ -34,7 +34,6 @@ import {
   resumeNav,
 } from "@/data/registry/navigation";
 import type { HeaderGroup } from "@/data/registry/navigation-registry";
-import type { SearchEntry } from "@/data/registry/search-index";
 import { siteConfig } from "@/data/registry/site";
 import { trackPortfolioEvent } from "@/lib/analytics/events";
 import { cn } from "@/lib/utils";
@@ -42,13 +41,7 @@ import { cn } from "@/lib/utils";
 const focus =
   "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
-export function SiteHeader({
-  groups,
-  items,
-}: {
-  groups: HeaderGroup[];
-  items: readonly SearchEntry[];
-}) {
+export function SiteHeader({ groups }: { groups: HeaderGroup[] }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const desktopMenu = useRef<string | null>(null);
@@ -208,7 +201,7 @@ export function SiteHeader({
         </NavigationMenu.Root>
 
         <div className="flex items-center justify-end gap-1">
-          <SiteCommand items={items} />
+          <SiteCommand />
           <ThemePicker />
           <div className="ml-1 hidden items-center gap-1 lg:flex">
             <Button
