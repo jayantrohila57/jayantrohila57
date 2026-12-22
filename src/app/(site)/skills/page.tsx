@@ -56,13 +56,16 @@ export default function SkillsPage() {
       </div>
       {groups.map((group) => (
         <PageSection key={group.id} id={group.id} title={group.title}>
-          <ul className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-6">
+          <ul
+            data-mobile-skill-grid=""
+            className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-6"
+          >
             {group.skills.map((skill, index) => {
               return (
                 <li
                   key={skill.id}
                   className={cn(
-                    "site-link-tile min-w-0 bg-background p-4 sm:p-5 lg:col-span-2",
+                    "site-link-tile min-w-0 bg-background p-3 sm:p-5 lg:col-span-2",
                     group.skills.length % 2 === 1 &&
                       index === group.skills.length - 1 &&
                       "sm:col-span-2 lg:col-span-2",

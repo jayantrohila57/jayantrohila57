@@ -3,6 +3,7 @@ import {
   ArrowUpRight,
   BookOpen,
   BriefcaseBusiness,
+  ChevronDown,
   Code2,
   FileText,
   GitFork,
@@ -44,7 +45,94 @@ export function HomeExplore() {
       <p className="mb-5 max-w-2xl text-sm leading-relaxed text-muted-foreground">
         {copy.intro}
       </p>
-      <Frame className="border border-border p-1.5">
+      <div className="sm:hidden">
+        <ul className="divide-y divide-border border-y border-border">
+          {[
+            {
+              item: writing,
+              Icon: NotebookPen,
+              count: posts.length,
+              label: copy.articlesLabel,
+              recent: posts.slice(0, 2).map((post) => ({
+                title: post.title,
+                href: `/writing/${post.slug}`,
+                description: post.summary,
+              })),
+            },
+            {
+              item: openSource,
+              Icon: GitFork,
+              count: repositoryRecords.length,
+              label: copy.repoCountLabel,
+              recent: featuredRepos.map((project) => ({
+                title: project.title,
+                href: `/work/${project.slug}`,
+                description: project.summary,
+              })),
+            },
+          ].map(({ item, Icon, count, label, recent }) => (
+            <li key={item.href} className="py-1">
+              <div className="flex min-w-0 items-center gap-2">
+                <LinkHoverCard
+                  href={item.href}
+                  previewTitle={item.label}
+                  description={item.description}
+                  className="flex min-h-14 flex-1 items-center gap-3"
+                >
+                  <span className="site-tile-icon size-8">
+                    <Icon aria-hidden className="size-4" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold">
+                      {item.label}
+                    </span>
+                    <span className="block text-xs text-muted-foreground">
+                      {count} {label}
+                    </span>
+                  </span>
+                  <ArrowUpRight
+                    aria-hidden
+                    className="size-3.5 text-muted-foreground"
+                  />
+                </LinkHoverCard>
+              </div>
+              <details className="group/mobile-explore ms-11">
+                <summary className="flex min-h-9 cursor-pointer items-center gap-1.5 text-xs text-muted-foreground list-none">
+                  {item.href === writing.href
+                    ? copy.latestLabel
+                    : copy.repositoriesLabel}
+                  <ChevronDown
+                    aria-hidden
+                    className="size-3.5 group-open/mobile-explore:rotate-180"
+                  />
+                </summary>
+                <ul className="border-s border-border ps-3">
+                  {recent.map((link) => (
+                    <li key={link.href}>
+                      <LinkHoverCard
+                        href={link.href}
+                        previewTitle={link.title}
+                        description={link.description}
+                        className="flex min-h-11 items-center gap-2 text-xs font-medium"
+                      >
+                        {link.title}
+                        <ArrowUpRight
+                          aria-hidden
+                          className="size-3 shrink-0 text-muted-foreground"
+                        />
+                      </LinkHoverCard>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <Frame
+        data-mobile-explore-frame=""
+        className="hidden border border-border p-1.5 sm:flex"
+      >
         <div className="grid gap-1.5 md:grid-cols-2">
           <FramePanel className="explore-feature group/explore flex min-w-0 flex-col p-5 sm:p-6">
             <div className="explore-feature-top">
@@ -55,7 +143,7 @@ export function HomeExplore() {
                 <h3 className="mt-4 text-xl font-semibold tracking-tight sm:text-2xl">
                   {writing.label}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                <p className="explore-feature-description mt-2 text-sm leading-relaxed text-muted-foreground">
                   {copy.writingDescription}
                 </p>
                 <p className="mt-3 text-xs text-muted-foreground">
@@ -69,7 +157,7 @@ export function HomeExplore() {
                 <PageIllustration kind="writing" />
               </div>
             </div>
-            <div className="mt-5 border-t border-border pt-4">
+            <div className="explore-feature-recent mt-5 border-t border-border pt-4">
               <p className="mb-2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
                 {copy.latestLabel}
               </p>
@@ -117,7 +205,7 @@ export function HomeExplore() {
                 <h3 className="mt-4 text-xl font-semibold tracking-tight sm:text-2xl">
                   {openSource.label}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                <p className="explore-feature-description mt-2 text-sm leading-relaxed text-muted-foreground">
                   {copy.openSourceDescription}
                 </p>
                 <p className="mt-3 text-xs text-muted-foreground">
@@ -131,7 +219,7 @@ export function HomeExplore() {
                 <PageIllustration kind="projects" />
               </div>
             </div>
-            <div className="mt-5 border-t border-border pt-4">
+            <div className="explore-feature-recent mt-5 border-t border-border pt-4">
               <p className="mb-2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
                 {copy.repositoriesLabel}
               </p>

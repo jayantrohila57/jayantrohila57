@@ -87,7 +87,7 @@ export function PageFrame({
           aside
             ? "mt-6 grid gap-6 border-b border-border py-6 sm:py-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-12"
             : illustration
-              ? "mt-6 grid min-w-0 items-center gap-2 border-b border-border py-5 sm:mt-6 sm:grid-cols-[minmax(0,1fr)_minmax(12rem,0.55fr)] sm:gap-10 sm:py-8 lg:py-10"
+              ? "mt-3 grid min-w-0 items-center gap-1 border-b border-border py-4 sm:mt-6 sm:grid-cols-[minmax(0,1fr)_minmax(12rem,0.55fr)] sm:gap-10 sm:py-8 lg:py-10"
               : "mt-4 border-b border-border py-6 sm:mt-6 sm:py-8",
           backgroundGrid && "relative isolate",
         )}
@@ -128,7 +128,7 @@ export function PageFrame({
         </div>
         {aside}
         {illustration && (
-          <div className="page-header-art mx-auto w-full max-w-28 sm:max-w-72 lg:max-w-80">
+          <div className="page-header-art mx-auto w-full max-w-24 sm:max-w-72 lg:max-w-80">
             <PageIllustration kind={illustration} />
           </div>
         )}

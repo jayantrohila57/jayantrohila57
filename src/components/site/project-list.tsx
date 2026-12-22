@@ -102,6 +102,7 @@ export function RepositoryActions({
                 previewTitle={action.label}
                 description={action.description}
                 aria-label={action.description}
+                data-repo-action={action.kind}
                 className="inline-flex min-h-7 items-center gap-1.5 rounded-sm text-muted-foreground hover:text-foreground hover:underline hover:underline-offset-4 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none pointer-coarse:min-h-11"
               >
                 {Icon ? (
@@ -175,17 +176,24 @@ export function ProjectListItem({
   const preview = getProjectPreview(project.slug);
   const repo = getRepositoryRecord(project.slug);
   return (
-    <li className="group/project grid min-w-0 items-start gap-3 py-5 sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] sm:gap-5 lg:grid-cols-[minmax(0,17.5rem)_minmax(0,1fr)] lg:gap-6 group-data-[density=compact]/browser:grid-cols-1 group-data-[density=compact]/browser:py-3">
+    <li
+      data-project-list-row=""
+      className="group/project grid min-w-0 items-start gap-3 py-5 sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] sm:gap-5 lg:grid-cols-[minmax(0,17.5rem)_minmax(0,1fr)] lg:gap-6 group-data-[density=compact]/browser:grid-cols-1 group-data-[density=compact]/browser:py-3"
+    >
       <LinkHoverCard
         href={href}
         previewTitle={project.title}
         description={project.summary}
         aria-label={`View ${project.title}`}
+        data-project-thumbnail=""
         className="block min-w-0 rounded-md outline-none motion-safe:transition-[box-shadow] motion-safe:duration-500 hover:shadow-sm focus-visible:ring-2 focus-visible:ring-ring group-data-[density=compact]/browser:hidden"
       >
         <ProjectPreview project={project} compact />
       </LinkHoverCard>
-      <div className="flex min-w-0 flex-col gap-2.5 sm:py-0.5">
+      <div
+        data-project-copy=""
+        className="flex min-w-0 flex-col gap-2.5 sm:py-0.5"
+      >
         <div className="min-w-0">
           <div className="mb-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted-foreground">
             <span>{project.status}</span>
@@ -209,7 +217,10 @@ export function ProjectListItem({
               />
             </LinkHoverCard>
           </Heading>
-          <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground max-w-2xl">
+          <p
+            data-project-summary=""
+            className="mt-1.5 text-sm leading-relaxed text-muted-foreground max-w-2xl"
+          >
             {project.summary}
           </p>
           {project.links.live && (
@@ -227,6 +238,7 @@ export function ProjectListItem({
           )}
         </div>
         <ul
+          data-project-stack=""
           aria-label="Technology stack"
           className="flex flex-wrap items-center gap-1"
         >
@@ -254,7 +266,7 @@ export function ProjectListItem({
           )}
         </ul>
         {repo && (
-          <div className="pt-1">
+          <div data-project-repository="" className="pt-1">
             <RepositoryActions project={project} compact />
           </div>
         )}

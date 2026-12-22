@@ -23,7 +23,7 @@ export function PageFacts({ items }: { items: readonly PageFact[] }) {
         <div
           key={label}
           className={cn(
-            "flex min-w-0 items-center gap-2 bg-background p-3 sm:gap-3 sm:p-4",
+            "flex min-w-0 items-center gap-2 bg-background p-2.5 sm:gap-3 sm:p-4",
             items.length === 3 && "last:col-span-2 last:sm:col-span-1",
           )}
         >

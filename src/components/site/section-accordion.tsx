@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
-import { type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { readFragment } from "@/components/site/fragment-navigation";
 import {
   pageSectionGap,
@@ -24,6 +24,26 @@ export function SectionAccordion({
   variant?: "page" | "footer";
 }) {
   const [open, setOpen] = useState(sectionIds);
+
+  const initialFooter = useRef(false);
+  // The full footer remains visible on desktop, but phone visitors can opt into each zone.
+  useEffect(() => {
+    if (initialFooter.current) return;
+    initialFooter.current = true;
+    if (
+      variant !== "footer" ||
+      !window.matchMedia("(max-width: 639px)").matches
+    )
+      return;
+    const target = document.getElementById(readFragment());
+    setOpen(
+      sectionIds.filter((id) => {
+        const root = document.getElementById(id);
+        const zone = root?.closest("[data-section-disclosure]");
+        return target && zone?.contains(target);
+      }),
+    );
+  }, [sectionIds, variant]);
 
   useEffect(() => {
     function revealTarget() {

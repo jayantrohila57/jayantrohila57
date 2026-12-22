@@ -119,10 +119,10 @@ export function FreelanceServiceSelector({
                 <Icon aria-hidden className="size-5" />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block font-mono text-[10px] tracking-widest text-muted-foreground">
+                <span className="service-tab-number block font-mono text-[10px] tracking-widest text-muted-foreground">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className="mt-1 block text-base font-semibold leading-snug">
+                <span className="service-tab-label mt-1 block text-base font-semibold leading-snug">
                   {service.title}
                 </span>
               </span>
@@ -164,19 +164,19 @@ export function FreelanceServiceSelector({
               </div>
               <div className="service-preview-copy">
                 <div>
-                  <h3 className="text-xl font-semibold tracking-tight sm:text-2xl lg:text-3xl">
+                  <h3 className="text-base font-semibold tracking-tight sm:text-2xl lg:text-3xl">
                     {service.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:mt-3">
                     {service.description}
                   </p>
                 </div>
                 <div className="min-w-0">
-                  <ul className="grid gap-2.5">
+                  <ul className="grid gap-1.5 sm:gap-2.5">
                     {service.deliverables.map((deliverable) => (
                       <li
                         key={deliverable}
-                        className="flex items-start gap-2 text-sm leading-relaxed"
+                        className="flex items-start gap-2 text-xs leading-relaxed sm:text-sm"
                       >
                         <Check
                           aria-hidden
@@ -191,7 +191,7 @@ export function FreelanceServiceSelector({
                       href={example.href}
                       previewTitle={example.title}
                       description={example.description}
-                      className="group/link mt-5 inline-flex min-h-11 w-fit items-center gap-2 rounded-md text-sm font-semibold outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+                      className="group/link mt-2 inline-flex sm:mt-5 min-h-11 w-fit items-center gap-2 rounded-md text-sm font-semibold outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       See {example.title}
                       <ArrowRight

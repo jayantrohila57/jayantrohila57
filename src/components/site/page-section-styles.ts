@@ -1,4 +1,4 @@
-export const pageSectionGap = "gap-y-14 sm:gap-y-18";
+export const pageSectionGap = "gap-y-9 sm:gap-y-18";
 
 export const pageSectionTitle =
-  "text-2xl leading-tight font-semibold tracking-tight sm:text-3xl";
+  "text-xl leading-tight min-[420px]:text-2xl font-semibold tracking-tight sm:text-3xl";

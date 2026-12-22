@@ -45,7 +45,7 @@ export function IndexLinks({
   label: string;
 }) {
   return (
-    <Frame className="border border-border p-1.5">
+    <Frame data-mobile-index-frame="" className="border border-border p-1.5">
       <FramePanel className="p-0">
         <ul
           aria-label={label}
@@ -59,7 +59,7 @@ export function IndexLinks({
               localIcons[item.href as keyof typeof localIcons] ??
               (item.href.startsWith("/work/") ? FolderCode : FileText);
             const className =
-              "site-link-tile group flex h-full min-h-24 items-start gap-3 bg-background px-4 py-4 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:p-5";
+              "site-link-tile group flex h-full min-h-14 sm:min-h-24 items-start gap-3 bg-background px-2 py-3 sm:px-4 sm:py-4 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:p-5";
             const content = (
               <>
                 <span className="site-tile-icon">

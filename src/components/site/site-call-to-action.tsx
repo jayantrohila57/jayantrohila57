@@ -20,7 +20,7 @@ export function SiteCallToAction() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10 [--cta-line:color-mix(in_srgb,var(--foreground)_9%,transparent)] [background-image:linear-gradient(to_right,var(--cta-line)_1px,transparent_1px),linear-gradient(to_bottom,var(--cta-line)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_center,transparent_25%,black_100%)]"
         />
-        <div className="mx-auto flex max-w-4xl flex-col items-center px-4 py-9 sm:px-10 sm:py-12">
+        <div className="mx-auto flex max-w-4xl flex-col items-center px-4 py-6 sm:px-10 sm:py-12">
           <div className="mb-4 flex items-center gap-2 rounded-full border border-border bg-background px-2 py-1 pr-3">
             <SiteAvatar className="size-7" />
             <span className="text-xs font-medium">{publicIdentity.name}</span>
@@ -34,7 +34,7 @@ export function SiteCallToAction() {
           </div>
           <SectionHeading
             id={anchors.collaboration}
-            className="scroll-mt-44 justify-center text-3xl leading-[1.1] font-semibold tracking-tight text-balance outline-none sm:scroll-mt-52 sm:text-4xl lg:text-[2.75rem]"
+            className="scroll-mt-44 justify-center text-2xl leading-[1.1] font-semibold tracking-tight text-balance outline-none sm:scroll-mt-52 sm:text-4xl lg:text-[2.75rem]"
           >
             {copy.title}
           </SectionHeading>
@@ -43,7 +43,7 @@ export function SiteCallToAction() {
           </p>
           <ul
             aria-label={copy.contactLabel}
-            className="mt-7 grid w-full grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border text-left min-[820px]:grid-cols-4"
+            className="mt-4 sm:mt-7 grid w-full grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border text-left min-[820px]:grid-cols-4"
           >
             {primaryContactLinks.map((item) => (
               <li key={item.href} className="min-w-0 bg-background">
@@ -51,7 +51,7 @@ export function SiteCallToAction() {
                   href={item.href}
                   previewTitle={item.label}
                   description={item.description}
-                  className="group flex min-h-16 items-center gap-2 px-2 py-3 text-sm min-[420px]:px-3 font-medium transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none sm:gap-3 sm:px-4"
+                  className="group flex min-h-11 sm:min-h-16 items-center gap-2 px-2 py-3 text-sm min-[420px]:px-3 font-medium transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none sm:gap-3 sm:px-4"
                 >
                   <LinkBrandMark href={item.href} className="size-5 shrink-0" />
                   <span className="min-w-0 flex-1">

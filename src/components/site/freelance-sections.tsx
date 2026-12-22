@@ -1,4 +1,10 @@
-import { ArrowRight, ArrowUpRight, Check, Mail } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  ChevronDown,
+  Mail,
+} from "lucide-react";
 import { FreelanceServiceSelector } from "@/components/site/freelance-service-selector";
 import { LinkHoverCard } from "@/components/site/link-hover-card";
 import { ProcessIllustration } from "@/components/site/process-illustration";
@@ -28,7 +34,55 @@ export function FreelanceProcess() {
       <p className="mb-5 max-w-2xl text-sm leading-relaxed text-muted-foreground">
         {freelanceProcessIntro}
       </p>
-      <Frame className="border border-border p-1.5">
+      <ol className="mobile-process-list md:hidden">
+        {freelanceProcess.map((step, index) => (
+          <li key={step.id} data-process-step={step.id} className="relative">
+            <details name="mobile-process" className="group/process">
+              <summary className="mobile-process-summary">
+                <span className="mobile-process-number">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                    {step.phase}
+                  </span>
+                  <span className="mt-1 block text-sm font-semibold">
+                    {step.title}
+                  </span>
+                  <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
+                    {step.outcome}
+                  </span>
+                </span>
+                <ChevronDown
+                  aria-hidden
+                  className="size-4 shrink-0 text-muted-foreground transition-transform duration-500 group-open/process:rotate-180 motion-reduce:transition-none"
+                />
+              </summary>
+              <div className="mobile-process-body">
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  {step.description}
+                </p>
+                <ProcessIllustration kind={step.id} />
+                <ul className="grid gap-1.5">
+                  {step.checkpoints.map((checkpoint) => (
+                    <li
+                      key={checkpoint}
+                      className="flex items-start gap-2 text-xs"
+                    >
+                      <Check
+                        aria-hidden
+                        className="mt-0.5 size-3.5 shrink-0 text-info-foreground"
+                      />
+                      {checkpoint}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </details>
+          </li>
+        ))}
+      </ol>
+      <Frame className="hidden border border-border p-1.5 md:flex">
         <ol className="grid min-w-0 gap-1.5 md:grid-cols-2 lg:grid-cols-12">
           {freelanceProcess.map((step, index) => {
             const wide = index === 0 || index === 3;
@@ -122,7 +176,7 @@ export function WorkflowCallToAction() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 [--workflow-dot:color-mix(in_srgb,var(--foreground)_12%,transparent)] [background-image:radial-gradient(circle,var(--workflow-dot)_0.75px,transparent_1px)] [background-size:20px_20px] [mask-image:linear-gradient(to_bottom,transparent,black_20%,black_80%,transparent),linear-gradient(to_right,transparent,black_20%,black_80%,transparent)] [mask-composite:intersect]"
       />
-      <div className="mx-auto grid w-full max-w-6xl min-w-0 items-center gap-8 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-12 lg:px-8 lg:py-24">
+      <div className="mx-auto grid w-full max-w-6xl min-w-0 items-center gap-4 px-4 py-8 sm:gap-8 sm:px-6 sm:py-20 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-12 lg:px-8 lg:py-24">
         <div className="min-w-0">
           <p className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-muted-foreground">
             <span aria-hidden className="workflow-status-dot" />
@@ -169,7 +223,7 @@ export function WorkflowCallToAction() {
           strokeWidth="0.8"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="mx-auto h-auto w-full max-w-64 text-muted-foreground/80 sm:max-w-80 lg:max-w-none"
+          className="mx-auto h-auto w-full max-w-40 text-muted-foreground/80 sm:max-w-80 lg:max-w-none"
         >
           <rect
             x="6"

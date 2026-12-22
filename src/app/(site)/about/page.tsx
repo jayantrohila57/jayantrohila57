@@ -24,15 +24,18 @@ export default function AboutPage() {
     >
       <JsonLd data={profilePageStructuredData()} />
       <PageSection id={anchors.aboutStrengths} title={page.strengthsLabel}>
-        <Frame className="border border-border p-1.5">
+        <Frame
+          data-mobile-about-frame=""
+          className="border border-border p-1.5"
+        >
           <ul className="grid gap-1.5 sm:grid-cols-3">
             {page.strengths.map((strength, index) => (
               <li key={strength} className="min-w-0">
-                <FramePanel className="site-link-tile flex h-full flex-col p-5 sm:p-6">
+                <FramePanel className="site-link-tile about-strength flex h-full flex-col p-5 sm:p-6">
                   <span className="font-mono text-xs text-info-foreground">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <div className="mx-auto my-4 w-full max-w-56">
+                  <div className="about-strength-art mx-auto my-4 w-full max-w-56">
                     <TechnicalIllustration
                       kind={
                         index === 0

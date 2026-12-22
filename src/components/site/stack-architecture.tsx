@@ -2,6 +2,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { TechnologyMark } from "@/components/site/brand-mark";
 import { LinkHoverCard } from "@/components/site/link-hover-card";
 import { SectionHeading } from "@/components/site/section-heading";
+import { StackNodeDisclosure } from "@/components/site/stack-node-disclosure";
 import { TechnicalIllustration } from "@/components/site/technical-illustration";
 import { Button } from "@/components/ui/button";
 import { Frame, FramePanel } from "@/components/ui/frame";
@@ -32,92 +33,117 @@ function StackNode({
       className="group/stack h-full min-w-0 border border-border outline-none transition-[border-color,box-shadow] duration-200 hover:border-foreground/75 hover:shadow-[0_0_0_1px_color-mix(in_srgb,var(--foreground)_18%,transparent)] focus-within:border-foreground/75 focus-within:shadow-[0_0_0_1px_color-mix(in_srgb,var(--foreground)_18%,transparent)] motion-reduce:transition-none"
     >
       <FramePanel className="flex min-w-0 flex-1 flex-col p-4 transition-colors group-hover/stack:border-foreground/35 group-focus-within/stack:border-foreground/35 sm:p-5 motion-reduce:transition-none">
-        <div
-          className={cn(
-            "grid min-w-0 items-center gap-3",
-            compact
-              ? "sm:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:grid-cols-1"
-              : "sm:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)]",
-          )}
-        >
-          <div>
-            <SectionHeading
-              as="h3"
-              id={toolGroupAnchor(id)}
-              className="text-lg font-semibold tracking-tight"
-            >
-              {title}
-            </SectionHeading>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              {description}
-            </p>
-          </div>
-          <div className="flex min-w-0 items-center justify-center">
-            <TechnicalIllustration kind={id} />
-          </div>
-        </div>
-        <ul aria-label="Capabilities" className="mt-3 flex flex-col gap-1.5">
-          {capabilities.map((capability) => (
-            <li
-              key={capability}
-              className="flex items-start gap-2 text-xs leading-relaxed"
-            >
-              <Check
-                aria-hidden
-                className="mt-0.5 size-3.5 shrink-0 text-muted-foreground"
-              />
-              {capability}
-            </li>
-          ))}
-        </ul>
-        <ul
-          aria-label={`${title} technologies`}
-          className="mt-4 flex flex-wrap gap-1.5"
-        >
-          {tools.map(({ label, href }) => {
-            const content = (
-              <>
-                <TechnologyMark technology={label} className="size-3.5" />
-                {label}
-              </>
-            );
-            const style =
-              "inline-flex min-h-8 items-center gap-1.5 rounded-md border border-border px-2 text-xs";
-            return (
-              <li key={label}>
-                {href ? (
-                  <LinkHoverCard
-                    href={href}
-                    previewTitle={label}
-                    className={cn(
-                      style,
-                      "outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:min-h-11 motion-reduce:transition-none",
-                    )}
-                  >
-                    {content}
-                  </LinkHoverCard>
-                ) : (
-                  <span className={cn(style, "text-muted-foreground")}>
-                    {content}
-                  </span>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-        <div className="mt-auto pt-3">
-          <LinkHoverCard
-            href={example.href}
-            previewTitle={example.label}
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-sm text-xs font-medium outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:min-h-11"
+        <StackNodeDisclosure anchor={toolGroupAnchor(id)} title={title}>
+          <div
+            className={cn(
+              "stack-node-header grid min-w-0 items-center gap-3",
+              compact
+                ? "sm:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:grid-cols-1"
+                : "sm:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)]",
+            )}
           >
-            {example.label}
-            <ArrowUpRight
-              aria-hidden
-              className="size-3.5 text-muted-foreground motion-safe:transition-transform motion-safe:group-hover/stack:translate-x-0.5 motion-safe:group-hover/stack:-translate-y-0.5"
-            />
-          </LinkHoverCard>
-        </div>
+            <div>
+              <SectionHeading
+                as="h3"
+                id={toolGroupAnchor(id)}
+                className="text-lg font-semibold tracking-tight"
+              >
+                {title}
+              </SectionHeading>
+              <p
+                data-stack-detail=""
+                className="mt-2 text-sm leading-relaxed text-muted-foreground"
+              >
+                {description}
+              </p>
+            </div>
+            <div
+              data-stack-detail=""
+              className="stack-node-art flex min-w-0 items-center justify-center"
+            >
+              <TechnicalIllustration kind={id} />
+            </div>
+          </div>
+          <div data-stack-compact-tools="" className="hidden">
+            {tools.slice(0, 4).map(({ label }) => (
+              <TechnologyMark
+                key={label}
+                technology={label}
+                className="size-4"
+              />
+            ))}
+            <span className="text-[11px] text-muted-foreground">
+              {tools.length} technologies
+            </span>
+          </div>
+          <ul
+            data-stack-detail=""
+            aria-label="Capabilities"
+            className="mt-3 flex flex-col gap-1.5"
+          >
+            {capabilities.map((capability) => (
+              <li
+                key={capability}
+                className="flex items-start gap-2 text-xs leading-relaxed"
+              >
+                <Check
+                  aria-hidden
+                  className="mt-0.5 size-3.5 shrink-0 text-muted-foreground"
+                />
+                {capability}
+              </li>
+            ))}
+          </ul>
+          <ul
+            data-stack-detail=""
+            aria-label={`${title} technologies`}
+            className="mt-4 flex flex-wrap gap-1.5"
+          >
+            {tools.map(({ label, href }) => {
+              const content = (
+                <>
+                  <TechnologyMark technology={label} className="size-3.5" />
+                  {label}
+                </>
+              );
+              const style =
+                "inline-flex min-h-8 items-center gap-1.5 rounded-md border border-border px-2 text-xs";
+              return (
+                <li key={label}>
+                  {href ? (
+                    <LinkHoverCard
+                      href={href}
+                      previewTitle={label}
+                      className={cn(
+                        style,
+                        "outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:min-h-11 motion-reduce:transition-none",
+                      )}
+                    >
+                      {content}
+                    </LinkHoverCard>
+                  ) : (
+                    <span className={cn(style, "text-muted-foreground")}>
+                      {content}
+                    </span>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+          <div data-stack-detail="" className="mt-auto pt-3">
+            <LinkHoverCard
+              href={example.href}
+              previewTitle={example.label}
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-sm text-xs font-medium outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:min-h-11"
+            >
+              {example.label}
+              <ArrowUpRight
+                aria-hidden
+                className="size-3.5 text-muted-foreground motion-safe:transition-transform motion-safe:group-hover/stack:translate-x-0.5 motion-safe:group-hover/stack:-translate-y-0.5"
+              />
+            </LinkHoverCard>
+          </div>
+        </StackNodeDisclosure>
       </FramePanel>
     </Frame>
   );
@@ -143,7 +169,7 @@ function MobileEdge({
       <span
         data-stack-mobile-flow=""
         className={cn(
-          "relative h-6 w-px border-s border-foreground/30",
+          "relative h-3 w-px border-s border-foreground/30",
           dashed && "border-dashed",
         )}
         aria-hidden
@@ -152,7 +178,7 @@ function MobileEdge({
       <span
         data-stack-mobile-flow=""
         className={cn(
-          "relative h-6 w-px border-s border-foreground/30",
+          "relative h-3 w-px border-s border-foreground/30",
           dashed && "border-dashed",
         )}
         aria-hidden
@@ -349,7 +375,7 @@ export function StackArchitecture() {
 
         <ArchitectureEdge type="integrations" />
         <MobileEdge label={stackArchitecture.integrations.label} />
-        <div className="relative grid min-w-0 gap-8 ps-4 border-s border-border lg:grid-cols-2 lg:gap-x-[12%] lg:border-s-0 lg:ps-0">
+        <div className="relative grid min-w-0 gap-3 ps-3 border-s border-border lg:grid-cols-2 lg:gap-x-[12%] lg:border-s-0 lg:ps-0">
           <div
             data-stack-rail=""
             className="pointer-events-none absolute left-1/2 top-0 hidden h-full w-px border-s border-dashed border-muted-foreground/65 lg:block"
@@ -365,7 +391,7 @@ export function StackArchitecture() {
               <span
                 aria-hidden
                 data-stack-branch-flow=""
-                className="absolute -start-4 top-6 w-4 border-t border-border lg:hidden"
+                className="absolute -start-3 top-6 w-3 border-t border-border lg:hidden"
               />
               <p className="mb-2 font-mono text-[10px] text-muted-foreground lg:hidden">
                 {stackArchitecture.integrations.connections[index]}
@@ -380,7 +406,7 @@ export function StackArchitecture() {
         <p className="mb-3 font-mono text-[10px] uppercase tracking-widest text-muted-foreground lg:sr-only">
           {stackArchitecture.operations.label}
         </p>
-        <div className="relative grid min-w-0 gap-8 border-s border-dashed border-muted-foreground/45 ps-4 lg:grid-cols-3 lg:gap-x-[4.5%] lg:border-s-0 lg:ps-0">
+        <div className="relative grid min-w-0 gap-3 border-s border-dashed border-muted-foreground/45 ps-3 lg:grid-cols-3 lg:gap-x-[4.5%] lg:border-s-0 lg:ps-0">
           <div
             data-stack-rail=""
             aria-hidden="true"
@@ -391,7 +417,7 @@ export function StackArchitecture() {
               <span
                 aria-hidden
                 data-stack-branch-flow=""
-                className="absolute -start-4 top-6 w-4 border-t border-dashed border-muted-foreground/45 lg:hidden"
+                className="absolute -start-3 top-6 w-3 border-t border-dashed border-muted-foreground/45 lg:hidden"
               />
               {node(id, true)}
             </div>
