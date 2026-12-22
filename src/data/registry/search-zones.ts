@@ -1,3 +1,4 @@
+import { educationNav } from "./navigation";
 import type { SearchEntry } from "./search-index";
 
 export const searchZones = [
@@ -40,6 +41,7 @@ export function zoneForSearchEntry(entry: SearchEntry): SearchZone {
     ["writing", "open-source", "activity"].includes(entry.category)
   )
     return "work";
+  if (entry.parent === educationNav.href) return "pages";
   if (
     /^\/(work|writing)(?:[/#]|$)/u.test(entry.href) ||
     entry.kind === "external"

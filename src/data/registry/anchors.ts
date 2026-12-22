@@ -1,6 +1,7 @@
 /** Public fragments are kept here so links and search target the same visible heading. */
 export const anchors = {
   overview: "overview",
+  homeWork: "selected-work",
   homeExplore: "explore",
   workIndex: "lab",
   writingIndex: "engineering",
@@ -9,7 +10,12 @@ export const anchors = {
   contactOptions: "contact-options",
   support: "support-work",
   resumeDownload: "download-resume",
-  resumeExperience: "experience",
+  experienceHistory: "experience",
+  educationDegrees: "education",
+  educationCredentials: "certifications",
+  relatedPages: "related-pages",
+  resumeSkills: "technical-skills",
+  projectFacts: "at-a-glance",
   projectLinks: "project-links",
   projectStack: "project-stack",
   articleLinks: "article-navigation",
@@ -43,4 +49,12 @@ export function experienceAnchor(organization: string) {
 }
 export function technologyAnchor(name: string) {
   return `technology-${slugAnchor(name)}`;
+}
+
+export function certificationAnchor(credential: string) {
+  return `credential-${slugAnchor(credential)}`;
+}
+
+export function institutionAnchor(institution: string) {
+  return `institution-${slugAnchor(institution)}`;
 }

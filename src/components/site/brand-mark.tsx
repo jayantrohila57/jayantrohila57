@@ -7,12 +7,15 @@ import { cn } from "@/lib/utils";
 export function BrandMark({
   brand,
   className,
+  appearance = "auto",
 }: {
   brand: Brand;
   className?: string;
+  appearance?: "auto" | "dark";
 }) {
   const asset = brandAssets[brand];
   const dark = "dark" in asset ? asset.dark : undefined;
+  const followsTheme = appearance === "auto" && !!dark;
   return (
     <span
       aria-hidden="true"
@@ -23,13 +26,16 @@ export function BrandMark({
     >
       <Image
         alt=""
-        src={asset.light}
+        src={appearance === "dark" && dark ? dark : asset.light}
         width={16}
         height={16}
         unoptimized
-        className={cn("size-full object-contain", dark && "dark:hidden")}
+        className={cn(
+          "size-full object-contain",
+          followsTheme && "dark:hidden",
+        )}
       />
-      {dark && (
+      {followsTheme && dark && (
         <Image
           alt=""
           src={dark}

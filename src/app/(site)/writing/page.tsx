@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { IndexLinks } from "@/components/site/index-links";
 import { PageFrame } from "@/components/site/page-frame";
-import { SectionHeading } from "@/components/site/section-heading";
+import { PageSection } from "@/components/site/page-section";
 import { identityPageTitle } from "@/data/registry/identity";
 import { pageRegistry } from "@/data/registry/pages";
 import { getWritingPosts } from "@/data/registry/writing";
@@ -17,14 +17,9 @@ export default function WritingPage() {
       eyebrow={page.eyebrow}
       title={page.nav.label}
       description={page.description}
+      illustration={page.illustration}
     >
-      <section aria-labelledby={page.sectionId} className="scroll-mt-24">
-        <SectionHeading
-          id={page.sectionId}
-          className="mb-2 text-lg font-semibold"
-        >
-          {page.sectionLabel}
-        </SectionHeading>
+      <PageSection id={page.sectionId} title={page.sectionLabel}>
         <IndexLinks
           label={page.listLabel}
           items={posts.map((post) => ({
@@ -34,7 +29,7 @@ export default function WritingPage() {
             meta: `${post.readingTimeMinutes} min read`,
           }))}
         />
-      </section>
+      </PageSection>
     </PageFrame>
   );
 }

@@ -1,5 +1,14 @@
-// Local artwork from the upstream SVGL catalog. See docs/SVGL.md.
+// Local third-party brand marks. Sources are listed in docs/SVGL.md.
 export const brandAssets = {
+  anthropic: {
+    light: "/brands/anthropic.svg",
+    dark: "/brands/anthropic-dark.svg",
+  },
+  "google-cloud": { light: "/brands/google-cloud.svg" },
+  freecodecamp: {
+    light: "/brands/freecodecamp.svg",
+    dark: "/brands/freecodecamp-dark.svg",
+  },
   github: {
     light: "/brands/github.svg",
     dark: "/brands/github-dark.svg",

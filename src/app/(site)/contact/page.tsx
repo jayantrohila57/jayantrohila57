@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { IndexLinks } from "@/components/site/index-links";
 import { PageFrame } from "@/components/site/page-frame";
-import { SectionHeading } from "@/components/site/section-heading";
+import { PageSection } from "@/components/site/page-section";
 import { anchors } from "@/data/registry/anchors";
 import { identityPageTitle } from "@/data/registry/identity";
 import {
@@ -20,32 +20,20 @@ export default function ContactPage() {
       eyebrow={page.eyebrow}
       title={page.nav.label}
       description={page.description}
+      illustration={page.illustration}
     >
-      <SectionHeading
-        id={anchors.contactOptions}
-        className="mb-2 text-lg font-semibold"
-      >
-        {page.listLabel}
-      </SectionHeading>
-      <IndexLinks
-        label={page.listLabel}
-        items={contactLinks.map((item) => ({
-          title: item.label,
-          href: item.href,
-          external: true,
-        }))}
-      />
+      <PageSection id={anchors.contactOptions} title={page.listLabel}>
+        <IndexLinks
+          label={page.listLabel}
+          items={contactLinks.map((item) => ({
+            title: item.label,
+            href: item.href,
+            external: true,
+          }))}
+        />
+      </PageSection>
       {supportLinks.length > 0 && (
-        <section
-          aria-labelledby={page.support.id}
-          className="mt-8 max-w-3xl border-t border-border pt-5"
-        >
-          <SectionHeading
-            id={page.support.id}
-            className="text-xl font-semibold tracking-tight"
-          >
-            {page.support.title}
-          </SectionHeading>
+        <PageSection id={page.support.id} title={page.support.title}>
           <IndexLinks
             label={page.support.listLabel}
             items={supportLinks.map((item) => ({
@@ -55,7 +43,7 @@ export default function ContactPage() {
               external: true,
             }))}
           />
-        </section>
+        </PageSection>
       )}
     </PageFrame>
   );

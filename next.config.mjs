@@ -59,8 +59,16 @@ const config = {
       { source: "/work/patternlab", destination: "/work", permanent: true },
       { source: "/work/inkly-cms", destination: "/work", permanent: true },
       { source: "/about/overview", destination: "/about", permanent: true },
-      { source: "/career/timeline", destination: "/about", permanent: true },
-      { source: "/career/education", destination: "/about", permanent: true },
+      {
+        source: "/career/timeline",
+        destination: "/experience",
+        permanent: true,
+      },
+      {
+        source: "/career/education",
+        destination: "/education",
+        permanent: true,
+      },
       { source: "/work/projects", destination: "/work", permanent: true },
       { source: "/projects", destination: "/work", permanent: true },
       { source: "/blog", destination: "/writing", permanent: true },

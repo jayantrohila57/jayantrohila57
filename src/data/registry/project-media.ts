@@ -1,3 +1,5 @@
+export const projectScreenshotSize = { width: 1280, height: 720 } as const;
+
 import type { PortfolioProject } from "@/data/registry/portfolio";
 
 /** Captured demo screenshots live under `public/projects/{slug}.png`. */

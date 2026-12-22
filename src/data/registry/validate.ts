@@ -5,6 +5,7 @@ import {
   contactNav,
   homeNav,
   mainNav,
+  profileNav,
   resumeFile,
   resumeNav,
 } from "./navigation";
@@ -32,7 +33,14 @@ export function validatePublicRegistry() {
     if (seen.has(key)) throw new Error(`Duplicate public link: ${link.title}`);
     seen.add(key);
   }
-  const routes = [homeNav, ...mainNav, resumeNav, contactNav, resumeFile];
+  const routes = [
+    homeNav,
+    ...mainNav,
+    ...profileNav,
+    resumeNav,
+    contactNav,
+    resumeFile,
+  ];
   const paths = new Set<string>(routes.map(({ href }) => href));
   if (paths.size !== routes.length) throw new Error("Duplicate registry route");
   for (const route of routes) {

@@ -15,6 +15,10 @@ import { useEffect, useState } from "react";
 import { LinkBrandMark } from "@/components/site/brand-mark";
 import { readFragment } from "@/components/site/fragment-navigation";
 import { LinkHoverCard } from "@/components/site/link-hover-card";
+import {
+  CollapsibleSection,
+  SectionAccordion,
+} from "@/components/site/section-accordion";
 import { SectionHeading } from "@/components/site/section-heading";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -151,33 +155,28 @@ export function DirectoryLinks({ links }: { links: readonly NavItem[] }) {
             No matching links. Try a platform like GitHub or a topic like AI.
           </p>
         )}
-        <div className="space-y-10 sm:space-y-12">
+        <SectionAccordion sectionIds={linkCategories.map(({ id }) => id)}>
           {groups
             .filter((group) => group.links.length > 0)
             .map((group) => {
               const Icon = icons[group.icon];
               return (
-                <section
+                <CollapsibleSection
                   key={group.id}
-                  className="scroll-mt-24"
-                  aria-labelledby={group.id}
-                >
-                  <div className="mb-4 flex items-center gap-3">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-muted text-foreground">
-                      <Icon aria-hidden className="size-4" />
+                  id={group.id}
+                  title={group.title}
+                  leading={
+                    <span
+                      aria-hidden="true"
+                      className="grid size-8 shrink-0 place-items-center rounded-md bg-muted text-muted-foreground"
+                    >
+                      <Icon className="size-4" />
                     </span>
-                    <div className="min-w-0">
-                      <SectionHeading
-                        id={group.id}
-                        className="text-xl font-semibold tracking-tight"
-                      >
-                        {group.title}
-                      </SectionHeading>
-                      <p className="text-sm text-muted-foreground">
-                        {group.subtitle}
-                      </p>
-                    </div>
-                  </div>
+                  }
+                >
+                  <p className="mb-4 text-sm text-muted-foreground">
+                    {group.subtitle}
+                  </p>
                   <div className="space-y-4">
                     {group.subcategories.map(([id, label]) => {
                       const subLinks = group.links.filter(
@@ -231,10 +230,10 @@ export function DirectoryLinks({ links }: { links: readonly NavItem[] }) {
                       );
                     })}
                   </div>
-                </section>
+                </CollapsibleSection>
               );
             })}
-        </div>
+        </SectionAccordion>
       </div>
     </div>
   );

@@ -1,16 +1,21 @@
 import {
   anchors,
+  certificationAnchor,
   directoryGroupAnchor,
   experienceAnchor,
   footerGroupAnchor,
   footerSectionAnchor,
   footerZoneAnchor,
+  institutionAnchor,
   technologyAnchor,
 } from "./anchors";
+import { educationRecords } from "./education-data";
+import { experienceRecords } from "./experience-data";
 import { linkCategories } from "./link-categories";
 import type { NavItem } from "./navigation";
 import { footerZones, navigationRegistry } from "./navigation-registry";
-import { pageRegistry } from "./pages";
+import { pageRegistry, relatedPagesLabel } from "./pages";
+import { getPublicProjectSections } from "./project-sections";
 import { resumeData } from "./resume-data";
 import { getWritingPages, slugFromDoc } from "./source";
 import { getAllWorkProjects } from "./work";
@@ -64,18 +69,29 @@ for (const page of [
   pageRegistry.work,
   pageRegistry.writing,
   pageRegistry.about,
+  pageRegistry.experience,
+  pageRegistry.education,
   pageRegistry.elsewhere,
   pageRegistry.resume,
   pageRegistry.contact,
 ]) {
   update(page.nav.href, { text: `${page.eyebrow} ${page.description}` });
 }
+section(
+  "/",
+  anchors.homeWork,
+  pageRegistry.home.featuredTitle,
+  "Home",
+  pageRegistry.home.featuredDescription,
+);
+for (const group of pageRegistry.work.groups)
+  section("/work", group.id, group.title, pageRegistry.work.nav.label);
 section("/", anchors.homeExplore, pageRegistry.home.navLabel, "Home");
 section(
   "/work",
   anchors.workIndex,
   pageRegistry.work.sectionLabel,
-  "Work",
+  pageRegistry.work.nav.label,
   pageRegistry.work.description,
 );
 section(
@@ -118,19 +134,79 @@ section(
   pageRegistry.resume.download.label,
   "Résumé",
 );
+const { experience, education } = pageRegistry;
 section(
-  "/resume",
-  anchors.resumeExperience,
-  pageRegistry.resume.experienceLabel,
-  "Résumé",
+  experience.nav.href,
+  anchors.experienceHistory,
+  experience.sectionLabel,
+  experience.nav.label,
 );
-for (const item of resumeData.experience) {
+for (const item of experienceRecords) {
   section(
-    "/resume",
+    experience.nav.href,
     experienceAnchor(item.organization),
     item.organization,
-    "Résumé",
+    experience.nav.label,
     `${item.title} · ${item.period}`,
+    item.bullets.join(" "),
+  );
+}
+for (const [id, label, kind] of [
+  [anchors.educationDegrees, education.degreesLabel, "degree"],
+  [anchors.educationCredentials, education.credentialsLabel, "certification"],
+] as const) {
+  section(
+    education.nav.href,
+    id,
+    label,
+    education.nav.label,
+    "",
+    educationRecords
+      .filter((item) => item.kind === kind)
+      .map((item) => [item.credential, item.institution, item.period].join(" "))
+      .join(" "),
+  );
+}
+for (const page of [
+  pageRegistry.work,
+  experience,
+  education,
+  pageRegistry.resume,
+]) {
+  section(
+    page.nav.href,
+    anchors.relatedPages,
+    relatedPagesLabel,
+    page.nav.label,
+  );
+}
+section(
+  "/resume",
+  anchors.resumeSkills,
+  pageRegistry.resume.skillsLabel,
+  "Résumé",
+  "",
+  resumeData.skills.join(" "),
+);
+
+for (const item of educationRecords) {
+  if (item.kind === "degree") {
+    section(
+      education.nav.href,
+      institutionAnchor(item.institution),
+      item.institution,
+      education.nav.label,
+      `${item.credential} · ${item.period}`,
+    );
+    continue;
+  }
+  section(
+    education.nav.href,
+    certificationAnchor(item.credential),
+    item.credential,
+    education.nav.label,
+    `${item.institution} · ${item.period}`,
+    item.summary,
   );
 }
 
@@ -157,13 +233,31 @@ for (const category of linkCategories) {
 
 for (const project of getAllWorkProjects()) {
   const href = `/work/${project.slug}`;
+  const content = getPublicProjectSections(project);
+  section(
+    href,
+    anchors.projectFacts,
+    pageRegistry.project.factsLabel,
+    project.title,
+    project.status,
+  );
+  for (const block of content)
+    section(
+      href,
+      block.id,
+      block.title,
+      project.title,
+      block.body[0],
+      block.body.join(" "),
+    );
   update(href, {
-    context: "Work",
+    context: pageRegistry.work.nav.label,
     text: [
       project.description,
       project.summary,
       project.year,
       project.status,
+      ...content.flatMap((block) => block.body),
     ].join(" "),
     keywords: project.stack,
   });

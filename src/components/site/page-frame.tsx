@@ -1,5 +1,10 @@
 import { Fragment, type ReactNode } from "react";
 import { LinkHoverCard } from "@/components/site/link-hover-card";
+import {
+  PageIllustration,
+  type PageIllustrationKind,
+} from "@/components/site/page-illustration";
+import { pageSectionGap } from "@/components/site/page-section-styles";
 import { SectionHeading } from "@/components/site/section-heading";
 import {
   Breadcrumb,
@@ -11,6 +16,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { anchors } from "@/data/registry/anchors";
 import { getBreadcrumbs } from "@/lib/breadcrumbs";
+import { cn } from "@/lib/utils";
 
 export function PageFrame({
   path,
@@ -19,6 +25,8 @@ export function PageFrame({
   description,
   children,
   aside,
+  illustration,
+  variant = "standard",
 }: {
   path: string;
   title: string;
@@ -26,8 +34,11 @@ export function PageFrame({
   description: string;
   children?: ReactNode;
   aside?: ReactNode;
+  illustration?: PageIllustrationKind;
+  variant?: "standard" | "reading";
 }) {
   const crumbs = getBreadcrumbs(path);
+  const backgroundGrid = variant === "standard" && !aside;
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pt-6 pb-12 sm:px-6 sm:pt-8 sm:pb-20 lg:px-8">
@@ -59,13 +70,23 @@ export function PageFrame({
           ))}
         </BreadcrumbList>
       </Breadcrumb>
-      <div
-        className={
+      <header
+        className={cn(
           aside
             ? "mt-6 grid gap-6 rounded-2xl border border-border bg-muted/45 p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-10 lg:p-10"
-            : "mt-9 border-b border-border pb-8 sm:mt-12 sm:pb-10"
-        }
+            : illustration
+              ? "mt-6 grid min-w-0 grid-cols-[minmax(0,1fr)_5rem] items-center gap-3 border-b border-border pb-6 sm:mt-8 sm:grid-cols-[minmax(0,1fr)_13rem] sm:gap-8 sm:pb-8"
+              : "mt-6 border-b border-border pb-6 sm:mt-8 sm:pb-8",
+          backgroundGrid && "relative isolate",
+        )}
       >
+        {backgroundGrid && (
+          <div
+            aria-hidden="true"
+            data-page-title-grid=""
+            className="pointer-events-none absolute inset-0 -z-10 [--title-grid-line:color-mix(in_srgb,var(--foreground)_12%,transparent)] [background-image:linear-gradient(to_right,var(--title-grid-line)_1px,transparent_1px),linear-gradient(to_bottom,var(--title-grid-line)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_78%_48%,black,transparent_72%)]"
+          />
+        )}
         <div>
           <p className="mb-2.5 font-mono text-[11px] font-medium tracking-[.15em] text-muted-foreground uppercase">
             {eyebrow}
@@ -74,17 +95,32 @@ export function PageFrame({
             as="h1"
             permalink={false}
             id={anchors.overview}
-            className="max-w-3xl text-4xl leading-tight font-semibold tracking-[-.045em] text-balance sm:text-5xl"
+            className={cn(
+              "max-w-3xl leading-tight font-semibold tracking-tight text-balance",
+              variant === "standard"
+                ? "text-4xl sm:text-[2.75rem]"
+                : "text-3xl sm:text-4xl",
+            )}
           >
             {title}
           </SectionHeading>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-pretty text-muted-foreground">
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-pretty text-muted-foreground">
             {description}
           </p>
         </div>
         {aside}
-      </div>
-      {children && <div className="pt-7 sm:pt-10">{children}</div>}
+        {illustration && <PageIllustration kind={illustration} />}
+      </header>
+      {children && (
+        <div
+          className={cn(
+            "grid grid-cols-[minmax(0,1fr)] pt-7 sm:pt-10",
+            pageSectionGap,
+          )}
+        >
+          {children}
+        </div>
+      )}
     </div>
   );
 }

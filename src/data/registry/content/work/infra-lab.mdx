@@ -1,0 +1,29 @@
+---
+title: Infra Lab
+summary: A modular Docker Compose starting point for repeatable local infrastructure experiments.
+repo: https://github.com/jayantrohila57/infra-lab
+years: '2026'
+role: Independent developer
+stack: [Docker Compose, Bash, GitHub Actions]
+featured: false
+order: 8
+eyebrow: Infrastructure lab
+description: Shared networking, environment naming, and operational scripts without a bundled application.
+status: Open source · Local template
+categories: [Infrastructure labs]
+workEngagement: personal
+visualType: architecture
+sections:
+  - id: design
+    title: Template design
+    body:
+      - Services live in optional Compose fragments. The repository provides shared networking and project naming so experiments can add just the services they need.
+  - id: operations
+    title: Operations
+    body:
+      - Scripts cover deployment, status, health checks, backups, and restores. Restores verify the archive and take a safety snapshot before replacing local data.
+  - id: scope
+    title: What is included
+    body:
+      - This is a template, not a hosted service. It does not ship an application or a cloud emulator, and local runtime data stays out of Git.
+---

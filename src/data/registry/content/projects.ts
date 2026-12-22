@@ -6,6 +6,10 @@ export const PROJECT_SLUGS = [
   "modelry",
   "stats-on-spotify",
   "jayantrohila57",
+  "portcn",
+  "tideview",
+  "infra-lab",
+  "dns-lab",
 ] as const;
 
 export type ProjectSlug = (typeof PROJECT_SLUGS)[number];

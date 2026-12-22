@@ -32,3 +32,6 @@ SVG files are served locally. The marks identify third-party brands and remain t
 | Snapchat | [light](https://svgl.app/library/snapchat.svg) |
 | YouTube | [light](https://svgl.app/library/youtube.svg) |
 | Buy Me a Coffee | [light](https://svgl.app/library/bmc.svg) |
+| Anthropic | [light](https://svgl.app/library/anthropic_black.svg) · [dark](https://svgl.app/library/anthropic_white.svg) |
+| Google Cloud | [mark](https://svgl.app/library/google-cloud.svg) |
+| freeCodeCamp | [Simple Icons](https://cdn.simpleicons.org/freecodecamp) (dark recolor for contrast) |

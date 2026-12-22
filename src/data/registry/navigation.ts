@@ -13,7 +13,7 @@ export type NavItem = {
 
 export const mainNav = [
   {
-    label: "Work",
+    label: "Projects",
     href: "/work",
     description: "Projects and case studies",
     parent: "/",
@@ -29,7 +29,7 @@ export const mainNav = [
   {
     label: "About",
     href: "/about",
-    description: "Experience and background",
+    description: "Profile and background",
     parent: "/",
     kind: "page",
   },
@@ -41,6 +41,26 @@ export const mainNav = [
     kind: "page",
   },
 ] as const satisfies readonly NavItem[];
+
+export const experienceNav = {
+  label: "Experience",
+  href: "/experience",
+  description: "Employment, internships, and responsibilities",
+  parent: "/about",
+  kind: "page",
+  keywords: ["career", "employment", "roles", "work history"],
+} as const satisfies NavItem;
+
+export const educationNav = {
+  label: "Education",
+  href: "/education",
+  description: "Degrees, diploma, and certifications",
+  parent: "/about",
+  kind: "page",
+  keywords: ["school", "degree", "diploma", "certificates"],
+} as const satisfies NavItem;
+
+export const profileNav = [experienceNav, educationNav] as const;
 
 export const homeNav = {
   label: "Home",

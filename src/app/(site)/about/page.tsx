@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { IndexLinks } from "@/components/site/index-links";
 import { PageFrame } from "@/components/site/page-frame";
-import { SectionHeading } from "@/components/site/section-heading";
+import { PageSection } from "@/components/site/page-section";
 import { anchors } from "@/data/registry/anchors";
 import { identityPageTitle } from "@/data/registry/identity";
 import { pageRegistry } from "@/data/registry/pages";
@@ -16,20 +16,18 @@ export default function AboutPage() {
       eyebrow={page.eyebrow}
       title={page.nav.label}
       description={page.description}
+      illustration={page.illustration}
     >
-      <SectionHeading
-        id={anchors.aboutLinks}
-        className="mb-2 text-lg font-semibold"
-      >
-        {page.listLabel}
-      </SectionHeading>
-      <IndexLinks
-        label={page.listLabel}
-        items={page.links.map((item) => ({
-          title: item.label,
-          href: item.href,
-        }))}
-      />
+      <PageSection id={anchors.aboutLinks} title={page.listLabel}>
+        <IndexLinks
+          label={page.listLabel}
+          items={page.links.map((item) => ({
+            title: item.label,
+            href: item.href,
+            description: item.description,
+          }))}
+        />
+      </PageSection>
     </PageFrame>
   );
 }

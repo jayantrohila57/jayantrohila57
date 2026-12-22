@@ -1,0 +1,29 @@
+---
+title: Portcn
+summary: Linux-first CLI that connects a local port to the process, service, or project behind it.
+repo: https://github.com/jayantrohila57/portcn
+years: '2026'
+role: Independent developer
+stack: [TypeScript, Node.js, pnpm, Turborepo]
+featured: true
+order: 6
+eyebrow: Developer tooling
+description: Inspect listeners, diagnose conflicts, and check local services without changing the running system.
+status: Open source · Published on npm
+categories: [Developer tooling]
+workEngagement: personal
+visualType: terminal
+sections:
+  - id: purpose
+    title: Why I built it
+    body:
+      - A port conflict starts with a small question and often sends you across several system tools. Portcn gathers the listener and what can be observed about its owner into one place.
+  - id: workflow
+    title: What it does
+    body:
+      - List and inspect TCP and UDP listeners, check local service readiness, and use a terminal dashboard or versioned JSON output. A read-only Docker inventory adds context when a container is involved.
+  - id: platform-scope
+    title: Platform scope
+    body:
+      - Linux is the primary target. macOS support covers a smaller set of listener commands; Windows listener discovery is not implemented. Discovery is read-only and does not start or stop services.
+---

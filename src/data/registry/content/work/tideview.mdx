@@ -1,0 +1,29 @@
+---
+title: Tideview
+summary: An open-source foundation for exploring container runtimes through terminal and local web interfaces.
+repo: https://github.com/jayantrohila57/tideview
+years: '2026'
+role: Independent developer
+stack: [TypeScript, Node.js, Ink, React, Vite, Fastify, COSS UI]
+featured: false
+order: 7
+eyebrow: Developer tooling
+description: One CLI distribution, shared platform contracts, and a plugin lifecycle for future container integrations.
+status: Open source · Early foundation on npm
+categories: [Developer tooling]
+workEngagement: personal
+visualType: terminal
+sections:
+  - id: architecture
+    title: Architecture
+    body:
+      - The plugin SDK and registry are separate from the CLI, terminal interface, and web interface. These pieces share contracts instead of making each interface depend on a specific container engine.
+  - id: shipped
+    title: What is available
+    body:
+      - The current foundation packages an Ink terminal interface and a Vite web interface behind one CLI, with a local API scaffold and a plugin lifecycle.
+  - id: scope
+    title: What is not shipped
+    body:
+      - The current release line does not probe engines or ship Docker and Podman plugins. The interfaces demonstrate the architecture, not a complete container management dashboard.
+---

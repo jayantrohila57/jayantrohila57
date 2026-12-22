@@ -6,15 +6,13 @@ import {
   Plus,
 } from "lucide-react";
 import { LinkBrandMark } from "@/components/site/brand-mark";
-import {
-  FooterAccordion,
-  FooterZoneHeading,
-  FooterZonePanel,
-} from "@/components/site/footer-accordion";
 import { LinkHoverCard } from "@/components/site/link-hover-card";
+import {
+  CollapsibleSection,
+  SectionAccordion,
+} from "@/components/site/section-accordion";
 import { SectionHeading } from "@/components/site/section-heading";
 import { SiteAvatar } from "@/components/site/site-avatar";
-import { AccordionItem } from "@/components/ui/accordion";
 import {
   anchors,
   footerGroupAnchor,
@@ -110,121 +108,119 @@ export function SiteFooter() {
         </div>
 
         <nav aria-label="Footer sitemap">
-          <FooterAccordion zoneIds={footerZones.map((zone) => zone.id)}>
+          <SectionAccordion
+            variant="footer"
+            sectionIds={footerZones.map((zone) => footerZoneAnchor(zone.id))}
+          >
             {footerZones.map((zone) => (
-              <AccordionItem
+              <CollapsibleSection
                 key={zone.id}
-                value={zone.id}
-                data-footer-zone={zone.id}
-                className="border-0"
+                id={footerZoneAnchor(zone.id)}
+                title={zone.label}
+                variant="footer"
               >
-                <FooterZoneHeading id={footerZoneAnchor(zone.id)}>
-                  {zone.label}
-                </FooterZoneHeading>
-                <FooterZonePanel>
-                  <div
-                    className={
-                      zone.groups.length > 2
-                        ? "grid grid-cols-1 gap-x-7 gap-y-5 md:grid-cols-2 xl:grid-cols-3 xl:gap-x-8"
-                        : "grid grid-cols-1 gap-x-8 gap-y-5 md:grid-cols-2"
-                    }
-                  >
-                    {zone.groups.map((group) => (
-                      <section
-                        key={group.id}
-                        className="min-w-0"
-                        aria-labelledby={footerGroupAnchor(group.id)}
+                <div
+                  className={
+                    zone.groups.length > 2
+                      ? "grid grid-cols-1 gap-x-7 gap-y-5 md:grid-cols-2 xl:grid-cols-3 xl:gap-x-8"
+                      : "grid grid-cols-1 gap-x-8 gap-y-5 md:grid-cols-2"
+                  }
+                >
+                  {zone.groups.map((group) => (
+                    <section
+                      key={group.id}
+                      className="min-w-0"
+                      aria-labelledby={footerGroupAnchor(group.id)}
+                    >
+                      <SectionHeading
+                        as="h3"
+                        permalink={false}
+                        id={footerGroupAnchor(group.id)}
+                        label={group.label}
+                        className="mb-2.5 text-[13px] font-semibold tracking-tight"
                       >
-                        <SectionHeading
-                          as="h3"
-                          permalink={false}
-                          id={footerGroupAnchor(group.id)}
-                          label={group.label}
-                          className="mb-2.5 text-[13px] font-semibold tracking-tight"
+                        <LinkHoverCard
+                          href={group.overview.href}
+                          previewTitle={group.label}
+                          description={group.overview.description}
+                          className={`inline-flex min-h-6 min-w-0 max-w-full items-center gap-1 rounded-sm hover:underline hover:underline-offset-4 pointer-coarse:min-h-11 ${focus}`}
                         >
-                          <LinkHoverCard
-                            href={group.overview.href}
-                            previewTitle={group.label}
-                            description={group.overview.description}
-                            className={`inline-flex min-h-6 min-w-0 max-w-full items-center gap-1 rounded-sm hover:underline hover:underline-offset-4 pointer-coarse:min-h-11 ${focus}`}
-                          >
-                            <span className="min-w-0 truncate">
-                              {group.label}
-                            </span>
-                            <ArrowRight
-                              aria-hidden
-                              className="size-3 shrink-0 text-muted-foreground"
-                            />
-                          </LinkHoverCard>
-                        </SectionHeading>
-                        <div
-                          className={
-                            group.sections.length > 2
-                              ? "grid grid-cols-1 gap-x-5 gap-y-4 min-[400px]:grid-cols-2 md:grid-cols-1 xl:grid-cols-[repeat(auto-fit,minmax(8.75rem,1fr))]"
-                              : "grid grid-cols-1 gap-x-5 gap-y-4 min-[400px]:grid-cols-2 md:grid-cols-1 lg:grid-cols-2"
-                          }
-                        >
-                          {group.sections.map((section) => {
-                            const more = section.links.slice(visiblePerSection);
-                            return (
-                              <div key={section.label} className="min-w-0">
-                                <SectionHeading
-                                  as="h4"
-                                  permalink={false}
-                                  id={footerSectionAnchor(group.id, section.id)}
-                                  className="mb-0.5 font-mono text-[10px] leading-4 tracking-wide text-muted-foreground uppercase"
-                                >
-                                  {section.label}
-                                </SectionHeading>
-                                <ul>
-                                  {section.links
-                                    .slice(0, visiblePerSection)
-                                    .map((item) => (
+                          <span className="min-w-0 truncate">
+                            {group.label}
+                          </span>
+                          <ArrowRight
+                            aria-hidden
+                            className="size-3 shrink-0 text-muted-foreground"
+                          />
+                        </LinkHoverCard>
+                      </SectionHeading>
+                      <div
+                        className={
+                          group.sections.length > 2
+                            ? "grid grid-cols-1 gap-x-5 gap-y-4 min-[400px]:grid-cols-2 md:grid-cols-1 xl:grid-cols-[repeat(auto-fit,minmax(8.75rem,1fr))]"
+                            : "grid grid-cols-1 gap-x-5 gap-y-4 min-[400px]:grid-cols-2 md:grid-cols-1 lg:grid-cols-2"
+                        }
+                      >
+                        {group.sections.map((section) => {
+                          const more = section.links.slice(visiblePerSection);
+                          return (
+                            <div key={section.label} className="min-w-0">
+                              <SectionHeading
+                                as="h4"
+                                permalink={false}
+                                id={footerSectionAnchor(group.id, section.id)}
+                                className="mb-0.5 font-mono text-[10px] leading-4 tracking-wide text-muted-foreground uppercase"
+                              >
+                                {section.label}
+                              </SectionHeading>
+                              <ul>
+                                {section.links
+                                  .slice(0, visiblePerSection)
+                                  .map((item) => (
+                                    <li key={item.href}>
+                                      <FooterLink item={item} />
+                                    </li>
+                                  ))}
+                              </ul>
+                              {more.length > 0 && (
+                                <details className="group/more">
+                                  <summary
+                                    className={`flex min-h-6 w-fit cursor-pointer list-none items-center gap-1 rounded-sm text-xs font-medium hover:underline hover:underline-offset-4 pointer-coarse:min-h-11 [&::-webkit-details-marker]:hidden ${focus}`}
+                                  >
+                                    <Plus
+                                      aria-hidden
+                                      className="size-3 group-open/more:rotate-45"
+                                    />
+                                    <span className="group-open/more:hidden">
+                                      Show {more.length} more
+                                    </span>
+                                    <span className="hidden group-open/more:inline">
+                                      Show fewer
+                                    </span>
+                                    <span className="sr-only">
+                                      {" "}
+                                      in {section.label}
+                                    </span>
+                                  </summary>
+                                  <ul>
+                                    {more.map((item) => (
                                       <li key={item.href}>
                                         <FooterLink item={item} />
                                       </li>
                                     ))}
-                                </ul>
-                                {more.length > 0 && (
-                                  <details className="group/more">
-                                    <summary
-                                      className={`flex min-h-6 w-fit cursor-pointer list-none items-center gap-1 rounded-sm text-xs font-medium hover:underline hover:underline-offset-4 pointer-coarse:min-h-11 [&::-webkit-details-marker]:hidden ${focus}`}
-                                    >
-                                      <Plus
-                                        aria-hidden
-                                        className="size-3 group-open/more:rotate-45"
-                                      />
-                                      <span className="group-open/more:hidden">
-                                        Show {more.length} more
-                                      </span>
-                                      <span className="hidden group-open/more:inline">
-                                        Show fewer
-                                      </span>
-                                      <span className="sr-only">
-                                        {" "}
-                                        in {section.label}
-                                      </span>
-                                    </summary>
-                                    <ul>
-                                      {more.map((item) => (
-                                        <li key={item.href}>
-                                          <FooterLink item={item} />
-                                        </li>
-                                      ))}
-                                    </ul>
-                                  </details>
-                                )}
-                              </div>
-                            );
-                          })}
-                        </div>
-                      </section>
-                    ))}
-                  </div>
-                </FooterZonePanel>
-              </AccordionItem>
+                                  </ul>
+                                </details>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </section>
+                  ))}
+                </div>
+              </CollapsibleSection>
             ))}
-          </FooterAccordion>
+          </SectionAccordion>
         </nav>
 
         <div

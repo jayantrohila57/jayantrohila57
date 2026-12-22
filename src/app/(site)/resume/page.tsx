@@ -1,13 +1,14 @@
 import { Download } from "lucide-react";
 import type { Metadata } from "next";
+import { CareerSkills } from "@/components/site/career-sections";
 import { LinkHoverCard } from "@/components/site/link-hover-card";
 import { PageFrame } from "@/components/site/page-frame";
-import { SectionHeading } from "@/components/site/section-heading";
+import { PageSection } from "@/components/site/page-section";
+import { RelatedPages } from "@/components/site/related-pages";
 import { Button } from "@/components/ui/button";
-import { anchors, experienceAnchor } from "@/data/registry/anchors";
+import { anchors } from "@/data/registry/anchors";
 import { identityPageTitle } from "@/data/registry/identity";
 import { pageRegistry } from "@/data/registry/pages";
-import { resumeData } from "@/data/registry/resume-data";
 
 const page = pageRegistry.resume;
 export const metadata: Metadata = { title: identityPageTitle(page.nav.label) };
@@ -19,52 +20,25 @@ export default function ResumePage() {
       eyebrow={page.eyebrow}
       title={page.nav.label}
       description={page.description}
+      illustration={page.illustration}
     >
-      <SectionHeading
-        id={anchors.resumeDownload}
-        className="mb-2 text-lg font-semibold"
-      >
-        {page.download.label}
-      </SectionHeading>
-      <Button
-        size="lg"
-        render={
-          <LinkHoverCard
-            href={page.download.href}
-            previewTitle={page.download.label}
-            download
-          />
-        }
-      >
-        <Download aria-hidden data-icon="inline-start" />
-        {page.download.label}
-      </Button>
-      <section className="mt-8 max-w-2xl" aria-label={page.experienceLabel}>
-        <SectionHeading
-          id={anchors.resumeExperience}
-          className="mb-3 text-lg font-semibold"
+      <PageSection id={anchors.resumeDownload} title={page.download.label}>
+        <Button
+          size="lg"
+          render={
+            <LinkHoverCard
+              href={page.download.href}
+              previewTitle={page.download.label}
+              download
+            />
+          }
         >
-          {page.experienceLabel}
-        </SectionHeading>
-        <ul className="divide-y divide-border">
-          {resumeData.experience.map((entry) => (
-            <li key={entry.organization} className="py-3">
-              <SectionHeading
-                as="h3"
-                permalink={false}
-                id={experienceAnchor(entry.organization)}
-                label={entry.organization}
-                className="text-sm font-semibold"
-              >
-                {entry.title}
-              </SectionHeading>
-              <p className="text-sm text-muted-foreground">
-                {entry.organization} · {entry.period}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
+          <Download aria-hidden data-icon="inline-start" />
+          {page.download.label}
+        </Button>
+      </PageSection>
+      <CareerSkills />
+      <RelatedPages items={page.related} />
     </PageFrame>
   );
 }

@@ -48,6 +48,7 @@ export function mapWorkPageToProject(
       github: data.repo,
     },
     sections: data.sections ?? [],
+    caseStudy: data.caseStudy,
     ogTitle: data.ogTitle,
     ogDescription: data.ogDescription,
     order: data.order,

@@ -4,6 +4,7 @@ import {
   homeNav,
   mainNav,
   type NavItem,
+  profileNav,
   resumeFile,
   resumeNav,
 } from "@/data/registry/navigation";
@@ -61,6 +62,7 @@ const emailNav: NavItem = {
 export const navigationRegistry: readonly NavItem[] = [
   homeNav,
   ...mainNav,
+  ...profileNav,
   resumeNav,
   contactNav,
   resumeFile,
@@ -86,6 +88,11 @@ const footerGroups = [
         id: "site-pages",
         label: "Site pages",
         links: mainNav.filter((entry) => entry.href !== "/elsewhere"),
+      },
+      {
+        id: "background",
+        label: "Background",
+        links: profileNav,
       },
       {
         id: "contact-resume",
