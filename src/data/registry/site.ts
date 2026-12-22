@@ -8,10 +8,10 @@ import { resumeRevision } from "./resume-data";
 export const publicHeadline = publicIdentity.headline;
 
 export const heroHeadline =
-  "I build complex SaaS interfaces, dashboards, and AI-powered product workflows with React, Next.js, and TypeScript.";
+  "I help founders and teams build dependable SaaS products, dashboards, and AI-powered web applications.";
 
 export const heroSupportingLine =
-  "Complex web applications that feel simple — with enough full-stack depth to own features from UI through API and data.";
+  "From an early idea to a production-ready feature, I work across the interface, API, and data layer using React, Next.js, and TypeScript.";
 
 export const heroStatusLine =
   "Product Engineer at aiQmen · Noida · open to frontend, full-stack and AI product engineering roles";

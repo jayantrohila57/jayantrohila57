@@ -15,8 +15,17 @@ export const metadata: Metadata = generateStaticPageMetadata("/updates");
 export default function UpdatesPage() {
   const updates = getReleaseUpdates();
   const groups = Map.groupBy(updates, (item) => item.date.slice(0, 7));
+  const sections = [...groups.keys()].map((month) => ({
+    id: `releases-${month}`,
+    title: new Intl.DateTimeFormat("en-IN", {
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC",
+    }).format(new Date(`${month}-01T00:00:00Z`)),
+  }));
   return (
     <PageFrame
+      outline={sections}
       path={page.nav.href}
       title={page.nav.label}
       eyebrow={page.eyebrow}

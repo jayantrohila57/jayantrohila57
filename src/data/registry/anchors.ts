@@ -3,6 +3,7 @@ export const anchors = {
   overview: "overview",
   homeWork: "selected-work",
   homeExperience: "experience",
+  homeServices: "services",
   homeEngineering: "how-i-build",
   homeTools: "tools",
   homeLab: "lab",
@@ -71,4 +72,8 @@ export function certificationAnchor(credential: string) {
 
 export function institutionAnchor(institution: string) {
   return `institution-${slugAnchor(institution)}`;
+}
+
+export function toolGroupAnchor(id: string) {
+  return `stack-${id}`;
 }

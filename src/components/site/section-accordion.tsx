@@ -120,7 +120,7 @@ export function CollapsibleSection({
         >
           <AccordionPrimitive.Trigger
             aria-labelledby={labelId}
-            className="peer absolute inset-0 cursor-pointer rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="peer absolute inset-0 cursor-pointer rounded-md outline-none motion-safe:transition-colors hover:bg-muted/45 active:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           />
           <span
             id={labelId}
@@ -141,7 +141,7 @@ export function CollapsibleSection({
           />
           <ChevronDown
             aria-hidden="true"
-            className="pointer-events-none col-start-4 row-start-1 size-4 text-muted-foreground peer-data-panel-open:rotate-180 motion-safe:transition-transform"
+            className="pointer-events-none col-start-4 row-start-1 size-4 text-muted-foreground peer-data-panel-open:rotate-180 motion-safe:transition-transform motion-safe:duration-200 peer-hover:text-foreground"
           />
         </AccordionPrimitive.Header>
       </div>

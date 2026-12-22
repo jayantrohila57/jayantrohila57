@@ -5,6 +5,7 @@ import {
   PageIllustration,
   type PageIllustrationKind,
 } from "@/components/site/page-illustration";
+import { type OutlineItem, PageOutline } from "@/components/site/page-outline";
 import { pageSectionGap } from "@/components/site/page-section-styles";
 import { SectionHeading } from "@/components/site/section-heading";
 import {
@@ -16,6 +17,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { anchors } from "@/data/registry/anchors";
+import { pageOutlines } from "@/data/registry/page-outlines";
 import {
   breadcrumbListStructuredData,
   getBreadcrumbs,
@@ -31,6 +33,7 @@ export function PageFrame({
   aside,
   illustration,
   variant = "standard",
+  outline,
 }: {
   path: string;
   title: string;
@@ -40,8 +43,10 @@ export function PageFrame({
   aside?: ReactNode;
   illustration?: PageIllustrationKind;
   variant?: "standard" | "reading";
+  outline?: readonly OutlineItem[];
 }) {
   const crumbs = getBreadcrumbs(path);
+  const sections = outline ?? pageOutlines[path];
   const backgroundGrid = variant === "standard" && !aside;
 
   return (
@@ -121,11 +126,20 @@ export function PageFrame({
       {children && (
         <div
           className={cn(
-            "grid grid-cols-[minmax(0,1fr)] pt-7 sm:pt-10",
-            pageSectionGap,
+            "grid min-w-0 gap-7 pt-7 sm:pt-10",
+            sections?.length && "xl:grid-cols-[minmax(0,1fr)_11rem] xl:gap-10",
           )}
         >
-          {children}
+          {!!sections?.length && <PageOutline items={sections} />}
+          <div
+            className={cn(
+              "grid min-w-0 grid-cols-[minmax(0,1fr)]",
+              sections?.length && "xl:col-start-1 xl:row-start-1",
+              pageSectionGap,
+            )}
+          >
+            {children}
+          </div>
         </div>
       )}
     </div>

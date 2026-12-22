@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { CollectionBrowser } from "@/components/site/collection-browser";
 import { IndexLinks } from "@/components/site/index-links";
 import { PageFrame } from "@/components/site/page-frame";
 import { PageSection } from "@/components/site/page-section";
 import { EngineeringPractices } from "@/components/site/profile-content";
+import { WritingListItem } from "@/components/site/writing-list-item";
 import { generateStaticPageMetadata } from "@/config/metadata";
 import { anchors } from "@/data/registry/anchors";
 import { pageRegistry } from "@/data/registry/pages";
@@ -23,29 +25,59 @@ export default function WritingPage() {
       illustration={page.illustration}
     >
       <PageSection id={anchors.writingPosts} title={page.postsLabel}>
-        <IndexLinks
-          label={page.listLabel}
-          items={posts
-            .filter((post) => post.format === "article")
-            .map((post) => ({
-              title: post.title,
-              description: post.summary,
-              href: `/writing/${post.slug}`,
-              meta: `${post.readingTimeMinutes} min read`,
-            }))}
+        <CollectionBrowser
+          label="Search articles"
+          noun="articles"
+          placeholder="Search titles, topics, or tags…"
+          groupHeadings={false}
+          groups={[
+            {
+              id: anchors.writingPosts,
+              title: page.listLabel,
+              items: posts
+                .filter((post) => post.format === "article")
+                .map((post) => ({
+                  id: post.slug,
+                  facet: post.category,
+                  search: [
+                    post.title,
+                    post.summary,
+                    post.category,
+                    post.publishedAt,
+                    ...post.tags,
+                  ].join(" "),
+                  content: <WritingListItem post={post} />,
+                })),
+            },
+          ]}
         />
       </PageSection>
       <PageSection id={anchors.writingNotes} title={page.notesLabel}>
-        <IndexLinks
-          label={page.notesLabel}
-          items={posts
-            .filter((post) => post.format === "note")
-            .map((post) => ({
-              title: post.title,
-              description: post.summary,
-              href: `/writing/${post.slug}`,
-              meta: post.publishedAt,
-            }))}
+        <CollectionBrowser
+          label="Search notes"
+          noun="notes"
+          placeholder="Search learning notes and milestones…"
+          groupHeadings={false}
+          groups={[
+            {
+              id: anchors.writingNotes,
+              title: page.notesLabel,
+              items: posts
+                .filter((post) => post.format === "note")
+                .map((post) => ({
+                  id: post.slug,
+                  facet: post.category,
+                  search: [
+                    post.title,
+                    post.summary,
+                    post.category,
+                    post.publishedAt,
+                    ...post.tags,
+                  ].join(" "),
+                  content: <WritingListItem post={post} />,
+                })),
+            },
+          ]}
         />
       </PageSection>
       <PageSection id="release-updates" title={page.updates.label}>

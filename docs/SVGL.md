@@ -35,3 +35,35 @@ SVG files are served locally. The marks identify third-party brands and remain t
 | Anthropic | [light](https://svgl.app/library/anthropic_black.svg) · [dark](https://svgl.app/library/anthropic_white.svg) |
 | Google Cloud | [mark](https://svgl.app/library/google-cloud.svg) |
 | freeCodeCamp | [Simple Icons](https://cdn.simpleicons.org/freecodecamp) (dark recolor for contrast) |
+
+Additional engineering marks (locally stored; Simple Icons variants use brand or high-contrast monochrome fills).
+
+| Mark | Source |
+| --- | --- |
+| HTML | [SVG](https://svgl.app/library/html5.svg) |
+| CSS | [SVG](https://svgl.app/library/css.svg) |
+| Base UI | [SVG](https://svgl.app/library/base-ui.svg) · [dark](https://svgl.app/library/base-ui-dark.svg) |
+| Node.js | [SVG](https://svgl.app/library/nodejs.svg) |
+| Fastify | [SVG](https://svgl.app/library/fastify.svg) · [dark](https://svgl.app/library/fastify_dark.svg) |
+| Neon | [SVG](https://svgl.app/library/neon.svg) |
+| Ollama | [SVG](https://svgl.app/library/ollama_light.svg) · [dark](https://svgl.app/library/ollama_dark.svg) |
+| Google Gemini | [SVG](https://svgl.app/library/gemini.svg) |
+| Docker Compose | [SVG](https://svgl.app/library/docker.svg) |
+| pnpm | [SVG](https://svgl.app/library/pnpm.svg) · [dark](https://svgl.app/library/pnpm_dark.svg) |
+| Vitest | [SVG](https://svgl.app/library/vitest.svg) |
+| Playwright | [SVG](https://svgl.app/library/playwright.svg) |
+| Biome | [SVG](https://svgl.app/library/biomejs.svg) |
+| Grafana | [SVG](https://svgl.app/library/grafana.svg) |
+| React Hook Form | [SVG](https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/reacthookform.svg) |
+| Razorpay | [SVG](https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/razorpay.svg) |
+| MCP | [SVG](https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/modelcontextprotocol.svg) |
+| Podman | [SVG](https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/podman.svg) |
+| GitHub Actions | [SVG](https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/githubactions.svg) |
+| k6 | [SVG](https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/k6.svg) |
+| OpenTelemetry | [SVG](https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/opentelemetry.svg) |
+| Pino | [SVG](https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/pino.svg) |
+| Prometheus | [SVG](https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/prometheus.svg) |
+| Tempo | [SVG](https://raw.githubusercontent.com/grafana/grafana/04775ec940c07837bbe8a3f5fb84befb6910989a/public/app/plugins/datasource/tempo/img/tempo_logo.svg) |
+| Loki | [Official SVG](https://grafana.com/static/img/logos/logo-loki.svg) |
+| Grafana Alloy | [Official SVG](https://raw.githubusercontent.com/grafana/alloy/main/internal/web/ui/src/images/logo.svg) |
+| CoreDNS | [Official SVG](https://raw.githubusercontent.com/cncf/artwork/main/projects/coredns/icon/color/coredns-icon-color.svg) |

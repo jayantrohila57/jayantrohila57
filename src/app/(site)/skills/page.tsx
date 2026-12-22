@@ -17,6 +17,7 @@ export default function SkillsPage() {
   const total = groups.reduce((sum, group) => sum + group.skills.length, 0);
   return (
     <PageFrame
+      outline={groups.map(({ id, title }) => ({ id, title }))}
       path={skillsPage.nav.href}
       title={skillsPage.nav.label}
       eyebrow={skillsPage.eyebrow}

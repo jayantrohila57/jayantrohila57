@@ -11,10 +11,9 @@ import {
   Tag,
 } from "lucide-react";
 import Image from "next/image";
-import { BrandMark } from "@/components/site/brand-mark";
+import { BrandMark, TechnologyMark } from "@/components/site/brand-mark";
 import { LinkHoverCard } from "@/components/site/link-hover-card";
 import { RepositoryArtwork } from "@/components/site/project-artwork";
-import { brandForTechnology } from "@/data/registry/brands";
 import { getDistributionRecord } from "@/data/registry/distribution-data";
 import type { PortfolioProject } from "@/data/registry/portfolio-types";
 import { getProjectPreview } from "@/data/registry/project-media";
@@ -176,13 +175,13 @@ export function ProjectListItem({
   const preview = getProjectPreview(project.slug);
   const repo = getRepositoryRecord(project.slug);
   return (
-    <li className="group grid min-w-0 items-start gap-3 py-5 sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] sm:gap-5 lg:grid-cols-[minmax(0,17.5rem)_minmax(0,1fr)] lg:gap-6">
+    <li className="group/project grid min-w-0 items-start gap-3 py-5 sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] sm:gap-5 lg:grid-cols-[minmax(0,17.5rem)_minmax(0,1fr)] lg:gap-6 group-data-[density=compact]/browser:grid-cols-1 group-data-[density=compact]/browser:py-3">
       <LinkHoverCard
         href={href}
         previewTitle={project.title}
         description={project.summary}
         aria-label={`View ${project.title}`}
-        className="block min-w-0 rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+        className="block min-w-0 rounded-md outline-none motion-safe:transition-transform motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-ring group-data-[density=compact]/browser:hidden"
       >
         <ProjectPreview project={project} compact />
       </LinkHoverCard>
@@ -206,7 +205,7 @@ export function ProjectListItem({
               <span className="min-w-0 break-words">{project.title}</span>
               <ArrowRight
                 aria-hidden
-                className="size-3.5 shrink-0 text-muted-foreground"
+                className="size-3.5 shrink-0 text-muted-foreground motion-safe:transition-transform motion-safe:group-hover/project:translate-x-1"
               />
             </LinkHoverCard>
           </Heading>
@@ -232,13 +231,12 @@ export function ProjectListItem({
           className="flex flex-wrap items-center gap-1"
         >
           {project.stack.slice(0, 4).map((item) => {
-            const brand = brandForTechnology(item);
             return (
               <li
                 key={item}
                 className="inline-flex items-center gap-1 rounded-sm border border-border bg-muted/25 px-1.5 py-0.5 text-[11px] font-medium"
               >
-                {brand && <BrandMark brand={brand} className="size-3" />}
+                <TechnologyMark technology={item} className="size-3" />
                 {item}
               </li>
             );

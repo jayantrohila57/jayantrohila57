@@ -226,9 +226,9 @@ const headerColumns: Record<string, HeaderColumn[]> = {
         resumeNav,
         pageSectionLink(
           homeNav,
-          anchors.homeExperience,
-          pageRegistry.home.experienceTitle,
-          "Current and previous professional roles",
+          anchors.homeServices,
+          pageRegistry.home.servicesTitle,
+          pageRegistry.home.servicesDescription,
         ),
       ],
     },
@@ -267,8 +267,8 @@ const headerColumns: Record<string, HeaderColumn[]> = {
           "Detailed project write-ups",
         ),
         pageSectionLink(
-          homeNav,
-          anchors.homeLab,
+          workPage,
+          "infrastructure-labs",
           pageRegistry.home.labTitle,
           "Experiments and developer labs",
         ),

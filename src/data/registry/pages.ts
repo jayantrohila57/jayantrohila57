@@ -6,7 +6,6 @@ import {
   experienceNav,
   mainNav,
   openSourceNav,
-  profileNav,
   resumeFile,
   resumeNav,
   skillsNav,
@@ -27,25 +26,37 @@ export const pageRegistry = {
   home: {
     headline: heroHeadline,
     supportingLine: heroSupportingLine,
-    experienceTitle: "Recent experience",
-    engineeringTitle: "How I build",
-    toolsTitle: "Tools I use",
+    servicesTitle: "What I can help you build",
+    servicesDescription:
+      "Practical engineering for new products, complex interfaces, and AI features.",
+    enquiryLabel: "Have a project in mind?",
+    enquiryValue: "Let’s talk",
+    enquiryDescription: "Discuss your project requirements and next steps.",
+    viewAllProjects: "View all projects",
+    engineeringTitle: "How we work together",
+    toolsTitle: "My engineering stack",
+    toolsDescription:
+      "A reference architecture showing how I connect product interfaces, APIs, data and AI, then build, test and monitor the system.",
+    allSkillsLabel: "Explore all skills",
     labTitle: "Experiments and labs",
-    navLabel: "Explore portfolio",
+    navLabel: "More about my work",
     featuredTitle: "Selected projects",
     links: [
-      ...mainNav,
-      ...profileNav,
-      personalNav,
+      mainNav[1],
+      experienceNav,
       skillsNav,
-      updatesNav,
+      resumeNav,
       openSourceNav,
+      mainNav[2],
     ],
     featuredDescription:
-      "Public projects, side experiments, and the decisions behind them.",
+      "A few real products and systems I’ve built, with the decisions and implementation behind them.",
     actions: [
-      { label: "Explore projects", destination: projectsNav },
-      { label: "Get in touch", destination: contactNav },
+      { label: "Discuss a project", destination: contactNav },
+      {
+        label: "View work",
+        destination: { ...projectsNav, href: `/#${anchors.homeWork}` },
+      },
       {
         label: "Follow on GitHub",
         destination: {

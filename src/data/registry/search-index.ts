@@ -8,6 +8,7 @@ import {
   footerZoneAnchor,
   institutionAnchor,
   technologyAnchor,
+  toolGroupAnchor,
 } from "./anchors";
 import {
   contributionRecords,
@@ -16,6 +17,7 @@ import {
 import { communityRecords, distributionRecords } from "./distribution-data";
 import { educationRecords } from "./education-data";
 import { experienceRecords } from "./experience-data";
+import { freelanceProcess, freelanceServices } from "./freelance";
 import { legalPages } from "./legal";
 import { directoryLinkCategories } from "./link-categories";
 import type { NavItem } from "./navigation";
@@ -27,12 +29,7 @@ import {
   siteCallToAction,
 } from "./pages";
 import { personalPage } from "./personal";
-import {
-  engineeringPractices,
-  getPublicToolGroups,
-  publicLabSlugs,
-  publicProjectLinks,
-} from "./profile-content";
+import { engineeringPractices, getPublicToolGroups } from "./profile-content";
 import { getPublicProjectSections } from "./project-sections";
 import { getRepositoryRecord, repositoryRecords } from "./repository-data";
 import { resumeData } from "./resume-data";
@@ -113,14 +110,13 @@ const engineeringText = engineeringPractices
   .join(" ");
 section(
   "/",
-  anchors.homeExperience,
-  pageRegistry.home.experienceTitle,
+  anchors.homeServices,
+  pageRegistry.home.servicesTitle,
   "Home",
-  "",
-  experienceRecords
-    .slice(0, 2)
-    .map(
-      ({ title, organization, period }) => `${title} ${organization} ${period}`,
+  pageRegistry.home.servicesDescription,
+  freelanceServices
+    .map(({ title, description, deliverables }) =>
+      [title, description, ...deliverables].join(" "),
     )
     .join(" "),
 );
@@ -130,7 +126,9 @@ section(
   pageRegistry.home.engineeringTitle,
   "Home",
   "",
-  engineeringText,
+  freelanceProcess
+    .map(({ title, description }) => [title, description].join(" "))
+    .join(" "),
 );
 section(
   "/",
@@ -139,22 +137,25 @@ section(
   "Home",
   "",
   getPublicToolGroups()
-    .map(
-      ({ title, tools }) =>
-        `${title} ${tools.map(({ label }) => label).join(" ")}`,
+    .map(({ title, description, capabilities, tools }) =>
+      [
+        title,
+        description,
+        ...capabilities,
+        ...tools.map(({ label }) => label),
+      ].join(" "),
     )
     .join(" "),
 );
-section(
-  "/",
-  anchors.homeLab,
-  pageRegistry.home.labTitle,
-  "Home",
-  "",
-  publicProjectLinks(publicLabSlugs)
-    .map(({ title, description }) => `${title} ${description}`)
-    .join(" "),
-);
+for (const group of getPublicToolGroups())
+  section(
+    "/",
+    toolGroupAnchor(group.id),
+    group.title,
+    pageRegistry.home.toolsTitle,
+    group.description,
+    [...group.capabilities, ...group.tools.map((tool) => tool.label)].join(" "),
+  );
 section(
   "/work",
   anchors.workIndex,

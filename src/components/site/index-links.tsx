@@ -40,7 +40,7 @@ export function IndexLinks({
             </span>
             <ArrowUpRight
               aria-hidden
-              className="size-4 shrink-0 text-muted-foreground group-hover:text-foreground"
+              className="size-4 shrink-0 text-muted-foreground group-hover:text-foreground motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
             />
           </>
         );

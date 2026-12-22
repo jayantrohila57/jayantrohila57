@@ -16,6 +16,7 @@ import { LinkHoverCard } from "@/components/site/link-hover-card";
 import { SiteAvatar } from "@/components/site/site-avatar";
 import { SiteCommand } from "@/components/site/site-command";
 import { ThemePicker } from "@/components/site/site-preferences";
+import { SiteProgress } from "@/components/site/site-progress";
 import { Button } from "@/components/ui/button";
 import {
   Drawer,
@@ -83,6 +84,7 @@ export function SiteHeader({ groups }: { groups: HeaderGroup[] }) {
       data-analytics-context="header"
       className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md"
     >
+      <SiteProgress />
       <div className="mx-auto grid min-h-16 max-w-6xl grid-cols-[1fr_auto] items-center gap-2 px-4 sm:px-6 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-4 lg:px-8">
         <LinkHoverCard
           previewTitle={siteConfig.author.name}

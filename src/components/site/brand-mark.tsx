@@ -1,6 +1,10 @@
 import { Globe, Mail, MessageCircle, Phone } from "lucide-react";
 import Image from "next/image";
-import { type Brand, brandForHref } from "@/data/registry/brands";
+import {
+  type Brand,
+  brandForHref,
+  brandForTechnology,
+} from "@/data/registry/brands";
 import { brandAssets } from "@/data/registry/svgl-assets";
 import { cn } from "@/lib/utils";
 
@@ -77,5 +81,32 @@ export function LinkBrandMark({
       aria-hidden="true"
       className={cn("size-4 shrink-0 text-muted-foreground", className)}
     />
+  );
+}
+
+/** All technology badges get the verified brand mark or the same visual fallback. */
+export function TechnologyMark({
+  technology,
+  className,
+}: {
+  technology: string;
+  className?: string;
+}) {
+  const brand = brandForTechnology(technology);
+  return (
+    <span
+      aria-hidden="true"
+      data-technology-mark={brand ?? "fallback"}
+      className={cn(
+        "inline-grid size-4 shrink-0 place-items-center",
+        className,
+      )}
+    >
+      {brand ? (
+        <BrandMark brand={brand} className="size-full" />
+      ) : (
+        <Globe aria-hidden className="size-full text-muted-foreground" />
+      )}
+    </span>
   );
 }

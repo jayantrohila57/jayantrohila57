@@ -1,10 +1,7 @@
 import { ArrowRight } from "lucide-react";
-import { BrandMark } from "@/components/site/brand-mark";
 import { LinkHoverCard } from "@/components/site/link-hover-card";
-import { brandForTechnology } from "@/data/registry/brands";
 import {
   engineeringPractices,
-  getPublicToolGroups,
   publicProjectLinks,
 } from "@/data/registry/profile-content";
 
@@ -55,44 +52,4 @@ export function EngineeringPractices() {
   );
 }
 
-export function PublicToolbox() {
-  return (
-    <div className="grid max-w-4xl gap-x-12 gap-y-5 sm:grid-cols-2">
-      {getPublicToolGroups().map(({ title, tools }) => (
-        <div key={title} className="min-w-0">
-          <h3 className="mb-1.5 text-sm font-semibold">{title}</h3>
-          <ul className="flex flex-wrap gap-1.5">
-            {tools.map(({ label, href }) => {
-              const brand = brandForTechnology(label);
-              const content = (
-                <>
-                  {brand && <BrandMark brand={brand} className="size-3.5" />}
-                  {label}
-                </>
-              );
-              const style =
-                "inline-flex min-h-8 items-center gap-1.5 rounded-md border border-border px-2 text-xs";
-              return (
-                <li key={label}>
-                  {href ? (
-                    <LinkHoverCard
-                      href={href}
-                      previewTitle={label}
-                      className={`${style} outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:min-h-11`}
-                    >
-                      {content}
-                    </LinkHoverCard>
-                  ) : (
-                    <span className={`${style} text-muted-foreground`}>
-                      {content}
-                    </span>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      ))}
-    </div>
-  );
-}
+export { StackArchitecture as PublicToolbox } from "@/components/site/stack-architecture";

@@ -320,3 +320,105 @@
   padding: 0.1em 0.3em;
   font-size: 0.875em;
 }
+
+/* Emphasize the relevant runtime wires without changing node dimensions. */
+[data-stack-architecture]:has(
+    [data-stack-node="design"]:is(:hover, :focus-within),
+    [data-stack-node="frontend"]:is(:hover, :focus-within)
+  )
+  [data-stack-edge="experience"],
+[data-stack-architecture]:has(
+    [data-stack-node="frontend"]:is(:hover, :focus-within),
+    [data-stack-node="backend"]:is(:hover, :focus-within)
+  )
+  [data-stack-edge="api"],
+[data-stack-architecture]:has(
+    [data-stack-node="backend"]:is(:hover, :focus-within),
+    [data-stack-node="data"]:is(:hover, :focus-within),
+    [data-stack-node="ai"]:is(:hover, :focus-within)
+  )
+  [data-stack-edge="integrations"],
+[data-stack-architecture]:has(
+    [data-stack-node="devops"]:is(:hover, :focus-within),
+    [data-stack-node="testing"]:is(:hover, :focus-within),
+    [data-stack-node="observability"]:is(:hover, :focus-within)
+  )
+  [data-stack-edge="operations"] {
+  color: var(--foreground);
+  --stack-flow-strength: 0.95;
+}
+
+/* Solid base paths and dashed supporting paths stay legible while data pulses move. */
+[data-stack-flow] {
+  stroke: var(--foreground);
+  stroke-width: 2;
+  opacity: var(--stack-flow-strength, 0.48);
+  pointer-events: none;
+}
+[data-stack-edge] [data-stack-wire] {
+  opacity: 0.85;
+}
+[data-stack-edge]:is(:hover, :focus-within) [data-stack-flow] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-stack-flow] {
+    animation: stack-wire-flow 2.4s linear infinite;
+  }
+  [data-stack-rail]::after,
+  [data-stack-mobile-flow]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 2px;
+    background-image: linear-gradient(
+      to bottom,
+      var(--foreground) 0 6px,
+      transparent 6px 30px
+    );
+    background-size: 2px 30px;
+    opacity: 0.42;
+    animation: stack-rail-flow 2.4s linear infinite;
+  }
+  [data-stack-branch-flow]::after {
+    content: "";
+    position: absolute;
+    inset: -1px 0 auto;
+    height: 2px;
+    background-image: linear-gradient(
+      to right,
+      var(--foreground) 0 5px,
+      transparent 5px 16px
+    );
+    background-size: 16px 2px;
+    opacity: 0.5;
+    animation: stack-branch-flow 1.2s linear infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-stack-flow] {
+    display: none;
+  }
+}
+
+@keyframes stack-wire-flow {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+@keyframes stack-rail-flow {
+  to {
+    background-position-y: 30px;
+  }
+}
+@keyframes stack-branch-flow {
+  to {
+    background-position-x: 16px;
+  }
+}
+
+/* The diagram canvas breaks out to the viewport edges, not the node layout. */
+main:has([data-stack-architecture]) {
+  overflow-x: clip;
+}

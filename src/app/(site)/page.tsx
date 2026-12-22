@@ -1,29 +1,31 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  FolderCode,
+  MessageSquare,
+  NotebookPen,
+} from "lucide-react";
 import type { Metadata } from "next";
 import { BrandMark } from "@/components/site/brand-mark";
-import { IndexLinks } from "@/components/site/index-links";
+import {
+  FreelanceProcess,
+  FreelanceServices,
+} from "@/components/site/freelance-sections";
 import { JsonLd } from "@/components/site/json-ld";
 import { LinkHoverCard } from "@/components/site/link-hover-card";
 import { PageSection } from "@/components/site/page-section";
 import { pageSectionGap } from "@/components/site/page-section-styles";
-import {
-  EngineeringPractices,
-  PublicToolbox,
-} from "@/components/site/profile-content";
+import { PublicToolbox } from "@/components/site/profile-content";
 import { ProjectList } from "@/components/site/project-list";
 import { SectionHeading } from "@/components/site/section-heading";
 import { Button } from "@/components/ui/button";
 import { generateStaticPageMetadata } from "@/config/metadata";
-import { anchors, experienceAnchor } from "@/data/registry/anchors";
-import { experienceRecords } from "@/data/registry/experience-data";
-import { experienceNav } from "@/data/registry/navigation";
+import { anchors } from "@/data/registry/anchors";
+import { contactNav, mainNav } from "@/data/registry/navigation";
 import { pageRegistry } from "@/data/registry/pages";
-import {
-  publicLabSlugs,
-  publicProjectLinks,
-} from "@/data/registry/profile-content";
 import { siteConfig } from "@/data/registry/site";
 import { getAllWorkProjects } from "@/data/registry/work";
+import { getWritingPosts } from "@/data/registry/writing";
 import {
   personStructuredData,
   websiteStructuredData,
@@ -33,10 +35,12 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = generateStaticPageMetadata("/");
 
 const page = pageRegistry.home;
-const [workAction, contactAction, githubAction] = page.actions;
+const [contactAction, workAction, githubAction] = page.actions;
 
 export default function HomePage() {
-  const featured = getAllWorkProjects().filter((project) => project.featured);
+  const projects = getAllWorkProjects();
+  const featured = projects.filter((project) => project.featured).slice(0, 3);
+  const writingCount = getWritingPosts().length;
   return (
     <>
       <JsonLd data={[personStructuredData(), websiteStructuredData()]} />
@@ -78,12 +82,12 @@ export default function HomePage() {
                 size="xl"
                 render={
                   <LinkHoverCard
-                    href={workAction.destination.href}
-                    previewTitle={workAction.destination.label}
+                    href={contactAction.destination.href}
+                    previewTitle={contactAction.destination.label}
                   />
                 }
               >
-                {workAction.label}{" "}
+                {contactAction.label}{" "}
                 <ArrowRight aria-hidden data-icon="inline-end" />
               </Button>
               <Button
@@ -91,12 +95,12 @@ export default function HomePage() {
                 variant="outline"
                 render={
                   <LinkHoverCard
-                    href={contactAction.destination.href}
-                    previewTitle={contactAction.destination.label}
+                    href={workAction.destination.href}
+                    previewTitle={workAction.destination.label}
                   />
                 }
               >
-                {contactAction.label}
+                {workAction.label}
               </Button>
               <Button
                 size="xl"
@@ -123,12 +127,81 @@ export default function HomePage() {
           />
         </div>
       </section>
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+        <nav
+          aria-label="Portfolio at a glance"
+          className="border-y border-border"
+        >
+          <ul className="grid grid-cols-2 gap-px bg-border sm:grid-cols-3">
+            {[
+              {
+                icon: FolderCode,
+                label: mainNav[0].label,
+                value: String(projects.length).padStart(2, "0"),
+                href: mainNav[0].href,
+                description: mainNav[0].description,
+              },
+              {
+                icon: NotebookPen,
+                label: mainNav[1].label,
+                value: String(writingCount).padStart(2, "0"),
+                href: mainNav[1].href,
+                description: mainNav[1].description,
+              },
+              {
+                icon: MessageSquare,
+                label: page.enquiryLabel,
+                value: page.enquiryValue,
+                href: contactNav.href,
+                description: page.enquiryDescription,
+              },
+            ].map(({ icon: Icon, label, value, href, description }) => (
+              <li
+                key={href}
+                className={cn(
+                  "min-w-0 bg-background",
+                  href === contactNav.href && "col-span-2 sm:col-span-1",
+                )}
+              >
+                <LinkHoverCard
+                  href={href}
+                  previewTitle={label}
+                  description={description}
+                  className="group flex min-h-18 min-w-0 items-center gap-2 px-2 py-3 sm:gap-3 outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:px-4 motion-reduce:transition-none"
+                >
+                  <span className="grid size-8 shrink-0 place-items-center sm:size-10 rounded-md border border-border bg-background text-muted-foreground motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5">
+                    <Icon aria-hidden className="size-5" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-xs text-muted-foreground">
+                      {label}
+                    </span>
+                    <span className="block break-words text-lg font-semibold leading-tight tracking-tight tabular-nums">
+                      {value}
+                    </span>
+                  </span>
+                  <ArrowUpRight
+                    aria-hidden
+                    className="size-4 shrink-0 text-muted-foreground motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+                  />
+                </LinkHoverCard>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
       <div
         className={cn(
           "mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)] px-4 pt-10 pb-12 sm:px-6 sm:pt-14 sm:pb-20 lg:px-8",
           pageSectionGap,
         )}
       >
+        <PageSection id={anchors.homeServices} title={page.servicesTitle}>
+          <p className="mb-4 text-sm text-muted-foreground">
+            {page.servicesDescription}
+          </p>
+          <FreelanceServices />
+        </PageSection>
         <PageSection id={anchors.homeWork} title={page.featuredTitle}>
           <p className="mb-4 text-sm text-muted-foreground">
             {page.featuredDescription}
@@ -138,38 +211,33 @@ export default function HomePage() {
             projects={featured}
             heading="h3"
           />
-        </PageSection>
-        <PageSection id={anchors.homeExperience} title={page.experienceTitle}>
-          <IndexLinks
-            label={page.experienceTitle}
-            items={experienceRecords.slice(0, 2).map((entry) => ({
-              title: entry.organization,
-              href: `${experienceNav.href}#${experienceAnchor(entry.organization)}`,
-              description: `${entry.title} · ${entry.period}`,
-            }))}
-          />
-          <LinkHoverCard
-            href={experienceNav.href}
-            previewTitle={experienceNav.label}
-            className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline"
-          >
-            {experienceNav.label}
-            <ArrowRight aria-hidden="true" className="size-4" />
-          </LinkHoverCard>
+          <div className="mt-4 flex justify-center border-t border-border pt-4">
+            <Button
+              size="xl"
+              variant="outline"
+              render={
+                <LinkHoverCard
+                  href={mainNav[0].href}
+                  previewTitle={page.viewAllProjects}
+                />
+              }
+            >
+              {page.viewAllProjects}{" "}
+              <ArrowRight aria-hidden data-icon="inline-end" />
+            </Button>
+          </div>
         </PageSection>
         <PageSection id={anchors.homeEngineering} title={page.engineeringTitle}>
-          <EngineeringPractices />
+          <FreelanceProcess />
         </PageSection>
         <PageSection id={anchors.homeTools} title={page.toolsTitle}>
           <PublicToolbox />
         </PageSection>
-        <PageSection id={anchors.homeLab} title={page.labTitle}>
-          <IndexLinks
-            label={page.labTitle}
-            items={publicProjectLinks(publicLabSlugs)}
-          />
-        </PageSection>
-        <PageSection id={anchors.homeExplore} title={page.navLabel}>
+        <PageSection
+          id={anchors.homeExplore}
+          title={page.navLabel}
+          aliases={[anchors.homeExperience, anchors.homeLab]}
+        >
           <nav
             aria-labelledby={anchors.homeExplore}
             className="border-y border-border"

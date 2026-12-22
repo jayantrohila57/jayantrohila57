@@ -95,6 +95,7 @@ function InterestRow({ item }: { item: PersonalItem }) {
 export default function PersonalPage() {
   return (
     <PageFrame
+      outline={personalPage.sections.map(({ id, title }) => ({ id, title }))}
       path={personalPage.nav.href}
       title={personalPage.nav.label}
       eyebrow={personalPage.eyebrow}

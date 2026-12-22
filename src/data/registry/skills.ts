@@ -107,6 +107,11 @@ export const skillsPage = {
       ],
     },
     {
+      id: "testing",
+      title: "Testing & quality",
+      items: ["Vitest", "Playwright"],
+    },
+    {
       id: "observability",
       title: "Observability & quality",
       items: [
@@ -159,6 +164,11 @@ type SkillRecord = {
 };
 
 const articleEvidence = [
+  {
+    title: "Responsive layout audit",
+    href: "/writing/layout-shells-stop-padding-page-by-page",
+    skills: ["Playwright", "Responsive Web Design"],
+  },
   {
     title: "Building a financial AI system",
     href: "/writing/financial-ai-retrieval-and-computation",

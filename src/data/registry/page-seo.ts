@@ -1,8 +1,8 @@
 /** Public, route-specific search copy; also supplies the sitemap allowlist. */
 export const homePageTitle =
-  "Jayant Rohila — Product Engineer | React, Next.js & AI";
+  "Jayant Rohila — Freelance Product Engineer | Next.js & AI";
 export const homePageDescription =
-  "Jayant Rohila is a Product Engineer in Noida building SaaS interfaces, full-stack products and AI features with React, Next.js and TypeScript.";
+  "Jayant Rohila helps founders and teams build SaaS products, dashboards and AI-powered web apps with React, Next.js and TypeScript.";
 
 type PageSeo = { title: string; description: string; noIndex?: boolean };
 

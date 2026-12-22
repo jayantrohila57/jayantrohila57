@@ -30,17 +30,17 @@ export function RelatedPages({ items }: { items: readonly NavItem[] }) {
 
   return (
     <PageSection id={anchors.relatedPages} title={relatedPagesLabel}>
-      <nav aria-label={relatedPagesLabel} className="max-w-3xl">
-        <ul className="divide-y divide-border">
+      <nav aria-label={relatedPagesLabel} className="w-full">
+        <ul className="grid gap-px overflow-hidden rounded-md border border-border bg-border sm:grid-cols-2">
           {items.map(({ label, href, description }) => {
             const Icon = icons[href];
             return (
-              <li key={href}>
+              <li key={href} className="min-w-0 bg-background">
                 <LinkHoverCard
                   href={href}
                   previewTitle={label}
                   description={description}
-                  className="group flex min-h-15 items-center gap-3 rounded-md px-2 py-2.5 outline-none transition-colors hover:bg-muted/55 focus-visible:ring-2 focus-visible:ring-ring sm:px-3 motion-reduce:transition-none"
+                  className="group flex min-h-20 items-center gap-3 rounded-md px-2 py-2.5 outline-none transition-colors hover:bg-muted/55 focus-visible:ring-2 focus-visible:ring-ring sm:px-3 motion-reduce:transition-none"
                 >
                   {Icon && (
                     <span
@@ -58,7 +58,7 @@ export function RelatedPages({ items }: { items: readonly NavItem[] }) {
                   </span>
                   <ArrowRight
                     aria-hidden="true"
-                    className="size-4 shrink-0 text-muted-foreground group-hover:text-foreground"
+                    className="size-4 shrink-0 text-muted-foreground group-hover:text-foreground motion-safe:transition-transform motion-safe:group-hover:translate-x-1"
                   />
                 </LinkHoverCard>
               </li>
