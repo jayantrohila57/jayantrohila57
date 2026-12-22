@@ -16,7 +16,7 @@ export function WritingListItem({ post }: { post: WritingPostMeta }) {
         href={`/writing/${post.slug}`}
         previewTitle={post.title}
         description={post.summary}
-        className="site-link-tile group grid min-w-0 grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-2 rounded-md px-2 py-4 outline-none transition-colors duration-500 focus-visible:ring-2 focus-visible:ring-ring sm:grid-cols-[6.5rem_minmax(0,1fr)_auto] sm:gap-x-5 motion-reduce:transition-none"
+        className="site-link-tile group grid min-w-0 grid-cols-[minmax(0,1fr)_auto] gap-x-2 gap-y-1.5 rounded-md px-1 py-3 sm:gap-x-4 sm:gap-y-2 sm:px-2 sm:py-4 outline-none transition-colors duration-500 focus-visible:ring-2 focus-visible:ring-ring sm:grid-cols-[6.5rem_minmax(0,1fr)_auto] sm:gap-x-5 motion-reduce:transition-none"
       >
         <div className="col-span-full flex items-center gap-2 font-mono text-[11px] text-muted-foreground sm:col-span-1 sm:col-start-1 sm:row-start-1 sm:flex-col sm:items-start">
           <time dateTime={post.publishedAt}>{date}</time>

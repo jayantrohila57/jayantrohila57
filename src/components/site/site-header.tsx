@@ -281,6 +281,8 @@ export function SiteHeader({ groups }: { groups: HeaderGroup[] }) {
                       {groups.map(({ item, links }) => (
                         <li key={item.href}>
                           <details
+                            name="mobile-navigation-group"
+                            className="group/mobile-nav"
                             onToggle={(event) =>
                               trackPortfolioEvent({
                                 name: "navigation_toggle",
@@ -300,7 +302,10 @@ export function SiteHeader({ groups }: { groups: HeaderGroup[] }) {
                               )}
                             >
                               {item.label}
-                              <ChevronDown aria-hidden className="size-4" />
+                              <ChevronDown
+                                aria-hidden
+                                className="size-4 motion-safe:transition-transform group-open/mobile-nav:rotate-180"
+                              />
                             </summary>
                             <ul className="mb-2 ml-3 border-l border-border pl-2">
                               <li>

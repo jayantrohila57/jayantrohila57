@@ -77,7 +77,10 @@ export default function OpenSourcePage() {
             {repositorySnapshotDate}
           </time>
         </p>
-        <ul className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2">
+        <ul
+          data-repository-index=""
+          className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2"
+        >
           {repositoryRecords.map((repo) => {
             const project = projects.find((item) => item.slug === repo.slug);
             return (
@@ -116,7 +119,7 @@ export default function OpenSourcePage() {
                   <LinkHoverCard
                     href={`/work/${repo.slug}`}
                     previewTitle={project?.title ?? repo.name}
-                    className="inline-flex items-center gap-1 hover:underline hover:underline-offset-4"
+                    className="inline-flex min-h-11 items-center gap-1 hover:underline hover:underline-offset-4 sm:min-h-0"
                   >
                     Project details{" "}
                     <ArrowUpRight aria-hidden className="size-3" />
@@ -124,7 +127,7 @@ export default function OpenSourcePage() {
                   <LinkHoverCard
                     href={repo.href}
                     previewTitle={repo.name}
-                    className="inline-flex items-center gap-1 hover:underline hover:underline-offset-4"
+                    className="inline-flex min-h-11 items-center gap-1 hover:underline hover:underline-offset-4 sm:min-h-0"
                   >
                     <LinkBrandMark href={repo.href} className="size-3.5" />
                     Source <ArrowUpRight aria-hidden className="size-3" />

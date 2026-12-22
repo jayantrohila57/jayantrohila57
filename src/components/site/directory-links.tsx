@@ -69,7 +69,7 @@ export function DirectoryLinks({ links }: { links: readonly NavItem[] }) {
   }, []);
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12">
+    <div className="grid gap-4 sm:gap-8 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12">
       <aside className="min-w-0">
         <nav aria-label="Link categories" className="lg:sticky lg:top-24">
           <SectionHeading
@@ -78,21 +78,21 @@ export function DirectoryLinks({ links }: { links: readonly NavItem[] }) {
           >
             Browse by category
           </SectionHeading>
-          <ul className="flex flex-wrap gap-2 lg:flex-col lg:gap-1">
+          <ul className="grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap sm:gap-2 lg:flex-col lg:gap-1">
             {groups.map((group) => {
               const Icon = icons[group.icon];
               return (
                 <li key={group.id}>
                   <a
-                    className="flex min-h-9 items-center gap-2 rounded-lg border border-border px-2.5 text-sm font-medium outline-none transition-colors duration-500 hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:min-h-11 lg:border-transparent"
+                    className="flex min-h-11 sm:min-h-9 items-center gap-1.5 sm:gap-2 rounded-lg border border-border px-2 sm:px-2.5 text-xs sm:text-sm font-medium outline-none transition-colors duration-500 hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:min-h-11 lg:border-transparent"
                     href={`#${group.id}`}
                   >
                     <Icon
                       aria-hidden
-                      className="size-4 text-muted-foreground"
+                      className="size-4 shrink-0 text-muted-foreground"
                     />
-                    <span>{group.title}</span>
-                    <span className="ml-auto pl-2 font-mono text-[11px] text-muted-foreground">
+                    <span className="min-w-0">{group.title}</span>
+                    <span className="ml-auto pl-0.5 sm:pl-2 font-mono text-[11px] text-muted-foreground">
                       {
                         links.filter((link) => link.category === group.id)
                           .length
@@ -191,7 +191,10 @@ export function DirectoryLinks({ links }: { links: readonly NavItem[] }) {
                           >
                             {label}
                           </SectionHeading>
-                          <ul className="grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2">
+                          <ul
+                            data-directory-list=""
+                            className="grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2"
+                          >
                             {subLinks.map((link) => (
                               <li
                                 key={link.href}
@@ -201,7 +204,7 @@ export function DirectoryLinks({ links }: { links: readonly NavItem[] }) {
                                   href={link.href}
                                   previewTitle={link.label}
                                   description={link.description}
-                                  className="group flex h-full min-h-17 items-center gap-3 px-3.5 py-2.5 outline-none transition-colors duration-500 hover:bg-muted/25 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none"
+                                  className="group flex h-full min-h-12 sm:min-h-17 items-center gap-2 sm:gap-3 px-1.5 sm:px-3.5 py-2.5 outline-none transition-colors duration-500 hover:bg-muted/25 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none"
                                 >
                                   <LinkBrandMark
                                     href={link.href}

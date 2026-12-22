@@ -105,7 +105,7 @@ export function CollectionBrowser({
 
   return (
     <div data-density={density} className="group/browser min-w-0">
-      <div className="mb-8 flex flex-wrap items-center gap-2 rounded-xl border border-border bg-muted/25 p-3 sm:p-4">
+      <div className="collection-toolbar mb-8 flex flex-wrap items-center gap-2 rounded-xl border border-border bg-muted/25 p-3 sm:p-4">
         <label htmlFor={inputId} className="sr-only">
           {label}
         </label>
@@ -162,7 +162,7 @@ export function CollectionBrowser({
         </output>
       </div>
       {facets.length > 1 && (
-        <div className="mb-4 flex flex-wrap items-center gap-2">
+        <div className="collection-facets mb-4 flex flex-wrap items-center gap-2">
           <span className="text-xs font-medium text-muted-foreground">
             Topic
           </span>
@@ -175,7 +175,11 @@ export function CollectionBrowser({
             size="sm"
           >
             {facets.map((name) => (
-              <ToggleGroupItem key={name} value={name} className="capitalize">
+              <ToggleGroupItem
+                key={name}
+                value={name}
+                className="min-h-11 capitalize sm:min-h-0"
+              >
                 {name}
               </ToggleGroupItem>
             ))}

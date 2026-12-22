@@ -29,7 +29,7 @@ export function ProjectArchitecture({
             <>
               <ArrowDown
                 aria-hidden
-                className="absolute -bottom-4 left-1/2 size-3.5 -translate-x-1/2 text-info-foreground lg:hidden"
+                className="project-flow-arrow absolute -bottom-4 left-1/2 size-3.5 -translate-x-1/2 text-info-foreground lg:hidden"
               />
               <ArrowRight
                 aria-hidden

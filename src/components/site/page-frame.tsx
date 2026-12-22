@@ -50,7 +50,7 @@ export function PageFrame({
   const backgroundGrid = variant === "standard";
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 pt-6 pb-12 sm:px-6 sm:pt-8 sm:pb-20 lg:px-8">
+    <div className="mx-auto w-full max-w-6xl px-4 pt-4 pb-10 sm:px-6 sm:pt-8 sm:pb-20 lg:px-8">
       {crumbs.length >= 2 && (
         <JsonLd data={breadcrumbListStructuredData(crumbs)} />
       )}
@@ -83,6 +83,8 @@ export function PageFrame({
         </BreadcrumbList>
       </Breadcrumb>
       <header
+        data-page-illustrated={illustration && !aside ? "" : undefined}
+        data-page-header=""
         className={cn(
           aside
             ? "mt-6 grid gap-6 border-b border-border py-6 sm:py-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-12"
@@ -99,7 +101,7 @@ export function PageFrame({
             className="pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2 [--title-grid-line:color-mix(in_srgb,var(--foreground)_10%,transparent)] [background-image:linear-gradient(to_right,var(--title-grid-line)_1px,transparent_1px),linear-gradient(to_bottom,var(--title-grid-line)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_65%_45%,black,transparent_72%)]"
           />
         )}
-        <div className="min-w-0">
+        <div data-page-title-copy="" className="min-w-0">
           <p className="mb-3 flex items-center gap-2 font-mono text-[11px] font-medium tracking-[.15em] text-muted-foreground uppercase">
             {backgroundGrid && (
               <span
@@ -134,7 +136,7 @@ export function PageFrame({
         )}
       </header>
       {children && (
-        <div className="grid min-w-0 gap-5 pt-5 sm:gap-8 sm:pt-6">
+        <div className="grid min-w-0 gap-3 pt-2 sm:gap-8 sm:pt-6">
           {!!sections?.length && <PageOutline items={sections} inline />}
           <div
             className={cn(

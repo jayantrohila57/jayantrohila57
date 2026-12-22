@@ -55,12 +55,12 @@ export default function HomePage() {
           data-hero-grid=""
           className="pointer-events-none absolute inset-0 -z-10 [--hero-grid-line:color-mix(in_srgb,var(--foreground)_9%,transparent)] [background-image:linear-gradient(to_right,var(--hero-grid-line)_1px,transparent_1px),linear-gradient(to_bottom,var(--hero-grid-line)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:linear-gradient(to_bottom,#000_0%,#000_65%,transparent_100%)]"
         />
-        <div className="mx-auto grid w-full max-w-6xl min-w-0 flex-1 content-center items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12 lg:px-8 lg:py-20">
+        <div className="mx-auto grid w-full max-w-6xl min-w-0 flex-1 content-center items-center gap-5 px-4 py-8 sm:gap-10 sm:py-12 sm:px-6 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12 lg:px-8 lg:py-20">
           <div className="min-w-0 max-w-3xl">
-            <p className="mb-5 flex flex-wrap items-center gap-2 font-mono text-xs font-medium tracking-[.15em] text-muted-foreground uppercase">
+            <p className="mb-5 flex items-center gap-2 font-mono text-[10px] min-[375px]:text-xs font-medium tracking-[.15em] text-muted-foreground uppercase">
               <span
                 aria-hidden
-                className="size-1.5 rounded-full bg-foreground/55"
+                className="size-1.5 shrink-0 rounded-full bg-foreground/55"
               />{" "}
               {siteConfig.author.role} · {siteConfig.contact.location}
             </p>
@@ -78,7 +78,7 @@ export default function HomePage() {
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
               {page.supportingLine}
             </p>
-            <div className="mt-8 flex flex-wrap gap-2.5">
+            <div className="hero-actions mt-5 flex flex-wrap gap-2 sm:mt-8 sm:gap-2.5">
               <Button
                 size="xl"
                 render={
@@ -120,7 +120,7 @@ export default function HomePage() {
             </div>
             <nav
               aria-label="Explore my published work"
-              className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1"
+              className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 sm:mt-5 sm:gap-x-5"
             >
               {[
                 {

@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { readFragment } from "@/components/site/fragment-navigation";
 import {
   pageSectionGap,
@@ -25,24 +25,29 @@ export function SectionAccordion({
 }) {
   const [open, setOpen] = useState(sectionIds);
 
-  const initialFooter = useRef(false);
-  // The full footer remains visible on desktop, but phone visitors can opt into each zone.
+  // Switch between a compact phone sitemap and a fully expanded desktop sitemap.
   useEffect(() => {
-    if (initialFooter.current) return;
-    initialFooter.current = true;
-    if (
-      variant !== "footer" ||
-      !window.matchMedia("(max-width: 639px)").matches
-    )
-      return;
-    const target = document.getElementById(readFragment());
-    setOpen(
-      sectionIds.filter((id) => {
-        const root = document.getElementById(id);
-        const zone = root?.closest("[data-section-disclosure]");
-        return target && zone?.contains(target);
-      }),
-    );
+    if (variant !== "footer") return;
+    const viewport = window.matchMedia("(max-width: 639px)");
+    function synchronize() {
+      if (!viewport.matches) {
+        setOpen(sectionIds);
+        return;
+      }
+      const target = document.getElementById(readFragment());
+      setOpen(
+        sectionIds.filter((id) => {
+          const root = document.getElementById(id);
+          return (
+            target &&
+            root?.closest("[data-section-disclosure]")?.contains(target)
+          );
+        }),
+      );
+    }
+    synchronize();
+    viewport.addEventListener("change", synchronize);
+    return () => viewport.removeEventListener("change", synchronize);
   }, [sectionIds, variant]);
 
   useEffect(() => {
@@ -167,7 +172,7 @@ export function CollapsibleSection({
       </div>
       <AccordionPrimitive.Panel
         keepMounted
-        className={isFooter ? "pt-2 pb-3" : "pt-5 pb-1"}
+        className={isFooter ? "pt-2 pb-3" : "pt-2 pb-1 sm:pt-5"}
       >
         {children}
       </AccordionPrimitive.Panel>

@@ -37,7 +37,7 @@ export function ExperienceHistory() {
                 </>
               }
             >
-              <div className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4">
+              <div className="career-role grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4">
                 <span className="site-tile-icon">
                   <Building2
                     aria-hidden="true"
