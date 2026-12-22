@@ -114,6 +114,7 @@ export default function HomePage() {
               </Button>
             </div>
           </div>
+          <link rel="preload" as="image" href="/identity/fuji-minimal.svg" />
           <div
             role="img"
             aria-label="Minimal line illustration of Mount Fuji with two drifting clouds"
@@ -132,7 +133,11 @@ export default function HomePage() {
           <p className="mb-4 text-sm text-muted-foreground">
             {page.featuredDescription}
           </p>
-          <ProjectList label={page.featuredTitle} projects={featured} />
+          <ProjectList
+            label={page.featuredTitle}
+            projects={featured}
+            heading="h3"
+          />
         </PageSection>
         <PageSection id={anchors.homeExperience} title={page.experienceTitle}>
           <IndexLinks

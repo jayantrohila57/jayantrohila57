@@ -1,4 +1,39 @@
-import { stack, updates, work, writing } from "collections/server";
+import { defineCollections } from "fumadocs-mdx/macro";
+import {
+  stackFrontmatterSchema,
+  updatesFrontmatterSchema,
+  workFrontmatterSchema,
+  writingFrontmatterSchema,
+} from "./content/frontmatter-schemas";
+
+const writingCollection = defineCollections({
+  type: "doc",
+  dir: "src/data/registry/content/writing",
+  async: false,
+  schema: writingFrontmatterSchema,
+});
+const updatesCollection = defineCollections({
+  type: "doc",
+  dir: "src/data/registry/content/updates",
+  async: false,
+  schema: updatesFrontmatterSchema,
+});
+const workCollection = defineCollections({
+  type: "doc",
+  dir: "src/data/registry/content/work",
+  async: false,
+  schema: workFrontmatterSchema,
+});
+const stackCollection = defineCollections({
+  type: "doc",
+  dir: "src/data/registry/content/stack",
+  async: false,
+  schema: stackFrontmatterSchema,
+});
+const writing = writingCollection.entries;
+const updates = updatesCollection.entries;
+const work = workCollection.entries;
+const stack = stackCollection.entries;
 
 export type WritingDoc = (typeof writing)[number];
 export type WorkDoc = (typeof work)[number];

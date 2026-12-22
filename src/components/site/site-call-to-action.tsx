@@ -43,7 +43,7 @@ export function SiteCallToAction() {
           </p>
           <ul
             aria-label={copy.contactLabel}
-            className="mt-7 grid w-full grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border text-left sm:grid-cols-4"
+            className="mt-7 grid w-full grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border text-left min-[820px]:grid-cols-4"
           >
             {primaryContactLinks.map((item) => (
               <li key={item.href} className="min-w-0 bg-background">
@@ -51,7 +51,7 @@ export function SiteCallToAction() {
                   href={item.href}
                   previewTitle={item.label}
                   description={item.description}
-                  className="group flex min-h-16 items-center gap-2 px-3 py-3 text-sm font-medium transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none sm:gap-3 sm:px-4"
+                  className="group flex min-h-16 items-center gap-2 px-2 py-3 text-sm min-[420px]:px-3 font-medium transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none sm:gap-3 sm:px-4"
                 >
                   <LinkBrandMark href={item.href} className="size-5 shrink-0" />
                   <span className="min-w-0 flex-1">
@@ -59,7 +59,7 @@ export function SiteCallToAction() {
                   </span>
                   <ArrowUpRight
                     aria-hidden
-                    className="size-3.5 shrink-0 text-muted-foreground opacity-60 group-hover:opacity-100"
+                    className="hidden size-3.5 shrink-0 text-muted-foreground opacity-60 group-hover:opacity-100 min-[420px]:block"
                   />
                 </LinkHoverCard>
               </li>

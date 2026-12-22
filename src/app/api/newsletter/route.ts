@@ -3,10 +3,8 @@ import { z } from "zod";
 import {
   collectNewsletterEmail,
   newsletterCookie,
+  newsletterStorageAvailable,
 } from "@/lib/newsletter/store";
-
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
 
 const payloadSchema = z.object({
   email: z.string().trim().toLowerCase().max(254).pipe(z.email()),
@@ -21,6 +19,7 @@ function reply(ok: boolean, status: number) {
 }
 
 export async function POST(request: NextRequest) {
+  if (!newsletterStorageAvailable()) return reply(false, 503);
   const origin = request.headers.get("origin");
   const url = new URL(request.url);
   // Next normalizes loopback request URLs to localhost; use the actual Host.

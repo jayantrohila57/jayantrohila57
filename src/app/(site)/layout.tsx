@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
 import { FragmentNavigation } from "@/components/site/fragment-navigation";
+import { NetworkStatus } from "@/components/site/network-status";
 import { SiteCallToAction } from "@/components/site/site-call-to-action";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 
 import { SmoothScroll } from "@/components/site/site-preferences";
 import { headerGroups } from "@/data/registry/navigation-registry";
-import { siteSearchIndex } from "@/data/registry/search-index";
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
@@ -17,9 +17,10 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       >
         Skip to content
       </a>
+      <NetworkStatus />
       <SmoothScroll />
       <FragmentNavigation />
-      <SiteHeader groups={headerGroups} items={siteSearchIndex} />
+      <SiteHeader groups={headerGroups} />
       <main
         id="content"
         tabIndex={-1}

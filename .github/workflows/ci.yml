@@ -5,18 +5,35 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          version: 10
-      - uses: actions/setup-node@v4
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm run types:check
+      - run: pnpm audit --audit-level high
       - run: pnpm build
-      - run: pnpm exec tsc --noEmit
+      - name: Verify public production routes
+        run: |
+          pnpm start --hostname 127.0.0.1 --port 3018 > /tmp/portfolio-server.log 2>&1 &
+          trap 'kill $! || true' EXIT
+          for attempt in {1..60}; do
+            if curl --fail --silent http://127.0.0.1:3018/robots.txt > /dev/null; then break; fi
+            sleep 1
+          done
+          pnpm verify:hardening http://127.0.0.1:3018
+          pnpm verify:seo http://127.0.0.1:3018

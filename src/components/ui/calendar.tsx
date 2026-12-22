@@ -26,6 +26,39 @@ function withoutUndefined<T extends object>(value: T | undefined): Partial<T> {
   ) as Partial<T>;
 }
 
+function CalendarChevron({
+  className,
+  orientation,
+  ...props
+}: {
+  className?: string;
+  orientation?: "left" | "right" | "up" | "down";
+}): React.ReactElement {
+  if (orientation === "left") {
+    return (
+      <ChevronLeftIcon
+        className={cn(className, "rtl:rotate-180")}
+        {...props}
+        aria-hidden="true"
+      />
+    );
+  }
+
+  if (orientation === "right") {
+    return (
+      <ChevronRightIcon
+        className={cn(className, "rtl:rotate-180")}
+        {...props}
+        aria-hidden="true"
+      />
+    );
+  }
+
+  return (
+    <ChevronsUpDownIcon className={className} {...props} aria-hidden="true" />
+  );
+}
+
 export function Calendar({
   className,
   classNames,
@@ -86,47 +119,8 @@ export function Calendar({
     withoutUndefined<CalendarClassNames>(classNames),
   );
 
-  const defaultComponents = {
-    Chevron: ({
-      className,
-      orientation,
-      ...props
-    }: {
-      className?: string;
-      orientation?: "left" | "right" | "up" | "down";
-    }): React.ReactElement => {
-      if (orientation === "left") {
-        return (
-          <ChevronLeftIcon
-            className={cn(className, "rtl:rotate-180")}
-            {...props}
-            aria-hidden="true"
-          />
-        );
-      }
-
-      if (orientation === "right") {
-        return (
-          <ChevronRightIcon
-            className={cn(className, "rtl:rotate-180")}
-            {...props}
-            aria-hidden="true"
-          />
-        );
-      }
-
-      return (
-        <ChevronsUpDownIcon
-          className={className}
-          {...props}
-          aria-hidden="true"
-        />
-      );
-    },
-  };
-
   const mergedComponents = {
-    ...defaultComponents,
+    Chevron: CalendarChevron,
     ...userComponents,
   };
 

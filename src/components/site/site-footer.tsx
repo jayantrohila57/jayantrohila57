@@ -7,6 +7,7 @@ import {
   Plus,
   Rss,
 } from "lucide-react";
+import { cacheLife } from "next/cache";
 import { LinkBrandMark } from "@/components/site/brand-mark";
 import { LinkHoverCard } from "@/components/site/link-hover-card";
 import { NewsletterSignup } from "@/components/site/newsletter-signup";
@@ -38,6 +39,7 @@ import {
 } from "@/data/registry/navigation-registry";
 import { shellCopy } from "@/data/registry/pages";
 import { siteConfig } from "@/data/registry/site";
+import { newsletterStorageAvailable } from "@/lib/newsletter/store";
 
 const focus =
   "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
@@ -63,7 +65,9 @@ function FooterLink({ item }: { item: NavItem }) {
           item.subcategory !== "published-posts" && (
             <LinkBrandMark href={item.href} className="size-3" />
           )}
-        <span className="min-w-0 truncate">{item.label}</span>
+        <span className="min-w-0 [overflow-wrap:anywhere] lg:truncate">
+          {item.label}
+        </span>
         {item.kind === "file" ? (
           <ArrowDownToLine aria-hidden className="size-3 shrink-0 opacity-70" />
         ) : item.kind === "external" ? (
@@ -79,12 +83,16 @@ function FooterLink({ item }: { item: NavItem }) {
       previewTitle={item.label}
       description={item.description}
     >
-      <span className="min-w-0 truncate">{item.label}</span>
+      <span className="min-w-0 [overflow-wrap:anywhere] lg:truncate">
+        {item.label}
+      </span>
     </LinkHoverCard>
   );
 }
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  "use cache";
+  cacheLife("days");
   return (
     <footer
       id={anchors.footer}
@@ -134,7 +142,7 @@ export function SiteFooter() {
                   className={`flex min-h-6 min-w-0 items-center gap-2 rounded-sm text-muted-foreground hover:text-foreground hover:underline hover:underline-offset-4 pointer-coarse:min-h-11 ${focus}`}
                 >
                   <LinkBrandMark href={item.href} className="size-4" />
-                  <span className="min-w-0 break-words text-xs">
+                  <span className="min-w-0 [overflow-wrap:anywhere] text-xs">
                     {item.description}
                   </span>
                 </LinkHoverCard>
@@ -146,7 +154,7 @@ export function SiteFooter() {
             </address>
           </div>
           <div className="min-w-0 sm:col-span-2 lg:col-span-1">
-            <NewsletterSignup />
+            <NewsletterSignup available={newsletterStorageAvailable()} />
           </div>
         </div>
 
@@ -192,7 +200,7 @@ export function SiteFooter() {
                           description={group.overview.description}
                           className={`inline-flex min-h-6 min-w-0 max-w-full items-center gap-1 rounded-sm hover:underline hover:underline-offset-4 pointer-coarse:min-h-11 ${focus}`}
                         >
-                          <span className="min-w-0 truncate">
+                          <span className="min-w-0 [overflow-wrap:anywhere] lg:truncate">
                             {group.label}
                           </span>
                           <ArrowRight
@@ -204,7 +212,7 @@ export function SiteFooter() {
                       <div
                         className={
                           group.columns.length > 1
-                            ? "grid grid-cols-1 items-start gap-x-7 gap-y-4 min-[420px]:grid-cols-2"
+                            ? "grid grid-cols-1 items-start gap-x-7 gap-y-4 min-[480px]:grid-cols-2"
                             : "grid grid-cols-1"
                         }
                       >

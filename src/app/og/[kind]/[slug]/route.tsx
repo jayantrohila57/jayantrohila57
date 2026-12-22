@@ -4,9 +4,6 @@ import { getWritingPost, getWritingPosts } from "@/data/registry/writing";
 import { toMetaDescription } from "@/lib/meta-description";
 import { createSocialImage } from "@/lib/seo/social-image";
 
-export const dynamic = "force-static";
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return [
     ...Object.entries(staticPageSeo)

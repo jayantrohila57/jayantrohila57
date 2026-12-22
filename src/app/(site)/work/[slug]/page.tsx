@@ -27,8 +27,6 @@ import { projectWebPageStructuredData } from "@/lib/structured-data";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return getAllWorkProjects().map(({ slug }) => ({ slug }));
 }

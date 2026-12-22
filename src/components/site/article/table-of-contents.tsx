@@ -27,7 +27,7 @@ export function ArticleTOC({
                 href={item.url}
                 autoScroll={false}
                 className={cn(
-                  "-ms-px block border-s-2 border-transparent py-1.5 pe-2 ps-3 text-sm leading-snug text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-[active=true]:border-foreground data-[active=true]:font-medium data-[active=true]:text-foreground",
+                  "-ms-px block border-s-2 border-transparent py-1.5 pe-2 ps-3 text-sm leading-snug text-muted-foreground [overflow-wrap:anywhere] outline-none pointer-coarse:flex pointer-coarse:min-h-11 pointer-coarse:items-center hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-[active=true]:border-foreground data-[active=true]:font-medium data-[active=true]:text-foreground",
                   item.depth > 2 && "ps-6",
                   item.depth > 3 && "ps-9",
                 )}

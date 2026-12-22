@@ -82,7 +82,7 @@ export function PageFrame({
           aside
             ? "mt-6 grid gap-6 rounded-2xl border border-border bg-muted/45 p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-10 lg:p-10"
             : illustration
-              ? "mt-6 grid min-w-0 grid-cols-[minmax(0,1fr)_5rem] items-center gap-3 border-b border-border pb-6 sm:mt-8 sm:grid-cols-[minmax(0,1fr)_13rem] sm:gap-8 sm:pb-8"
+              ? "mt-6 grid min-w-0 grid-cols-[minmax(0,1fr)_4rem] items-center gap-2 border-b border-border pb-6 min-[420px]:grid-cols-[minmax(0,1fr)_5rem] sm:mt-8 sm:grid-cols-[minmax(0,1fr)_13rem] sm:gap-8 sm:pb-8"
               : "mt-6 border-b border-border pb-6 sm:mt-8 sm:pb-8",
           backgroundGrid && "relative isolate",
         )}
@@ -94,7 +94,7 @@ export function PageFrame({
             className="pointer-events-none absolute inset-0 -z-10 [--title-grid-line:color-mix(in_srgb,var(--foreground)_12%,transparent)] [background-image:linear-gradient(to_right,var(--title-grid-line)_1px,transparent_1px),linear-gradient(to_bottom,var(--title-grid-line)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_78%_48%,black,transparent_72%)]"
           />
         )}
-        <div>
+        <div className="min-w-0">
           <p className="mb-2.5 font-mono text-[11px] font-medium tracking-[.15em] text-muted-foreground uppercase">
             {eyebrow}
           </p>
@@ -103,9 +103,9 @@ export function PageFrame({
             permalink={false}
             id={anchors.overview}
             className={cn(
-              "max-w-3xl leading-tight font-semibold tracking-tight text-balance",
+              "max-w-3xl leading-tight font-semibold tracking-tight text-balance [overflow-wrap:anywhere]",
               variant === "standard"
-                ? "text-4xl sm:text-[2.75rem]"
+                ? "text-[clamp(1.875rem,10vw,2.25rem)] sm:text-[2.75rem]"
                 : "text-3xl sm:text-4xl",
             )}
           >

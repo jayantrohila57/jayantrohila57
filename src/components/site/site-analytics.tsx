@@ -452,7 +452,7 @@ export function SiteAnalytics({
       {ready && active && (settings || consent === "unset") && (
         <aside
           aria-label={copy.title}
-          className="fixed inset-x-3 bottom-3 z-50 mx-auto flex max-w-4xl flex-col gap-3 rounded-lg border border-border bg-background p-4 shadow-lg sm:flex-row sm:items-center sm:justify-between"
+          className="fixed inset-x-3 bottom-3 z-50 mx-auto flex max-w-sm flex-col gap-3 rounded-lg border border-border bg-popover p-3 text-popover-foreground shadow-lg sm:inset-x-auto sm:right-4 sm:bottom-4 sm:mx-0"
         >
           <div className="min-w-0">
             <p className="text-sm font-semibold">{copy.title}</p>
@@ -463,15 +463,16 @@ export function SiteAnalytics({
               </a>
             </p>
           </div>
-          <div className="flex shrink-0 flex-wrap gap-2">
+          <div className="grid grid-cols-2 gap-2">
             <Button
               type="button"
               variant="outline"
+              size="lg"
               onClick={() => choose("denied")}
             >
               {copy.reject}
             </Button>
-            <Button type="button" onClick={() => choose("granted")}>
+            <Button type="button" size="lg" onClick={() => choose("granted")}>
               {copy.accept}
             </Button>
           </div>

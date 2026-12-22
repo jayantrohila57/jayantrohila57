@@ -26,7 +26,10 @@ export function SectionHeading({
       className={cn("flex scroll-mt-24 items-baseline gap-1.5", className)}
     >
       <span className="group/heading inline-flex min-w-0 items-baseline gap-1.5">
-        <span id={`${id}-heading-label`} className="min-w-0">
+        <span
+          id={`${id}-heading-label`}
+          className="min-w-0 [overflow-wrap:anywhere]"
+        >
           {children}
         </span>
         {permalink && (

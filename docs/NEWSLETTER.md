@@ -1,29 +1,54 @@
 # Newsletter signup
 
-The shared footer includes the signup form. It is discoverable in site search
-and reachable at `/#newsletter`. Its public text lives in the data registry.
+The shared footer includes the signup form, discoverable in site search and at
+/#newsletter. Public copy lives in the data registry.
 
-The POST-only `/api/newsletter` endpoint checks email syntax, limits submitted
-data, rejects cross-origin browser requests, and ignores a hidden bot trap.
-It stores one private JSON file per normalized email address, deduplicated by a
-SHA-256 filename. No subscriber addresses are exposed through a public endpoint
-or included in the public content registry.
+The POST-only /api/newsletter endpoint validates email syntax, limits the actual
+request body, rejects cross-origin browser requests, and ignores a hidden bot trap.
+The HTTP-only management cookie lets the subscribing browser view and opt out of
+its own record. Duplicate requests do not reveal membership or receive access to
+an existing subscriber's record. Unsubscribe and authenticated resubscribe retain
+consent history. The feature records signup requests only, not email delivery.
+Email-based confirmation and cross-device management are separate future work.
 
-For local development the default destination is `.private-data/newsletter/`
-(git ignored). On a self-hosted production server, explicitly set
-`NEWSLETTER_STORAGE_DIR` to an absolute persistent **private** directory outside
-the web root. Keep access restricted; never commit or publish these records.
+## Production: private Google Sheets
 
-Vercel deployments cannot persist local files. Before going live, replace the
-file store with a destination providing durable storage, subscribe confirmation,
-abuse protection and unsubscribe handling. Until then production submissions
-without a configured persistent store fail visibly instead of pretending to save.
-This feature only records signup requests; it does not send emails.
+The server uses Google Sheets API with a dedicated service account that has **no
+Cloud project roles** and writer access only to the private subscriber workbook.
+Never share this workbook publicly or with unrelated accounts. Add these three
+server-only Vercel production variables:
 
-The signup endpoint issues an HTTP-only same-site management cookie to the
-subscribing browser. Only the matching management credential can view or
-opt out of the record at /subscriptions. Other browsers need to contact the
-owner until email-based confirmation and management are connected. An opt-out
-records the cancellation timestamp rather than erasing consent history.
-Privacy and terms pages describe the current implementation; review them
-against the production deployment before making the website public.
+- NEWSLETTER_GOOGLE_SHEET_ID: private spreadsheet ID.
+- NEWSLETTER_GOOGLE_SHEET_GRID_ID: numeric Subscribers tab ID.
+- NEWSLETTER_GOOGLE_SERVICE_ACCOUNT_JSON: service-account JSON, Vercel Secret.
+
+Never put credentials in NEXT_PUBLIC_* variables, source control, analytics or a
+public registry. Access tokens are short-lived and cached only in server memory.
+The sheet contains subscriber key (SHA-256 normalized email), email, consent,
+requested timestamp, management-token SHA-256 hash (never the raw token), status
+and unsubscribe timestamp. The API stores text values, not formulas. A unique
+named-range marker plus row append in a single Sheets batch prevents concurrent
+duplicate records. Do not rename headers, delete internal named ranges, or move
+and physically sort records while the site is active; use Google Sheets filter
+views for viewing and sorting. Email addresses and management hashes are private.
+
+The footer offers RSS and contact instead of a broken form when persistent
+storage isn't configured. Backend errors fail closed; the API never claims a
+failed write succeeded.
+
+## Local and self-hosted
+
+For local development, .private-data/newsletter/ is git ignored. For self-hosted
+production use NEWSLETTER_STORAGE_DIR as an absolute persistent private
+directory outside the web root. Vercel cannot persist local files and requires the
+Sheets backend. Prefer a scratch store or dedicated test sheet for automated
+browser tests; don't populate the production list with test signups.
+
+## Verified 2026-12-22
+
+The dedicated service account and private Sheet were provisioned. A live synthetic
+concurrent signup verified one row and one valid management credential, rejection
+of the other credential, unsubscribe and authenticated resubscribe. The test row
+and marker were removed after verification. The Vercel production environment
+contains the scoped JSON Secret and sheet configuration. Deploy this branch to
+activate the production form. No private credentials are included in this repo.

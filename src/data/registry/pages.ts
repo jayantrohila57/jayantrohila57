@@ -264,5 +264,8 @@ export const newsletterCopy = {
   consent: "By subscribing, you agree to receive these updates by email.",
   success: "Thanks! Your email has been added to the list.",
   invalidEmail: "Please enter a valid email address.",
+  unavailable:
+    "Email signup is temporarily unavailable. Follow updates or get in touch instead.",
+  offline: "You’re offline. Reconnect before subscribing.",
   error: "Could not save your email right now. Please try again later.",
 } as const;

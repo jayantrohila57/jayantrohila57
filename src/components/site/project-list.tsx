@@ -165,7 +165,13 @@ export function ProjectPreview({
   );
 }
 
-export function ProjectListItem({ project }: { project: PortfolioProject }) {
+export function ProjectListItem({
+  project,
+  heading: Heading = "h4",
+}: {
+  project: PortfolioProject;
+  heading?: "h3" | "h4";
+}) {
   const href = `/work/${project.slug}`;
   const preview = getProjectPreview(project.slug);
   const repo = getRepositoryRecord(project.slug);
@@ -190,7 +196,7 @@ export function ProjectListItem({ project }: { project: PortfolioProject }) {
               <span>· Repository illustration</span>
             )}
           </div>
-          <h4 className="text-base font-semibold leading-snug">
+          <Heading className="text-base font-semibold leading-snug">
             <LinkHoverCard
               href={href}
               previewTitle={project.title}
@@ -203,7 +209,7 @@ export function ProjectListItem({ project }: { project: PortfolioProject }) {
                 className="size-3.5 shrink-0 text-muted-foreground"
               />
             </LinkHoverCard>
-          </h4>
+          </Heading>
           <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground max-w-2xl">
             {project.summary}
           </p>
@@ -268,14 +274,20 @@ export function ProjectListItem({ project }: { project: PortfolioProject }) {
 export function ProjectList({
   projects,
   label,
+  heading = "h4",
 }: {
   projects: readonly PortfolioProject[];
   label: string;
+  heading?: "h3" | "h4";
 }) {
   return (
     <ul aria-label={label} className="divide-y divide-border">
       {projects.map((project) => (
-        <ProjectListItem key={project.slug} project={project} />
+        <ProjectListItem
+          key={project.slug}
+          project={project}
+          heading={heading}
+        />
       ))}
     </ul>
   );
