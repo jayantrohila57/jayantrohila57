@@ -1,0 +1,71 @@
+---
+title: Cube
+summary: An isometric voxel game prototype with a playable sandbox, developer lab, and asset library.
+repo: https://github.com/jayantrohila57/blender-poc
+years: '2026'
+role: Independent developer
+stack:
+  - Next.js
+  - React
+  - TypeScript
+  - pnpm
+  - Turborepo
+  - shadcn/ui
+  - Biome
+featured: false
+order: 10
+eyebrow: Creative experiment
+description: >-
+  Experimenting with geometric cube movement and voxel worlds through a modular game development
+  monorepo.
+status: Public repository · Prototype
+categories:
+  - Creative experiments
+workEngagement: personal
+visualType: custom
+caseStudy:
+  atGlance:
+    role: Independent game prototype developer
+    duration: '2026'
+    team: Independent project
+    stack: Next.js · React · TypeScript · pnpm · Turborepo · shadcn/ui · Biome
+  problem: >-
+    A voxel game requires testing movement, physics, world and assets independently without turning
+    the player experience into a test harness.
+  contribution: >-
+    Built a modular isometric voxel sandbox, developer scenario lab and asset catalogue as three
+    applications sharing game systems.
+  architecture:
+    - label: Playable game
+      description: Game composes the scene and player experience.
+    - label: Game modules
+      description: Voxel, world, player, physics and scene systems have isolated ownership.
+    - label: Developer lab
+      description: Scenario and system registries drive inspection workspaces.
+    - label: Asset library
+      description: Catalogue renders production block and material definitions.
+  features:
+    - Playable sandbox, Lab and Library applications.
+    - Registry-driven developer scenarios.
+    - Production block/material previews from shared voxel data.
+    - Separate app builds and reusable UI features.
+  decisions:
+    - Keep gameplay in modules and prevent modules importing applications.
+    - Share asset definitions without making the Game depend on Library presentation.
+    - Use reproducible developer scenarios for system verification.
+  challenges:
+    - Separate world, movement and rendering while retaining compatible contracts.
+    - Distinguish lint/type validation from cross-app production builds.
+  outcome: Three local applications in a public prototype repository, with 36 documented Lab scenarios.
+  maturity: Prototype; no verified hosted game or commercial release.
+references:
+  - label: Cube README
+    href: https://github.com/jayantrohila57/blender-poc/blob/main/README.md
+    description: Three-app scope and commands.
+  - label: Monorepo architecture
+    href: https://github.com/jayantrohila57/blender-poc/blob/main/docs/monorepo-architecture.md
+    description: Game system and Lab/Library boundaries.
+  - label: Map development
+    href: https://github.com/jayantrohila57/blender-poc/pull/4
+    description: Merged map and minimap tools.
+---

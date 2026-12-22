@@ -1,14 +1,12 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/config/site";
+import { publicIdentity } from "@/data/registry/identity";
+import { isIndexingEnabled } from "@/lib/seo/indexing.mjs";
 
 export default function robots(): MetadataRoute.Robots {
+  if (!isIndexingEnabled()) return { rules: { userAgent: "*", disallow: "/" } };
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-      disallow: ["/private/", "/admin/", "/api/", "/playground/"],
-    },
-    sitemap: `${siteConfig.siteUrl}/sitemap.xml`,
-    host: siteConfig.siteUrl,
+    // Let crawlers see noindex on intentionally excluded routes.
+    rules: { userAgent: "*", allow: "/" },
+    sitemap: `${publicIdentity.siteUrl}/sitemap.xml`,
   };
 }

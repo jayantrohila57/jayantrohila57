@@ -1,0 +1,24 @@
+---
+title: "Building reliably with coding agents"
+summary: "Bounded tasks, architecture awareness and validation help keep agent-generated changes consistent."
+date: "2026-11-04"
+category: "engineering"
+format: "article"
+tags: ["ai", "architecture", "typescript"]
+references: [{"label": "Original LinkedIn post", "href": "https://www.linkedin.com/posts/jayant-rohila_aiagents-codingagents-aiengineering-activity-7523629404233584640-x7cm", "description": "Public post by Jayant Rohila"}]
+distribution: {"linkedin": "https://www.linkedin.com/posts/jayant-rohila_aiagents-codingagents-aiengineering-activity-7523629404233584640-x7cm"}
+---
+
+*Adapted from my original public LinkedIn post. The original is linked in References.*
+
+## Why large tasks go wrong
+
+Give an agent a large change with many constraints and it can miss repository rules, take shortcuts or create a solution that works in isolation but clashes with the rest of the architecture.
+
+## Break work into meaningful units
+
+Start by examining the architecture, dependencies and existing patterns. Split work according to complexity, the context necessary to do it well and the capabilities of the model. Delegate tightly scoped tasks where a focused agent can add value.
+
+## Verify the integrated result
+
+Use linting, type checks, architectural checks and tests to enforce conventions. Verify the result against the actual requirement and check integration with adjacent code. I have found this workflow reduces inconsistencies, although it is not a substitute for engineering judgment.

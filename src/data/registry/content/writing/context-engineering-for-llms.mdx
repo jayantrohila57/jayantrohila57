@@ -1,0 +1,24 @@
+---
+title: "Context engineering: more tokens are not always better"
+summary: "Relevant, well-organized context matters more than filling every available token."
+date: "2026-11-05"
+category: "ai"
+format: "article"
+tags: ["ai", "architecture"]
+references: [{"label": "Original LinkedIn post", "href": "https://www.linkedin.com/posts/jayant-rohila_ai-llm-contextengineering-activity-7524096856285642752-FFMu", "description": "Public post by Jayant Rohila"}]
+distribution: {"linkedin": "https://www.linkedin.com/posts/jayant-rohila_ai-llm-contextengineering-activity-7524096856285642752-FFMu"}
+---
+
+*Adapted from my original public LinkedIn post. The original is linked in References.*
+
+## The limits of a bigger window
+
+A model with a large context window can still be distracted by irrelevant information, stale instructions and contradictory examples. Important details may be buried in the middle. Larger prompts also increase token usage and latency, especially when retrieval supplies noisy passages.
+
+## Curate what the model sees
+
+Keep recent conversation separate from durable memory. Retrieve material relevant to the current task, rerank candidates, and summarize or compress background when appropriate. Preserve the details needed for the decision rather than treating every available document as required context.
+
+## Measure context quality
+
+Compare answer quality across context lengths and retrieval strategies. Look for relevance, missed facts and unnecessary tokens. The practical goal is to remove noise while keeping the evidence needed to reason correctly.

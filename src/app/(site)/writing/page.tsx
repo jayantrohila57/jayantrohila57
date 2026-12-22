@@ -1,129 +1,86 @@
-import Link from "next/link";
-import {
-  ContentShell,
-  GridCell,
-  SectionBleed,
-  SectionShell,
-  shellCellClassName,
-} from "@/components/layout/shells";
-import { EngineeringContent } from "@/components/portfolio/engineering-content";
-import { inlineBodyLinkClass } from "@/components/primitives/section-frame";
-import { generatePageMetadata } from "@/config/metadata";
-import { staticPageSeo } from "@/config/page-seo";
-import { projects } from "@/data/portfolio";
-import { formatBlogDate, getBlogPosts } from "@/lib/blog";
-import { cn } from "@/lib/utils";
+import type { Metadata } from "next";
+import { IndexLinks } from "@/components/site/index-links";
+import { PageFrame } from "@/components/site/page-frame";
+import { PageSection } from "@/components/site/page-section";
+import { EngineeringPractices } from "@/components/site/profile-content";
+import { generateStaticPageMetadata } from "@/config/metadata";
+import { anchors } from "@/data/registry/anchors";
+import { pageRegistry } from "@/data/registry/pages";
+import { getAllWorkProjects } from "@/data/registry/work";
+import { getWritingPosts } from "@/data/registry/writing";
 
-export const metadata = generatePageMetadata({
-  title: staticPageSeo.writing.title,
-  description: staticPageSeo.writing.description,
-  path: "/writing",
-});
+const page = pageRegistry.writing;
+export const metadata: Metadata = generateStaticPageMetadata("/writing");
 
 export default function WritingPage() {
-  const blogPosts = getBlogPosts();
-  const caseStudies = [...projects].sort((a, b) =>
-    a.title.localeCompare(b.title),
-  );
-
+  const posts = getWritingPosts();
   return (
-    <>
-      <SectionShell dividerTop={false} spacing="compact">
-        <ContentShell
-          eyebrow="Writing"
-          title="Case studies & notes"
-          description="Case studies, engineering notes, and blog posts on product engineering — from this site's layout system to Lenis and Next.js caching patterns."
-          variant="page"
-          headingLevel="h1"
+    <PageFrame
+      path={page.nav.href}
+      eyebrow={page.eyebrow}
+      title={page.nav.label}
+      description={page.description}
+      illustration={page.illustration}
+    >
+      <PageSection id={anchors.writingPosts} title={page.postsLabel}>
+        <IndexLinks
+          label={page.listLabel}
+          items={posts
+            .filter((post) => post.format === "article")
+            .map((post) => ({
+              title: post.title,
+              description: post.summary,
+              href: `/writing/${post.slug}`,
+              meta: `${post.readingTimeMinutes} min read`,
+            }))}
         />
-      </SectionShell>
-
-      <SectionShell id="case-studies" bleed>
-        <SectionBleed className="border-t border-border">
-          <GridCell className="scroll-mt-20 pt-8 pb-4 md:pt-10">
-            <ContentShell
-              variant="compact"
-              title="Case studies"
-              description="In-depth pages for open-source projects on this site."
-            />
-          </GridCell>
-        </SectionBleed>
-        <SectionBleed className="border-y border-border">
-          <ul className="divide-y divide-border">
-            {caseStudies.map((project) => (
-              <li key={project.slug}>
-                <Link
-                  href={`/work/${project.slug}`}
-                  className={cn(
-                    shellCellClassName(),
-                    "block transition-colors hover:bg-secondary/40",
-                  )}
-                >
-                  <p className="font-medium text-foreground">{project.title}</p>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    {project.summary}
-                  </p>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </SectionBleed>
-      </SectionShell>
-
-      <SectionShell id="engineering" spacing="compact" bleed>
-        <div className={cn(shellCellClassName(), "scroll-mt-20")}>
-          <EngineeringContent />
-        </div>
-      </SectionShell>
-
-      <SectionShell id="blog" spacing="compact" bleed>
-        <SectionBleed className="border-t border-border">
-          <GridCell className="scroll-mt-20 pt-8 pb-4 md:pt-10">
-            <ContentShell
-              variant="compact"
-              title="Blog posts"
-              description="Notes on implementation details from this site and patterns I reuse in product work."
-            />
-          </GridCell>
-        </SectionBleed>
-        <SectionBleed className="border-y border-border">
-          <ul className="divide-y divide-border">
-            {blogPosts.map((post) => (
-              <li key={post.slug}>
-                <Link
-                  href={`/writing/${post.slug}`}
-                  className={cn(
-                    shellCellClassName(),
-                    "block transition-colors hover:bg-secondary/40",
-                  )}
-                >
-                  <p className="type-eyebrow-sm font-mono text-muted-foreground uppercase">
-                    {formatBlogDate(post.publishedAt)} ·{" "}
-                    {post.readingTimeMinutes} min
-                  </p>
-                  <p className="mt-2 font-medium text-foreground">
-                    {post.title}
-                  </p>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    {post.summary}
-                  </p>
-                  <p className="mt-2 font-mono type-caption text-muted-foreground">
-                    {post.tags.join(" · ")}
-                  </p>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </SectionBleed>
-      </SectionShell>
-
-      <SectionShell id="more" spacing="compact">
-        <p className="text-sm text-muted-foreground">
-          <Link href="/work" className={inlineBodyLinkClass}>
-            Browse all projects
-          </Link>
-        </p>
-      </SectionShell>
-    </>
+      </PageSection>
+      <PageSection id={anchors.writingNotes} title={page.notesLabel}>
+        <IndexLinks
+          label={page.notesLabel}
+          items={posts
+            .filter((post) => post.format === "note")
+            .map((post) => ({
+              title: post.title,
+              description: post.summary,
+              href: `/writing/${post.slug}`,
+              meta: post.publishedAt,
+            }))}
+        />
+      </PageSection>
+      <PageSection id="release-updates" title={page.updates.label}>
+        <IndexLinks
+          label={page.updates.label}
+          items={[
+            {
+              title: page.updates.label,
+              href: page.updates.href,
+              description: page.updates.description,
+            },
+          ]}
+        />
+      </PageSection>
+      <PageSection id={page.sectionId} title={page.sectionLabel}>
+        <EngineeringPractices />
+      </PageSection>
+      <PageSection
+        id={anchors.writingCaseStudies}
+        title={page.caseStudiesLabel}
+      >
+        <IndexLinks
+          label={page.caseStudiesLabel}
+          items={getAllWorkProjects()
+            .filter(
+              (project) =>
+                project.featured || project.slug === "stats-on-spotify",
+            )
+            .map((project) => ({
+              title: project.title,
+              href: `/work/${project.slug}`,
+              description: project.summary,
+            }))}
+        />
+      </PageSection>
+    </PageFrame>
   );
 }

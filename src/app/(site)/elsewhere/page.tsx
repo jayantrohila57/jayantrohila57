@@ -1,66 +1,43 @@
-import { ExternalLink } from "lucide-react";
-import {
-  ContentShell,
-  SectionBleed,
-  SectionShell,
-  shellCellClassName,
-} from "@/components/layout/shells";
-import { generatePageMetadata } from "@/config/metadata";
-import { staticPageSeo } from "@/config/page-seo";
-import { elsewhereLinks, siteConfig } from "@/config/site";
-import { cn } from "@/lib/utils";
+import type { Metadata } from "next";
+import { DirectoryLinks } from "@/components/site/directory-links";
+import { PageFrame } from "@/components/site/page-frame";
+import { generateStaticPageMetadata } from "@/config/metadata";
+import { directoryLinkCategories } from "@/data/registry/link-categories";
+import { publicDirectory } from "@/data/registry/navigation-registry";
+import { pageRegistry } from "@/data/registry/pages";
 
-export const metadata = generatePageMetadata({
-  title: staticPageSeo.elsewhere.title,
-  description: staticPageSeo.elsewhere.description,
-  path: "/elsewhere",
-});
-
-const rowClass = cn(
-  shellCellClassName(),
-  "flex items-center justify-between gap-4 text-sm transition-colors hover:bg-secondary/40",
-);
+const page = pageRegistry.elsewhere;
+export const metadata: Metadata = generateStaticPageMetadata("/elsewhere");
 
 export default function ElsewherePage() {
   return (
-    <SectionShell dividerTop={false} spacing="compact">
-      <ContentShell
-        eyebrow="Elsewhere"
-        title="Profiles & links"
-        description="Public profiles, collected in one place."
-        variant="page"
-        headingLevel="h1"
-      />
-      <SectionBleed className="border-y border-border">
-        <ul className="divide-y divide-border">
-          {elsewhereLinks.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={rowClass}
-              >
-                <span className="font-medium text-foreground">
-                  {link.label}
-                </span>
-                <ExternalLink
-                  className="size-4 shrink-0 text-muted-foreground"
-                  aria-hidden
-                />
-              </a>
-            </li>
-          ))}
-          <li>
-            <a href={`mailto:${siteConfig.contact.email}`} className={rowClass}>
-              <span className="font-medium text-foreground">Email</span>
-              <span className="text-muted-foreground">
-                {siteConfig.contact.email}
-              </span>
-            </a>
-          </li>
-        </ul>
-      </SectionBleed>
-    </SectionShell>
+    <PageFrame
+      path={page.nav.href}
+      eyebrow={page.eyebrow}
+      title={page.title}
+      description={page.description}
+      aside={
+        <dl className="flex flex-wrap gap-x-8 gap-y-4 sm:gap-x-10">
+          <div>
+            <dt className="font-mono text-[11px] tracking-widest text-muted-foreground uppercase">
+              {page.linkCountLabel}
+            </dt>
+            <dd className="mt-0.5 text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">
+              {publicDirectory.length}
+            </dd>
+          </div>
+          <div>
+            <dt className="font-mono text-[11px] tracking-widest text-muted-foreground uppercase">
+              {page.categoryCountLabel}
+            </dt>
+            <dd className="mt-0.5 text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">
+              {directoryLinkCategories.length}
+            </dd>
+          </div>
+        </dl>
+      }
+    >
+      <DirectoryLinks links={publicDirectory} />
+    </PageFrame>
   );
 }

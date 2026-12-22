@@ -1,0 +1,71 @@
+---
+title: Stats On Spotify
+summary: Spotify stats visualization side project with a public demo.
+repo: https://github.com/jayantrohila57/Stats-On-Spotify
+live: https://statsonspotify.vercel.app/
+years: 2023–2026
+stack:
+  - Next.js
+  - TypeScript
+  - React
+  - Auth.js
+featured: false
+order: 5
+eyebrow: EXPERIMENT / DATA
+description: >-
+  Next.js dashboard for top artists, tracks, playlists, and recently played, using Spotify sign-in.
+  The demo is in Spotify development mode, so sign-in only works for approved accounts.
+status: Open source · Live demo
+categories:
+  - experiment
+  - data
+workEngagement: personal
+visualType: data
+caseStudy:
+  atGlance:
+    role: Solo developer — analytics and dashboard UX
+    duration: 2023–2026
+    team: Independent project
+    stack: Next.js · TypeScript · React · Auth.js
+  problem: >-
+    Raw listening data is hard to explore. Personal analytics needs coherent summaries, readable
+    rankings and reliable session behavior.
+  contribution: >-
+    Built a Spotify-connected dashboard with sign-in, authenticated API access and responsive media
+    analytics.
+  architecture:
+    - label: Spotify sign-in
+      description: Auth.js establishes a Spotify session.
+    - label: Protected routes
+      description: Next.js redirects guests to the sign-in screen.
+    - label: Spotify API layer
+      description: Server-side helpers refresh tokens and handle API failures.
+    - label: Analytics interface
+      description: Views assemble artist, track, playlist and profile data.
+  features:
+    - Top tracks and artists from Spotify data.
+    - Playlist, genre and profile views.
+    - Explicit expired-session feedback and token refresh.
+    - Responsive analytics UI.
+  decisions:
+    - Use Spotify authentication instead of building another credentials system.
+    - Keep authenticated API access behind server routes.
+    - Prioritize real analytics over placeholder player and social features.
+  challenges:
+    - Spotify development-mode restrictions gate access.
+    - Expired credentials and API failures need recoverable states.
+  outcome: An open-source personal analytics dashboard and public sign-in page.
+  maturity: Hosted sign-in is limited to approved Spotify accounts. No private listening data is shown.
+references:
+  - label: Hosted sign-in
+    href: https://statsonspotify.vercel.app/
+    description: Public entry; sign-in is gated.
+  - label: Repository README
+    href: https://github.com/jayantrohila57/Stats-On-Spotify/blob/main/README.md
+    description: Session and API architecture.
+  - label: Analytics expansion
+    href: https://github.com/jayantrohila57/Stats-On-Spotify/pull/24
+    description: Merged multi-period analytics.
+---
+
+

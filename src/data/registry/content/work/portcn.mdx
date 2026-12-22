@@ -1,0 +1,71 @@
+---
+title: Portcn
+summary: Linux-first CLI that connects a local port to the process, service, or project behind it.
+repo: https://github.com/jayantrohila57/portcn
+years: '2026'
+role: Independent developer
+stack:
+  - TypeScript
+  - Node.js
+  - pnpm
+  - Turborepo
+featured: true
+order: 6
+eyebrow: Developer tooling
+description: >-
+  Inspect listeners, diagnose conflicts, and check local services without changing the running
+  system.
+status: Open source · Published on npm
+categories:
+  - Developer tooling
+workEngagement: personal
+visualType: terminal
+caseStudy:
+  atGlance:
+    role: Independent CLI and runtime discovery developer
+    duration: '2026'
+    team: Independent project
+    stack: TypeScript · Node.js · pnpm · Turborepo
+  problem: >-
+    A port conflict is easy to observe but hard to attribute. Runtime namespaces, forwarding helpers
+    and launchers can obscure the service or project behind a listener.
+  contribution: >-
+    Built a Linux-first CLI with machine-readable output, terminal views, listener and project
+    evidence, bounded local probes and release tooling.
+  architecture:
+    - label: CLI and terminal
+      description: Commands, versioned JSON and interactive dashboard.
+    - label: Runtime observations
+      description: Native socket/process adapters and optional container/service evidence.
+    - label: Evidence model
+      description: Scoped identity and attribution distinguish observations from incomplete evidence.
+    - label: Diagnostics and output
+      description: Read-only diagnosis, endpoint checks, waits and snapshots.
+  features:
+    - TCP/UDP listener inspection and conflict diagnosis.
+    - Read-only process and project attribution, saved services and bind scope.
+    - Bounded readiness, endpoint and availability checks.
+    - Versioned JSON and read-only stdio MCP.
+    - Published npm CLI with Linux-first and limited macOS support.
+  decisions:
+    - Treat every observation as scope- and time-dependent evidence.
+    - Read-only discovery; never imply that checking a port reserves it.
+    - Use provider contracts and deterministic machine-readable output.
+  challenges:
+    - Distinguish host sockets, container mappings and forwarding processes without double-counting.
+    - Represent missing permissions and partial runtime evidence explicitly.
+  outcome: Portcn 0.7.0 is published on npm, with documented public release history.
+  maturity: >-
+    Provider integration continues; Windows listener discovery and process control are not
+    implemented.
+references:
+  - label: Portcn README
+    href: https://github.com/jayantrohila57/portcn/blob/main/README.md
+    description: Commands and supported platform scope.
+  - label: Capability roadmap
+    href: https://github.com/jayantrohila57/portcn/blob/main/PRODUCT-ROADMAP.md
+    description: Released versus developing capabilities.
+  - label: npm package
+    href: https://www.npmjs.com/package/portcn
+    description: Installable CLI.
+---

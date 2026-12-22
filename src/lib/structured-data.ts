@@ -1,64 +1,71 @@
-import { elsewhereLinks, getAbsoluteUrl, siteConfig } from "@/config/site";
-import type { PortfolioProject } from "@/data/portfolio";
-import { getProjectOgImage } from "@/lib/project-media";
+import { publicIdentity } from "@/data/registry/identity";
+import { publicDirectory } from "@/data/registry/navigation-registry";
+import type { PortfolioProject } from "@/data/registry/portfolio-types";
+import { getProjectOgImage } from "@/data/registry/project-media";
+import { getAbsoluteUrl, siteConfig } from "@/data/registry/site";
+import type { WritingPostMeta } from "@/data/registry/writing";
 
-function generateStructuredData(type: string, data: Record<string, unknown>) {
-  return JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": type,
-    ...data,
-  });
-}
+const websiteId = getAbsoluteUrl("/#website");
+const personId = getAbsoluteUrl("/#person");
+const author = {
+  "@type": "Person",
+  "@id": personId,
+  name: publicIdentity.name,
+  url: getAbsoluteUrl("/"),
+};
 
-const personImageUrl = `${siteConfig.siteUrl}/api/image?type=og`;
+const withContext = (data: Record<string, unknown>) => ({
+  "@context": "https://schema.org",
+  ...data,
+});
 
 export function personStructuredData() {
-  return generateStructuredData("Person", {
-    name: siteConfig.author.name,
-    jobTitle: siteConfig.author.jobTitle,
-    url: siteConfig.siteUrl,
-    image: personImageUrl,
+  return withContext({
+    ...author,
+    jobTitle: publicIdentity.role,
+    image: getAbsoluteUrl("/identity/github-avatar.jpg"),
     description: siteConfig.longDescription,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Noida",
       addressCountry: "IN",
     },
-    sameAs: elsewhereLinks.map((link) => link.href),
-    worksFor: {
-      "@type": "Organization",
-      name: siteConfig.author.employer,
-    },
+    sameAs: publicDirectory
+      .filter((link) =>
+        ["GitHub", "LinkedIn", "HackerRank"].includes(link.label),
+      )
+      .map((link) => link.href),
+    worksFor: { "@type": "Organization", name: publicIdentity.employer },
   });
 }
 
 export function websiteStructuredData() {
-  return generateStructuredData("WebSite", {
-    name: siteConfig.siteName,
-    description: siteConfig.longDescription,
-    url: siteConfig.siteUrl,
-    inLanguage: "en-US",
-    author: {
-      "@type": "Person",
-      name: siteConfig.author.name,
-      jobTitle: siteConfig.author.jobTitle,
-    },
-    publisher: {
-      "@type": "Person",
-      name: siteConfig.author.name,
-    },
+  return withContext({
+    "@type": "WebSite",
+    "@id": websiteId,
+    name: publicIdentity.name,
+    url: getAbsoluteUrl("/"),
+    description: siteConfig.siteDescription,
+    inLanguage: "en",
+    author: { "@id": personId },
+    publisher: { "@id": personId },
   });
 }
 
 export function profilePageStructuredData() {
-  return generateStructuredData("ProfilePage", {
-    name: `${siteConfig.author.name} — Portfolio`,
+  const { "@context": _context, ...person } = personStructuredData();
+  return withContext({
+    "@type": "ProfilePage",
+    "@id": getAbsoluteUrl("/about#webpage"),
+    name: `About ${publicIdentity.name}`,
     description: siteConfig.longDescription,
-    url: siteConfig.siteUrl,
-    mainEntity: {
-      "@type": "Person",
-      name: siteConfig.author.name,
-      jobTitle: siteConfig.author.jobTitle,
+    url: getAbsoluteUrl("/about"),
+    mainEntity: person,
+    isPartOf: {
+      "@id": websiteId,
+      "@type": "WebSite",
+      name: publicIdentity.name,
+      url: getAbsoluteUrl("/"),
     },
   });
 }
@@ -66,44 +73,53 @@ export function profilePageStructuredData() {
 export function projectWebPageStructuredData(project: PortfolioProject) {
   const url = getAbsoluteUrl(`/work/${project.slug}`);
   const imageUrl = getAbsoluteUrl(getProjectOgImage(project));
-  return generateStructuredData("WebPage", {
+  return withContext({
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
     name: project.title,
-    description: project.ogDescription ?? project.summary,
+    description: project.summary,
     url,
-    isPartOf: {
-      "@type": "WebSite",
-      name: siteConfig.siteName,
-      url: siteConfig.siteUrl,
-    },
+    isPartOf: { "@id": websiteId },
     primaryImageOfPage: {
       "@type": "ImageObject",
       url: imageUrl,
+      width: 1200,
+      height: 630,
+    },
+    mainEntity: {
+      "@type": project.links.github ? "SoftwareSourceCode" : "CreativeWork",
+      "@id": `${url}#project`,
+      name: project.title,
+      description: project.summary,
+      url: project.links.live ?? url,
+      ...(project.links.github ? { codeRepository: project.links.github } : {}),
+      author,
+      image: imageUrl,
     },
   });
 }
 
-export function projectBreadcrumbStructuredData(project: PortfolioProject) {
-  const url = getAbsoluteUrl(`/work/${project.slug}`);
-  return generateStructuredData("BreadcrumbList", {
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: siteConfig.siteUrl,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Work",
-        item: getAbsoluteUrl("/work"),
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: project.title,
-        item: url,
-      },
-    ],
+export function articleStructuredData(post: WritingPostMeta) {
+  const url = getAbsoluteUrl(`/writing/${post.slug}`);
+  return withContext({
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    headline: post.title,
+    description: post.summary,
+    url,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    datePublished: post.publishedAt,
+    ...(post.updatedAt ? { dateModified: post.updatedAt } : {}),
+    author,
+    publisher: author,
+    inLanguage: "en",
+    image: {
+      "@type": "ImageObject",
+      url: getAbsoluteUrl(`/og/writing/${post.slug}`),
+      width: 1200,
+      height: 630,
+    },
+    articleSection: post.category,
+    keywords: post.tags.join(", "),
   });
 }

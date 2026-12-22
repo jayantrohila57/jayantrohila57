@@ -1,0 +1,28 @@
+---
+title: "Optimizing deployment after the build finishes"
+summary: "Avoid repeating installation, packaging and container image work when the underlying outputs have not changed."
+date: "2026-11-13"
+category: "engineering"
+format: "article"
+tags: ["architecture", "nextjs", "caching"]
+references: [{"label": "Original LinkedIn post", "href": "https://www.linkedin.com/posts/jayant-rohila_devops-turborepo-podman-activity-7527000912419237888-QsVH", "description": "Public post by Jayant Rohila"}]
+distribution: {"linkedin": "https://www.linkedin.com/posts/jayant-rohila_devops-turborepo-podman-activity-7527000912419237888-QsVH"}
+---
+
+*Adapted from my original public LinkedIn post. The original is linked in References.*
+
+## A cache hit is not the end of the pipeline
+
+In a deployment pipeline for six Next.js applications, Turbo reported cached builds but the deployment could still take several minutes. Repeated dependency installation, standalone-output packaging and container image rebuilds accounted for much of that time.
+
+## Reuse identical outputs
+
+We used the packaged standalone output’s digest to identify unchanged artifacts and retag matching images with the new Git commit rather than rebuilding them. Dependency installation could be skipped when the lockfile stayed unchanged, and packaging could be skipped for identical outputs. Persistent pnpm, Turbo and Podman caches reduced repeated setup.
+
+## Measured results
+
+The original post distinguishes reconstructed baseline estimates from measured SIT results. Packaging dropped from an estimated 40–60 seconds to roughly seven seconds; the image stage dropped from about three minutes to around four seconds when reuse was possible. A full deployment moved from an estimated four to five minutes to 82 seconds, while a single-app rollout took 26 seconds. A fresh build with a cache miss still needed around 2 minutes 29 seconds.
+
+## The takeaway
+
+The improvement was not a claim that compilation itself became faster. It came from avoiding unnecessary work after the compilation was already complete.

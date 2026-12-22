@@ -1,0 +1,24 @@
+---
+title: "Observability at scale: from a Todo application to ten million users"
+summary: "A local OpenTelemetry and Grafana experiment exploring the telemetry challenges that appear at large scale."
+date: "2026-11-27"
+category: "engineering"
+format: "article"
+tags: ["architecture", "nextjs"]
+references: [{"label": "Original LinkedIn post", "href": "https://www.linkedin.com/feed/update/urn:li:activity:7532012716568346624/", "description": "Public post by Jayant Rohila"}]
+distribution: {"linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7532012716568346624/"}
+---
+
+*Adapted from my original public LinkedIn post. The original is linked in References.*
+
+## A small app with a larger question
+
+I instrumented a Next.js Todo application using OpenTelemetry and Pino, collected telemetry through Grafana Alloy, and used Loki, Tempo and Prometheus for logs, traces and metrics. Exporters provided host, container and PostgreSQL signals; Grafana supported investigation.
+
+## The local experiment
+
+The k6 test configured 400 iterations per second and completed over 117,000 iterations in five minutes, with up to 350 configured virtual users and one-percent parent-based trace sampling. This was a local test, not evidence that the application had served ten million users.
+
+## A scale thought experiment
+
+If ten million people each make ten API requests daily, that is 100 million daily requests, or about 1,157 per second on average. One-percent head sampling would represent roughly one million sampled root traces each day under a one-root-trace-per-request assumption. That makes cardinality, sampling, retention, redaction, collection overhead, costs and actionable alerts major design questions.

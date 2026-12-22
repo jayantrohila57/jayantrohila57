@@ -1,0 +1,81 @@
+---
+title: Lucsum
+summary: >-
+  Full-stack commerce platform with authenticated customer flows, staff operations, and
+  server-authoritative Razorpay checkout.
+repo: https://github.com/jayantrohila57/lucsum
+live: https://lucsum.vercel.app
+years: 2024–2026
+role: Solo · product engineering
+stack:
+  - Next.js
+  - TypeScript
+  - tRPC
+  - Drizzle ORM
+  - PostgreSQL
+  - Better Auth
+  - Razorpay
+  - Tailwind CSS
+featured: true
+order: 4
+eyebrow: PROJECT / PRODUCT
+description: >-
+  The storefront for Lucsum, my Indian streetwear brand from Saharanpur — a Next.js App Router store
+  with authenticated customer flows, a staff-only Studio, a catalogue imported from Shopify, and
+  Razorpay checkout with webhook verification.
+status: Open source · Live store
+categories:
+  - product
+  - frontend
+  - backend
+workEngagement: personal
+visualType: dashboard
+caseStudy:
+  atGlance:
+    role: Solo product engineer — storefront, operations and payments
+    duration: 2024–2026
+    team: Independent project
+    stack: Next.js · TypeScript · tRPC · Drizzle ORM · PostgreSQL · Better Auth · Razorpay · Tailwind CSS
+  problem: >-
+    A storefront needs more than a product grid: the order total, payment amount and persisted
+    record must agree, while staff access remains separate.
+  contribution: >-
+    Built the public Lucsum storefront, customer accounts, catalogue import, restricted staff Studio
+    and server-authoritative Razorpay checkout.
+  architecture:
+    - label: Customer storefront
+      description: Next.js catalogue, cart and account.
+    - label: Application API
+      description: tRPC validates order actions and recalculates checkout totals.
+    - label: Commerce records
+      description: Drizzle/Postgres own catalogue and orders; Better Auth supplies identity.
+    - label: Payment and operations
+      description: Razorpay callbacks are verified; Studio serves authorized staff.
+  features:
+    - Customer catalogue, cart and authenticated checkout.
+    - Server-calculated order totals and HMAC-verified webhooks.
+    - Staff Studio with role checks.
+    - Catalogue, menus and redirects imported from Shopify.
+    - Process liveness and database readiness endpoints.
+  decisions:
+    - Treat server price calculations as authoritative.
+    - Verify webhook signatures before updating payment state.
+    - Separate customer and staff surfaces while sharing data foundations.
+  challenges:
+    - Align UI preview, database order and charged amount.
+    - Reconcile older catalogue content with the new storefront.
+  outcome: A public full-stack storefront demonstrating commerce workflows and payment integration.
+  maturity: No verified sales, conversion or revenue figures.
+references:
+  - label: Storefront
+    href: https://lucsum.vercel.app
+    description: Live site.
+  - label: Commerce implementation
+    href: https://github.com/jayantrohila57/lucsum/blob/master/README.md
+    description: Checkout, auth, migrations and health checks.
+  - label: Catalogue import
+    href: https://github.com/jayantrohila57/lucsum/pull/42
+    description: Merged CMS and catalogue work.
+---
+
+

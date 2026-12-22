@@ -1,0 +1,62 @@
+---
+title: Floci local AWS emulator stack
+summary: A local Docker Compose setup for running the upstream Floci AWS services emulator.
+repo: https://github.com/jayantrohila57/floci
+years: '2026'
+role: Infrastructure template developer
+stack:
+  - Docker Compose
+  - Bash
+  - AWS CLI
+featured: false
+order: 12
+eyebrow: Infrastructure lab
+description: A repeatable local environment for experimenting with AWS-style service workflows using Floci.
+status: Open source · Local template
+categories:
+  - Infrastructure labs
+workEngagement: personal
+visualType: architecture
+caseStudy:
+  atGlance:
+    role: Infrastructure template developer
+    duration: '2026'
+    team: Independent project
+    stack: Docker Compose · Bash · AWS CLI
+  problem: >-
+    Cloud-style integration experiments are easier to repeat when compatible API workflows can run
+    locally without a live cloud account.
+  contribution: >-
+    Created a Compose integration and operational template around the separate upstream Floci
+    emulator.
+  architecture:
+    - label: Local application or CLI
+      description: Application or optional CLI uses the emulator endpoint.
+    - label: Floci service
+      description: Upstream emulator runs in a restricted local container.
+    - label: Persistent storage
+      description: Host-backed data survives container recreation.
+    - label: Operations
+      description: Health checks and locked, checksummed backup and restore.
+  features:
+    - Localhost-only emulator endpoint and shared network.
+    - Persistent emulator state.
+    - Optional AWS CLI tooling profile with health dependency.
+    - Deployment, health, backup and recovery tooling.
+  decisions:
+    - Integrate upstream Floci rather than reimplement AWS services.
+    - Keep the endpoint and runtime data local.
+    - Gate restoration with verification and pre-restore backup.
+  challenges:
+    - Preserve state across container recreation and restore.
+    - Explain compatibility without claiming production AWS parity.
+  outcome: A reusable local Compose template for AWS-style API experiments.
+  maturity: My contribution is the integration and operations template, not the upstream emulator itself.
+references:
+  - label: Integration README
+    href: https://github.com/jayantrohila57/floci/blob/main/README.md
+    description: Compose and operational design.
+  - label: Upstream Floci
+    href: https://floci.io/floci/
+    description: Original emulator documentation and attribution.
+---

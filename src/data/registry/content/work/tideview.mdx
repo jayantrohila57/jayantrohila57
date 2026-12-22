@@ -1,0 +1,74 @@
+---
+title: Tideview
+summary: >-
+  An open-source foundation for exploring container runtimes through terminal and local web
+  interfaces.
+repo: https://github.com/jayantrohila57/tideview
+years: '2026'
+role: Independent developer
+stack:
+  - TypeScript
+  - Node.js
+  - Ink
+  - React
+  - Vite
+  - Fastify
+  - COSS UI
+featured: false
+order: 7
+eyebrow: Developer tooling
+description: >-
+  One CLI distribution, shared platform contracts, and a plugin lifecycle for future container
+  integrations.
+status: Open source · Early foundation on npm
+categories:
+  - Developer tooling
+workEngagement: personal
+visualType: terminal
+caseStudy:
+  atGlance:
+    role: Independent runtime-platform developer
+    duration: '2026'
+    team: Independent project
+    stack: TypeScript · Node.js · Ink · React · Vite · Fastify · COSS UI
+  problem: >-
+    Container visibility should not require duplicating engine-specific behavior in each interface.
+    Terminal and web clients need a shared runtime-neutral foundation.
+  contribution: >-
+    Built the v0.1.0 foundation: unified CLI, runtime contracts, plugin lifecycle, loopback API and
+    terminal/web shell.
+  architecture:
+    - label: CLI entry
+      description: One distribution selects terminal or local web.
+    - label: UI and API
+      description: Ink terminal, Vite client and loopback Fastify API.
+    - label: Runtime module
+      description: Capability composition consumes generic runtime contracts.
+    - label: Plugin registry
+      description: SDK and registration lifecycle define engine integration boundaries.
+  features:
+    - Unified CLI routing with embedded compiled web assets.
+    - Ink and Vite/React experience foundations.
+    - Fastify loopback API scaffold.
+    - Versioned contracts and plugin lifecycle.
+    - Package compatibility and release workflows.
+  decisions:
+    - Separate app composition, capability modules and technical packages.
+    - Access integrations through injected interfaces, not concrete engine imports.
+    - Ship one CLI artifact with local web assets.
+  challenges:
+    - Keep the bundled web assets compatible with supported Node runtimes.
+    - Do not advertise future engine adapters as available functionality.
+  outcome: Published Tideview v0.1.0 as an architectural foundation.
+  maturity: Docker/Podman engine probing and full platform pages are not shipped in this release.
+references:
+  - label: Architecture
+    href: https://github.com/jayantrohila57/tideview/blob/main/ARCHITECTURE.md
+    description: Dependency boundaries and plugin model.
+  - label: Repository README
+    href: https://github.com/jayantrohila57/tideview/blob/main/README.md
+    description: Release scope.
+  - label: npm package
+    href: https://www.npmjs.com/package/tideview
+    description: Published CLI.
+---

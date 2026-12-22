@@ -1,10 +1,9 @@
-import { redirect } from "next/navigation";
-import { siteConfig } from "@/config/site";
+import { createHomeSocialImage } from "@/lib/seo/social-image";
 
-export const alt = `${siteConfig.siteName} — ${siteConfig.author.role}`;
-export const size = { width: 750, height: 1334 };
+export const alt = "Jayant Rohila — Product Engineer";
+export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function Image() {
-  redirect("/api/image?type=twitter");
+export default function TwitterImage() {
+  return createHomeSocialImage();
 }

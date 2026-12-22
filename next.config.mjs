@@ -1,4 +1,5 @@
 import { createMDX } from "fumadocs-mdx/next";
+import { isIndexingEnabled } from "./src/lib/seo/indexing.mjs";
 
 /** @type {import('next').NextConfig} */
 const securityHeaders = [
@@ -17,11 +18,11 @@ const securityHeaders = [
       "form-action 'self'",
       "frame-ancestors 'none'",
       "object-src 'none'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com",
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https:",
       "font-src 'self' data: https://fonts.gstatic.com",
-      "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://vitals.vercel-insights.com https://va.vercel-scripts.com",
+      "connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://va.vercel-scripts.com",
     ].join("; "),
   },
 ];
@@ -30,37 +31,30 @@ const config = {
   reactStrictMode: true,
   productionBrowserSourceMaps: false,
   poweredByHeader: false,
-  experimental: {
-    optimizePackageImports: [
-      "lucide-react",
-      "lenis",
-      "radix-ui",
-      "@radix-ui/react-dialog",
-      "cmdk",
-    ],
-  },
   async headers() {
+    const noindex = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
     return [
-      {
-        source: "/:path*",
-        headers: securityHeaders,
-      },
-    ];
-  },
-  async rewrites() {
-    return [
-      {
-        source: "/favicon.ico",
-        destination: "/api/image?type=icon&size=32",
-      },
-      {
-        source: "/apple-touch-icon.png",
-        destination: "/api/image?type=apple&size=180",
-      },
-      {
-        source: "/apple-touch-icon.jpg",
-        destination: "/api/image?type=apple&size=180",
-      },
+      { source: "/:path*", headers: securityHeaders },
+      ...(isIndexingEnabled()
+        ? [
+            // A production deployment URL or an accidental alias is not canonical.
+            {
+              source: "/:path*",
+              missing: [{ type: "host", value: "jayantrohila\\.com" }],
+              headers: noindex,
+            },
+            ...[
+              "/mira-lab/:path*",
+              "/subscriptions/:path*",
+              "/api/:path*",
+              "/resume.pdf",
+              "/sw.js",
+            ].map((source) => ({
+              source,
+              headers: noindex,
+            })),
+          ]
+        : [{ source: "/:path*", headers: noindex }]),
     ];
   },
   async redirects() {
@@ -81,8 +75,16 @@ const config = {
       { source: "/work/patternlab", destination: "/work", permanent: true },
       { source: "/work/inkly-cms", destination: "/work", permanent: true },
       { source: "/about/overview", destination: "/about", permanent: true },
-      { source: "/career/timeline", destination: "/about", permanent: true },
-      { source: "/career/education", destination: "/about", permanent: true },
+      {
+        source: "/career/timeline",
+        destination: "/experience",
+        permanent: true,
+      },
+      {
+        source: "/career/education",
+        destination: "/education",
+        permanent: true,
+      },
       { source: "/work/projects", destination: "/work", permanent: true },
       { source: "/projects", destination: "/work", permanent: true },
       { source: "/blog", destination: "/writing", permanent: true },
@@ -107,7 +109,8 @@ const config = {
         destination: "/writing#engineering",
         permanent: true,
       },
-      { source: "/interests", destination: "/", permanent: true },
+      { source: "/interests", destination: "/personal", permanent: true },
+      { source: "/changelog", destination: "/updates", permanent: true },
     ];
   },
 };

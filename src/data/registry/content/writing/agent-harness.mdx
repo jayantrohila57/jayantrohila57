@@ -1,0 +1,24 @@
+---
+title: "What makes an agent harness reliable?"
+summary: "Reliable AI agents require a system around the model, not only stronger reasoning."
+date: "2026-10-30"
+category: "ai"
+format: "article"
+tags: ["ai", "architecture"]
+references: [{"label": "Original LinkedIn post", "href": "https://www.linkedin.com/feed/update/urn:li:activity:7521963727684915200/", "description": "Public post by Jayant Rohila"}]
+distribution: {"linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7521963727684915200/"}
+---
+
+*Adapted from my original public LinkedIn post. The original is linked in References.*
+
+## The model is one component
+
+Model quality and prompts matter, but production agent behavior depends on the system that turns reasoning into work. The harness determines how context is delivered and how the model reaches tools, data and other agents.
+
+## Operational responsibilities
+
+A reliable harness handles persistent state, tool validation and execution, orchestration, permissions and necessary human approvals. It also provides recovery after failures and interruptions, tracks execution and cost, and evaluates whether the required outcome was actually achieved.
+
+## Improving the system
+
+A stronger model is not always the most effective improvement. Better context selection, trustworthy tools and controlled workflows can materially improve the overall agent. My interest is in building those operational foundations around the model.

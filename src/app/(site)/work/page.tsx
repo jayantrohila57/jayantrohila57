@@ -1,27 +1,58 @@
-import { Suspense } from "react";
-import { SectionShell } from "@/components/layout/shells";
-import { WorkPageBody } from "@/components/portfolio/work-page-body";
-import { generatePageMetadata } from "@/config/metadata";
-import { staticPageSeo } from "@/config/page-seo";
+import type { Metadata } from "next";
+import { PageFrame } from "@/components/site/page-frame";
+import { ProjectList } from "@/components/site/project-list";
+import { RelatedPages } from "@/components/site/related-pages";
+import {
+  CollapsibleSection,
+  SectionAccordion,
+} from "@/components/site/section-accordion";
+import { SectionHeading } from "@/components/site/section-heading";
+import { generateStaticPageMetadata } from "@/config/metadata";
+import { pageRegistry } from "@/data/registry/pages";
+import { getAllWorkProjects } from "@/data/registry/work";
 
-export const metadata = generatePageMetadata({
-  title: staticPageSeo.work.title,
-  description: staticPageSeo.work.description,
-  path: "/work",
-});
+const page = pageRegistry.work;
+export const metadata: Metadata = generateStaticPageMetadata("/work");
 
-type Props = {
-  searchParams: Promise<{ type?: string }>;
-};
-
-export default async function WorkPage({ searchParams }: Props) {
-  const { type } = await searchParams;
-
+export default function WorkPage() {
+  const projects = getAllWorkProjects();
   return (
-    <SectionShell dividerTop={false} spacing="compact">
-      <Suspense fallback={null}>
-        <WorkPageBody typeParam={type} />
-      </Suspense>
-    </SectionShell>
+    <PageFrame
+      path={page.nav.href}
+      eyebrow={page.eyebrow}
+      title={page.nav.label}
+      description={page.description}
+      illustration={page.illustration}
+    >
+      <SectionAccordion sectionIds={[page.sectionId]}>
+        <CollapsibleSection id={page.sectionId} title={page.sectionLabel}>
+          <div className="space-y-7 pt-2">
+            {page.groups.map((group) => {
+              const grouped = projects.filter((project) =>
+                group.category
+                  ? project.categories.includes(group.category)
+                  : !page.groups.some(
+                      ({ category }) =>
+                        category && project.categories.includes(category),
+                    ),
+              );
+              return grouped.length ? (
+                <section key={group.id} aria-labelledby={group.id}>
+                  <SectionHeading
+                    as="h3"
+                    id={group.id}
+                    className="mb-3 text-base font-semibold"
+                  >
+                    {group.title}
+                  </SectionHeading>
+                  <ProjectList label={group.title} projects={grouped} />
+                </section>
+              ) : null;
+            })}
+          </div>
+        </CollapsibleSection>
+      </SectionAccordion>
+      <RelatedPages items={page.related} />
+    </PageFrame>
   );
 }

@@ -1,158 +1,212 @@
-import Link from "next/link";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { WorkProjectJsonLd } from "@/components/json-ld-work";
+import { BrandMark } from "@/components/site/brand-mark";
+import { IndexLinks } from "@/components/site/index-links";
+import { JsonLd } from "@/components/site/json-ld";
+import { PageFrame } from "@/components/site/page-frame";
+import { PageSection } from "@/components/site/page-section";
+import { ProjectArchitecture } from "@/components/site/project-architecture";
 import {
-  ContentShell,
-  FlexShell,
-  GridCell,
-  SectionBleed,
-  SectionShell,
-} from "@/components/layout/shells";
+  ProjectPreview,
+  RepositoryActions,
+} from "@/components/site/project-list";
+import { generateProjectPageMetadata } from "@/config/metadata";
+import { anchors, technologyAnchor } from "@/data/registry/anchors";
+import { brandForTechnology } from "@/data/registry/brands";
+import { getProjectContributions } from "@/data/registry/contribution-data";
+import { publicDirectory } from "@/data/registry/navigation-registry";
+import { pageRegistry } from "@/data/registry/pages";
+import { getProjectPreview } from "@/data/registry/project-media";
+import { getPublicProjectSections } from "@/data/registry/project-sections";
 import {
-  ProjectCaseStudyAtGlance,
-  ProjectCaseStudySections,
-} from "@/components/portfolio/project-case-study";
-import { ProjectMedia } from "@/components/portfolio/project-media";
-import { Button } from "@/components/ui/button";
-import { generatePageMetadata } from "@/config/metadata";
-import { projectPageSeo } from "@/config/page-seo";
-import { getAbsoluteUrl } from "@/config/site";
-import { getProject, projects } from "@/data/portfolio";
-import { getProjectCaseStudy } from "@/data/project-case-studies";
-import { getProjectOgImage } from "@/lib/project-media";
-import { cn } from "@/lib/utils";
+  getRepositoryRecord,
+  repositorySnapshotDate,
+} from "@/data/registry/repository-data";
+import { getAllWorkProjects, getWorkProject } from "@/data/registry/work";
+import { projectWebPageStructuredData } from "@/lib/structured-data";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export async function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return getAllWorkProjects().map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: Props) {
-  const { slug } = await params;
-  const project = getProject(slug);
-  if (!project) return {};
-  const seo = projectPageSeo[slug];
-  const ogDescription =
-    seo?.description ?? project.ogDescription ?? project.summary;
-  const ogTitle = seo?.title ?? project.ogTitle ?? project.title;
-  const ogImage = getAbsoluteUrl(getProjectOgImage(project));
-  return generatePageMetadata({
-    title: ogTitle,
-    description: ogDescription,
-    path: `/work/${slug}`,
-    images: [ogImage],
-  });
-}
-
-function MetaCell({
-  label,
-  value,
-  className,
-}: {
-  label: string;
-  value: string;
-  className?: string;
-}) {
-  return (
-    <GridCell className={cn("md:py-5", className)}>
-      <p className="font-mono type-caption text-muted-foreground uppercase">
-        {label}
-      </p>
-      <p className="mt-1 text-sm leading-relaxed text-foreground">{value}</p>
-    </GridCell>
-  );
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const project = getWorkProject((await params).slug);
+  if (!project) notFound();
+  return generateProjectPageMetadata(project);
 }
 
 export default async function ProjectPage({ params }: Props) {
-  const { slug } = await params;
-  const project = getProject(slug);
+  const project = getWorkProject((await params).slug);
   if (!project) notFound();
-
-  const caseStudy = getProjectCaseStudy(project);
-
-  const metaRows: { label: string; value: string }[] = [
-    ...(project.role ? [{ label: "Role", value: project.role }] : []),
-    { label: "Status", value: project.status },
-    { label: "Year", value: project.year },
-    { label: "Stack", value: project.stack.join(" · ") },
+  const sections = getPublicProjectSections(project);
+  const repository = getRepositoryRecord(project.slug);
+  const contributions = getProjectContributions(project.slug);
+  const packageLink = publicDirectory.find(
+    (item) =>
+      item.subcategory === "packages" &&
+      item.label === `${project.title} · npm`,
+  );
+  const items = [
+    ...(project.links.github
+      ? [
+          {
+            title: pageRegistry.project.repositoryLabel,
+            href: project.links.github,
+            external: true,
+          },
+        ]
+      : []),
+    ...(project.links.live
+      ? [
+          {
+            title: pageRegistry.project.demoLabel,
+            href: project.links.live,
+            external: true,
+          },
+        ]
+      : []),
+    ...(packageLink
+      ? [{ title: packageLink.label, href: packageLink.href, external: true }]
+      : []),
+    pageRegistry.project.back,
   ];
-
   return (
-    <SectionShell dividerTop={false} spacing="compact">
-      <WorkProjectJsonLd project={project} />
-      <ContentShell
-        eyebrow={project.eyebrow}
-        title={project.title}
-        description={project.description || project.summary}
-        variant="page"
-        headingLevel="h1"
-      />
-
-      <SectionBleed className="mt-8 border-t border-border">
-        <div className="grid gap-px border-b border-border bg-border md:grid-cols-2">
-          {metaRows.map((row) => (
-            <MetaCell key={row.label} label={row.label} value={row.value} />
-          ))}
-        </div>
-        <div className="group">
-          <ProjectMedia project={project} priority />
-        </div>
-      </SectionBleed>
-
-      {caseStudy ? (
-        <>
-          <ProjectCaseStudyAtGlance study={caseStudy} />
-          <ProjectCaseStudySections study={caseStudy} />
-        </>
-      ) : (
-        <div className="space-y-10 pb-8">
-          {project.sections.map((section, i) => (
-            <section key={section.id}>
-              <h2 className="type-eyebrow font-mono text-muted-foreground uppercase tracking-[0.18em]">
-                {String(i + 1).padStart(2, "0")} — {section.title}
-              </h2>
-              <div className="mt-4 max-w-3xl space-y-3 text-sm leading-relaxed text-muted-foreground">
-                {section.body.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
+    <PageFrame
+      path={`/work/${project.slug}`}
+      eyebrow={pageRegistry.project.eyebrow}
+      title={project.title}
+      description={project.summary}
+    >
+      <JsonLd data={projectWebPageStructuredData(project)} />
+      <PageSection
+        id={anchors.projectFacts}
+        title={pageRegistry.project.factsLabel}
+      >
+        <dl className="grid max-w-3xl gap-x-6 gap-y-3 border-y border-border py-3 min-[380px]:grid-cols-2">
+          {[
+            ["Status", project.status],
+            ["Timeframe", project.caseStudy?.atGlance.duration ?? project.year],
+            ["Role", project.caseStudy?.atGlance.role ?? project.role],
+            ["Team", project.caseStudy?.atGlance.team],
+            ["Repository language", repository?.language],
+            ["Repository created", repository?.createdOn],
+            ["Last public code push", repository?.lastPushOn],
+            [
+              "Repository license",
+              repository ? (repository.license ?? "Not identified") : undefined,
+            ],
+            [
+              "Repository snapshot",
+              repository ? repositorySnapshotDate : undefined,
+            ],
+          ]
+            .filter(([, value]) => Boolean(value))
+            .map(([key, value]) => (
+              <div key={key}>
+                <dt className="text-xs text-muted-foreground">{key}</dt>
+                <dd className="mt-0.5 text-sm font-medium">{value}</dd>
               </div>
-            </section>
-          ))}
+            ))}
+        </dl>
+      </PageSection>
+      <div className="space-y-2">
+        <ProjectPreview project={project} />
+        <p className="text-xs text-muted-foreground">
+          {getProjectPreview(project.slug)?.kind === "repository"
+            ? "Repository illustration"
+            : (getProjectPreview(project.slug)?.label ?? "Project preview")}
+        </p>
+      </div>
+      <PageSection
+        id={anchors.projectLinks}
+        title={pageRegistry.project.linksLabel}
+      >
+        <div className="mb-4">
+          <RepositoryActions project={project} />
         </div>
+        <IndexLinks items={items} label={pageRegistry.project.linksLabel} />
+      </PageSection>
+      {sections.map((section) => (
+        <PageSection
+          key={section.id}
+          id={section.id}
+          title={section.title}
+          aliases={section.aliases}
+        >
+          {section.flow ? (
+            <ProjectArchitecture steps={section.flow} />
+          ) : section.list ? (
+            <ul className="max-w-3xl list-disc space-y-1.5 ps-5 text-sm leading-relaxed text-muted-foreground">
+              {section.body.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          ) : (
+            <div className="max-w-3xl space-y-2 text-sm leading-relaxed text-muted-foreground">
+              {section.body.map((item) => (
+                <p key={item}>{item}</p>
+              ))}
+            </div>
+          )}
+        </PageSection>
+      ))}
+      {Boolean(project.references?.length) && (
+        <PageSection
+          id={anchors.projectReferences}
+          title={pageRegistry.project.referencesLabel}
+        >
+          <IndexLinks
+            label={pageRegistry.project.referencesLabel}
+            items={(project.references ?? []).map((ref) => ({
+              title: ref.label,
+              href: ref.href,
+              description: ref.description,
+            }))}
+          />
+        </PageSection>
       )}
-
-      <SectionBleed className="mt-8 border-t border-border">
-        <GridCell>
-          <FlexShell direction="row" gap="3" wrap>
-            {project.links.live ? (
-              <Button asChild variant="accent">
-                <a
-                  href={project.links.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
+      {contributions.length > 0 && (
+        <PageSection
+          id="development-activity"
+          title={pageRegistry.project.contributionsLabel}
+        >
+          <IndexLinks
+            label={pageRegistry.project.contributionsLabel}
+            items={contributions.slice(0, 5).map((item) => ({
+              title: item.title,
+              href: item.href,
+              meta: `Merged ${item.mergedOn}`,
+            }))}
+          />
+        </PageSection>
+      )}
+      {project.stack.length > 0 && (
+        <PageSection
+          id={anchors.projectStack}
+          title={pageRegistry.project.stackLabel}
+        >
+          <ul className="flex flex-wrap gap-1.5">
+            {project.stack.map((name) => {
+              const brand = brandForTechnology(name);
+              return (
+                <li
+                  key={name}
+                  id={technologyAnchor(name)}
+                  data-section-anchor=""
+                  className="inline-flex min-h-7 scroll-mt-24 items-center gap-1.5 rounded-md border border-border bg-muted/30 px-2 py-1 text-xs font-medium"
                 >
-                  Live demo
-                </a>
-              </Button>
-            ) : null}
-            {project.links.github ? (
-              <Button asChild variant="outline">
-                <a
-                  href={project.links.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  GitHub
-                </a>
-              </Button>
-            ) : null}
-            <Button asChild variant="ghost">
-              <Link href="/work">All work</Link>
-            </Button>
-          </FlexShell>
-        </GridCell>
-      </SectionBleed>
-    </SectionShell>
+                  {brand && <BrandMark brand={brand} className="size-3.5" />}
+                  {name}
+                </li>
+              );
+            })}
+          </ul>
+        </PageSection>
+      )}
+    </PageFrame>
   );
 }

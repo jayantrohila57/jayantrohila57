@@ -1,0 +1,24 @@
+---
+title: "Independent plan review with the Elephant–Goldfish Model"
+summary: "Explore a coding-agent workflow separating long-context planning from independent reviews."
+date: "2026-11-01"
+category: "ai"
+format: "article"
+tags: ["ai", "architecture"]
+references: [{"label": "Original LinkedIn post", "href": "https://www.linkedin.com/feed/update/urn:li:activity:7522529510362152960/", "description": "Public post by Jayant Rohila"}]
+distribution: {"linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7522529510362152960/"}
+---
+
+*Adapted from my original public LinkedIn post. The original is linked in References.*
+
+## Separate planning from review
+
+I explored Google's Elephant–Goldfish Model for larger coding-agent tasks. The main agent learns the repository, records decisions and prepares the implementation plan. Independent review agents start with fresh context to look for omissions and risks.
+
+## A staged workflow
+
+Begin by understanding the existing system, discuss the requirement, draft a clear plan, request independent review, and compare the implementation with that agreed plan. The independent reviewer is valuable because its perspective is not identical to the planner's.
+
+## Why it matters
+
+Reviewing before implementation can uncover missing requirements earlier than repeated corrections after coding. I am exploring this as a technique for larger projects, not claiming that the model eliminates all errors.

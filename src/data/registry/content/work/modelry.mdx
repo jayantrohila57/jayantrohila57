@@ -1,0 +1,86 @@
+---
+title: Modelry
+summary: >-
+  Interactive AI lab with streaming chat, threads, attachments, and a credits ledger — Vercel AI SDK
+  with Ollama or Google Gemini.
+repo: https://github.com/jayantrohila57/modelry
+live: https://modelry.vercel.app
+years: '2026'
+role: Solo · product engineering
+stack:
+  - Next.js
+  - React
+  - TypeScript
+  - Vercel AI SDK
+  - tRPC
+  - Better Auth
+  - Drizzle ORM
+  - PostgreSQL
+  - Tailwind CSS
+featured: true
+order: 3
+eyebrow: PROJECT / AI
+description: >-
+  An interactive AI laboratory for experimenting with language models: authenticated streaming chat,
+  thread history, file attachments, and credits reserved before each model call and settled after
+  it.
+status: Open source · Live app
+categories:
+  - product
+  - frontend
+  - backend
+workEngagement: personal
+visualType: ai
+caseStudy:
+  atGlance:
+    role: Solo product engineer — AI chat, auth, usage and data
+    duration: '2026'
+    team: Independent project
+    stack: >-
+      Next.js · React · TypeScript · Vercel AI SDK · tRPC · Better Auth · Drizzle ORM · PostgreSQL ·
+      Tailwind CSS
+  problem: >-
+    A basic AI demo hides the difficult product concerns: streaming state, persistence, limits,
+    attachments, identity and usage accounting.
+  contribution: >-
+    Built an authenticated AI laboratory around a thread-aware streaming route, selectable model
+    backend and credits wallet ledger.
+  architecture:
+    - label: Chat interface
+      description: React renders streaming messages, attachments and history.
+    - label: Authenticated API
+      description: AI SDK and typed tRPC routes validate user context.
+    - label: Model provider
+      description: One provider boundary selects local Ollama or Google Gemini.
+    - label: Persistence
+      description: Postgres stores thread and credit records; Blob handles attachments.
+  features:
+    - Streaming chat with persisted conversation threads.
+    - Ollama and Gemini configurations.
+    - Credit reservation and settlement with a transaction ledger.
+    - Thread CRUD, attachments and usage summaries.
+    - Better Auth and account/staff interfaces; billing scaffolding.
+  decisions:
+    - Reserve credits before model execution, then settle after streaming.
+    - Make provider selection explicit at the server boundary.
+    - Protect uploads and mutations with validation and abuse controls.
+  challenges:
+    - Coordinate streaming, persisted data and credit settlement under failures.
+    - Handle session, attachment and usage limits without blocking normal chat.
+  outcome: >-
+    A public AI application showing how UX, identity, model calls, persistence and accounting fit
+    together.
+  maturity: Billing is described as scaffolding; no production billing or user-volume claims.
+references:
+  - label: Live app
+    href: https://modelry.vercel.app
+    description: Public application entry.
+  - label: Implementation README
+    href: https://github.com/jayantrohila57/modelry/blob/main/README.md
+    description: Provider, persistence, auth and lifecycle.
+  - label: Chat recovery
+    href: https://github.com/jayantrohila57/modelry/pull/30
+    description: Merged context and recovery work.
+---
+
+

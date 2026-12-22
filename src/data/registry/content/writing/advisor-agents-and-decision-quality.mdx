@@ -1,0 +1,24 @@
+---
+title: "Advisor agents and decision quality"
+summary: "A separate advisor can improve the judgment of an agent workflow without taking control of execution."
+date: "2026-11-12"
+category: "ai"
+format: "article"
+tags: ["ai", "architecture"]
+references: [{"label": "Original LinkedIn post", "href": "https://www.linkedin.com/posts/jayant-rohila_agenticai-aiagents-softwarearchitecture-activity-7526538457675001856-XHpd", "description": "Public post by Jayant Rohila"}]
+distribution: {"linkedin": "https://www.linkedin.com/posts/jayant-rohila_agenticai-aiagents-softwarearchitecture-activity-7526538457675001856-XHpd"}
+---
+
+*Adapted from my original public LinkedIn post. The original is linked in References.*
+
+## Orchestration is not the same as judgment
+
+An orchestration layer can break work into tasks, assign them to agents and coordinate execution. That still does not mean the initial decisions are sound. A workflow may complete successfully while relying on a flawed assumption.
+
+## A separate advisory role
+
+An advisor can inspect assumptions, challenge proposed decisions, identify risks and return structured recommendations. It does not need to own the execution path. This creates a useful second perspective for architecture decisions, repeated failures, security reviews and other consequential choices.
+
+## When to consult
+
+Advisory calls add latency and cost. They also need clear triggers, a bounded context and safeguards against repeated consultation. Stronger models may be worth using selectively, but correlated mistakes remain possible. The goal is independent, useful criticism at the right moment rather than simply adding more agents.
