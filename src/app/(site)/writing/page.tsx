@@ -1,6 +1,8 @@
+import { BookOpen, NotebookPen, Tags } from "lucide-react";
 import type { Metadata } from "next";
 import { CollectionBrowser } from "@/components/site/collection-browser";
 import { IndexLinks } from "@/components/site/index-links";
+import { PageFacts } from "@/components/site/page-facts";
 import { PageFrame } from "@/components/site/page-frame";
 import { PageSection } from "@/components/site/page-section";
 import { EngineeringPractices } from "@/components/site/profile-content";
@@ -24,6 +26,25 @@ export default function WritingPage() {
       description={page.description}
       illustration={page.illustration}
     >
+      <PageFacts
+        items={[
+          {
+            label: "Articles",
+            value: posts.filter((p) => p.format === "article").length,
+            icon: BookOpen,
+          },
+          {
+            label: "Learning notes",
+            value: posts.filter((p) => p.format === "note").length,
+            icon: NotebookPen,
+          },
+          {
+            label: "Topics",
+            value: new Set(posts.map((p) => p.category)).size,
+            icon: Tags,
+          },
+        ]}
+      />
       <PageSection id={anchors.writingPosts} title={page.postsLabel}>
         <CollectionBrowser
           label="Search articles"

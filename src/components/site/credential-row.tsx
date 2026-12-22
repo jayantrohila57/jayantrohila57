@@ -21,10 +21,10 @@ export function CredentialRow({ record }: { record: CertificationRecord }) {
       tabIndex={-1}
       className="min-w-0 scroll-mt-24 target:bg-muted/50"
     >
-      <article className="grid min-w-0 items-center gap-4 py-5 sm:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] sm:gap-6 lg:gap-8">
+      <article className="group/credential grid min-w-0 items-center gap-4 py-5 sm:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] sm:gap-6 lg:gap-8">
         <div
           aria-hidden="true"
-          className="relative flex min-h-36 w-full max-w-68 flex-col gap-2 overflow-hidden rounded-lg px-4 py-4 text-neutral-50"
+          className="relative flex min-h-36 w-full max-w-68 flex-col gap-2 overflow-hidden rounded-lg px-4 py-4 text-neutral-50 motion-safe:transition-shadow motion-safe:duration-500 group-hover/credential:shadow-sm"
           style={{ backgroundColor: brand.surface }}
           data-credential-art=""
         >

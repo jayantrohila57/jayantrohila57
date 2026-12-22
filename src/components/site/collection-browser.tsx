@@ -105,7 +105,7 @@ export function CollectionBrowser({
 
   return (
     <div data-density={density} className="group/browser min-w-0">
-      <div className="mb-6 flex flex-wrap items-center gap-2 border-y border-border py-3">
+      <div className="mb-8 flex flex-wrap items-center gap-2 rounded-xl border border-border bg-muted/25 p-3 sm:p-4">
         <label htmlFor={inputId} className="sr-only">
           {label}
         </label>
@@ -201,7 +201,7 @@ export function CollectionBrowser({
             .map((group) => (
               <section key={group.id} aria-label={group.title}>
                 {groupHeadings && (
-                  <div className="mb-1 flex items-center gap-3">
+                  <div className="mb-3 flex items-center gap-3">
                     <SectionHeading
                       as="h3"
                       id={group.id}
@@ -212,6 +212,7 @@ export function CollectionBrowser({
                     <span className="font-mono text-xs text-muted-foreground tabular-nums">
                       {String(group.items.length).padStart(2, "0")}
                     </span>
+                    <span aria-hidden className="h-px flex-1 bg-border" />
                   </div>
                 )}
                 <ul aria-label={group.title} className="divide-y divide-border">

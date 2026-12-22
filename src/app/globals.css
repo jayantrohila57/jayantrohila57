@@ -422,3 +422,544 @@
 main:has([data-stack-architecture]) {
   overflow-x: clip;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-process-flow] {
+    animation: process-wire-flow 3.6s linear infinite paused;
+  }
+  [data-process-step]:hover [data-process-flow] {
+    animation-play-state: running;
+  }
+}
+
+@keyframes process-wire-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+/* Scale Fuji into the available desktop gutter without changing its proportions. */
+[data-hero-fuji] {
+  aspect-ratio: 1600 / 500;
+}
+
+@media (min-width: 64rem) {
+  [data-hero-fuji] {
+    width: min(54rem, calc(100% + max(0px, (100vw - 72rem) / 2)));
+    max-width: none;
+  }
+}
+
+/* Open vertical service navigation and one shared illustrated preview. */
+.service-selector {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  min-width: 0;
+  padding-block: 1rem;
+  border-block: 1px solid var(--border);
+}
+
+/* Use the existing COSS information color consistently for interactive details. */
+.service-selector {
+  --service-accent: var(--info-foreground);
+}
+
+.service-selector-list {
+  min-width: 0;
+  display: grid;
+  grid-auto-rows: minmax(4.75rem, 1fr);
+  align-self: stretch;
+}
+
+.service-selector-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-width: 0;
+  min-height: 4.75rem;
+  padding: 1rem;
+  margin-block: 0.3rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  color: var(--muted-foreground);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 450ms ease;
+}
+
+.service-selector-tab::before {
+  position: absolute;
+  inset-block: 1rem;
+  left: 0.35rem;
+  width: 2px;
+  border-radius: 2px;
+  content: "";
+  background: var(--service-accent);
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.service-selector-tab[data-active] {
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--background) 97%, var(--foreground));
+}
+
+.service-selector-tab[data-active]::before {
+  opacity: 0.85;
+}
+
+.service-tab-icon {
+  transition: color 400ms ease;
+}
+
+.service-selector-tab[data-active] .service-tab-icon,
+.service-check {
+  color: var(--service-accent);
+}
+
+.service-selector-tab:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -3px;
+}
+
+.service-workflow-track {
+  display: none;
+}
+
+.service-workflow-lines {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100% + 3.25rem);
+  height: 100%;
+  min-height: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.service-workflow-idle {
+  stroke: color-mix(in srgb, var(--foreground) 23%, transparent);
+  stroke-width: 1;
+}
+
+.service-workflow-active {
+  stroke: var(--service-accent);
+  stroke-width: 1.25;
+}
+
+.service-workflow-pulse {
+  stroke: color-mix(in srgb, var(--service-accent) 64%, var(--foreground));
+  stroke-width: 2;
+  stroke-dasharray: 3 14;
+  animation: service-wire-flow 3.6s linear infinite;
+}
+
+@keyframes service-wire-flow {
+  to {
+    stroke-dashoffset: -34;
+  }
+}
+
+.service-preview {
+  display: grid;
+  min-width: 0;
+}
+
+.service-preview-panel {
+  grid-area: 1 / 1;
+  display: grid;
+  min-width: 0;
+  align-content: center;
+  gap: 1.5rem;
+  outline: none;
+  opacity: 1;
+  transition:
+    opacity 500ms cubic-bezier(0.22, 1, 0.36, 1) 100ms,
+    visibility 0s;
+}
+
+/* Inactive panels reserve space without accepting focus or pointer input. */
+.service-preview-panel[data-inactive] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 160ms ease-out,
+    visibility 0s linear 160ms;
+}
+
+.service-preview-copy {
+  min-width: 0;
+  display: grid;
+  gap: 1rem;
+  translate: 0 0;
+  transition: translate 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-preview-panel[data-inactive] .service-preview-copy {
+  translate: 0 4px;
+}
+
+.service-preview-art {
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) 10%, transparent) 0.75px,
+    transparent 1px
+  );
+  background-size: 18px 18px;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 14%,
+    black 86%,
+    transparent
+  );
+}
+
+.service-illustration {
+  display: block;
+  width: 100%;
+  max-width: 29rem;
+  height: auto;
+  color: color-mix(in srgb, var(--foreground) 76%, transparent);
+}
+
+.service-accent {
+  stroke: var(--service-accent);
+}
+
+.service-accent-fill {
+  fill: var(--service-accent);
+  stroke: none;
+}
+
+@media (min-width: 48rem) {
+  .service-selector {
+    grid-template-columns: minmax(13rem, 0.33fr) minmax(0, 0.67fr);
+    gap: 2rem;
+    padding-block: 1.5rem;
+  }
+
+  .service-preview-panel {
+    padding: 0.5rem 0;
+  }
+}
+
+@media (min-width: 64rem) {
+  .service-selector {
+    grid-template-columns: minmax(16rem, 0.29fr) minmax(4.5rem, 0.12fr) minmax(
+        0,
+        0.59fr
+      );
+    column-gap: 0;
+    padding-block: 2rem;
+  }
+
+  .service-workflow-track {
+    position: relative;
+    z-index: 1;
+    display: block;
+    min-width: 0;
+    min-height: 0;
+    pointer-events: none;
+  }
+
+  .service-preview-art {
+    justify-items: start;
+  }
+
+  .service-selector-tab {
+    min-height: 5.5rem;
+    padding: 1.25rem;
+  }
+
+  .service-preview-panel {
+    min-height: 32rem;
+    gap: 1.25rem;
+    padding: 0 0.75rem;
+  }
+
+  .service-preview-copy {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .service-illustration {
+    max-width: 32rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-workflow-pulse {
+    animation: none;
+    display: none;
+  }
+
+  .service-selector-tab,
+  .service-selector-tab::before,
+  .service-tab-icon,
+  .service-preview-panel,
+  .service-preview-panel[data-inactive],
+  .service-preview-copy {
+    transition: none;
+    translate: none;
+  }
+}
+
+/* Keep process illustrations neutral, with one shared accent for key details. */
+[data-freelance-process] {
+  --process-accent: var(--info-foreground);
+}
+.process-accent-text {
+  color: color-mix(in srgb, var(--process-accent) 78%, var(--foreground));
+}
+.process-accent-stroke {
+  stroke: var(--process-accent);
+}
+.process-accent-rule {
+  background: color-mix(in srgb, var(--process-accent) 16%, var(--border));
+}
+
+.workflow-status-dot {
+  height: 6px;
+  width: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--info-foreground);
+}
+.workflow-input {
+  fill: var(--info-foreground);
+  stroke: none;
+}
+.workflow-output {
+  stroke: var(--success-foreground);
+}
+.workflow-rail {
+  stroke: var(--muted-foreground);
+}
+.workflow-input-pulse {
+  stroke: var(--info-foreground);
+}
+.workflow-input-pulse-delayed {
+  --workflow-delay: -1.8s;
+}
+.workflow-rail-pulse {
+  animation: workflow-accent-flow 3.6s linear infinite;
+  animation-delay: var(--workflow-delay, 0s);
+}
+@keyframes workflow-accent-flow {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workflow-rail-pulse {
+    animation: none;
+  }
+}
+
+[data-home-explore] {
+  --explore-accent: var(--info-foreground);
+}
+.explore-feature {
+  transition:
+    background-color 500ms ease-in-out,
+    box-shadow 500ms ease-in-out;
+}
+.explore-feature:hover {
+  background: color-mix(in srgb, var(--background) 98.5%, var(--foreground));
+  box-shadow: 0 2px 4px rgb(0 0 0 / 3%);
+}
+.explore-feature-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+}
+.explore-feature-art {
+  min-width: 0;
+  width: 100%;
+  max-width: 12rem;
+  justify-self: center;
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) 10%, transparent) 0.75px,
+    transparent 1px
+  );
+  background-size: 14px 14px;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 20%,
+    black 80%,
+    transparent
+  );
+}
+.explore-feature-art svg {
+  color: var(--muted-foreground);
+}
+.explore-feature-icon {
+  display: inline-grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  color: var(--explore-accent);
+  background: var(--background);
+}
+.explore-feature-link,
+.explore-feature-cta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: color 300ms ease;
+}
+.explore-feature-cta {
+  width: fit-content;
+  min-height: 3rem;
+  padding-top: 0.625rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.explore-background-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-block: 1px solid var(--border);
+}
+.explore-background-grid > li {
+  border-bottom: 1px solid var(--border);
+}
+.explore-background-grid > li:last-child {
+  border-bottom: 0;
+}
+.explore-background-link {
+  display: flex;
+  align-items: center;
+  min-height: 6rem;
+  gap: 0.75rem;
+  padding: 1rem 0.75rem;
+  outline: none;
+  transition: background-color 500ms ease-in-out;
+}
+.explore-background-link .explore-feature-icon {
+  color: var(--muted-foreground);
+}
+.explore-background-link:hover {
+  background: color-mix(in srgb, var(--background) 98%, var(--foreground));
+}
+.explore-feature-link:hover,
+.explore-feature-cta:hover {
+  color: var(--explore-accent);
+}
+.explore-feature-link:focus-visible,
+.explore-feature-cta:focus-visible,
+.explore-background-link:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+@media (min-width: 40rem) {
+  .explore-feature-top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.65fr);
+  }
+  .explore-background-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .explore-background-grid > li:nth-child(odd) {
+    border-right: 1px solid var(--border);
+  }
+  .explore-background-grid > li:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+}
+@media (min-width: 64rem) {
+  .explore-feature-top {
+    min-height: 13rem;
+    align-items: start;
+  }
+  .explore-feature-art {
+    align-self: center;
+  }
+  .explore-background-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .explore-background-grid > li {
+    border-bottom: 0;
+    border-right: 1px solid var(--border);
+  }
+  .explore-background-grid > li:last-child {
+    border-right: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .explore-feature,
+  .explore-feature-link,
+  .explore-feature-cta,
+  .explore-background-link {
+    transition: none;
+  }
+}
+
+/* Shared portfolio surfaces: neutral backgrounds and one small information accent. */
+.page-header-art {
+  color: var(--muted-foreground);
+}
+.page-header-art .page-art-accent {
+  stroke: var(--info-foreground);
+}
+.site-tile-icon {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  color: var(--info-foreground);
+  background: var(--background);
+}
+.site-link-tile {
+  transition:
+    background-color 500ms ease-in-out,
+    box-shadow 500ms ease-in-out;
+}
+.site-link-tile:hover {
+  background: color-mix(in srgb, var(--background) 98.5%, var(--foreground));
+}
+.site-link-tile svg {
+  transition:
+    color 500ms ease-in-out,
+    transform 500ms ease-in-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-link-tile,
+  .site-link-tile svg {
+    transition: none;
+  }
+}
+
+.page-header-art svg {
+  stroke-width: 1.15;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-flow > li:hover > svg {
+    animation: project-arrow-flow 1.8s ease-in-out infinite;
+  }
+  @keyframes project-arrow-flow {
+    50% {
+      opacity: 0.45;
+    }
+  }
+}

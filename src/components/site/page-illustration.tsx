@@ -57,7 +57,10 @@ export function PageIllustration({ kind }: { kind: PageIllustrationKind }) {
             className="fill-background"
           />
           <path d="m44 55 84-31 84 31-84 31Z" className="fill-background" />
-          <path d="M128 55h84v37m0 0-3 12h6l-3-12Z" />
+          <path
+            d="M128 55h84v37m0 0-3 12h6l-3-12Z"
+            className="page-art-accent"
+          />
           <path
             d="M97 119h62m-58-3v6m54-6v6"
             strokeWidth="1.15"
@@ -77,7 +80,14 @@ export function PageIllustration({ kind }: { kind: PageIllustrationKind }) {
             className="fill-background"
           />
           <path d="M53 67a19 19 0 0 0 19 19h48m16 0h48a19 19 0 0 0 19-19" />
-          <rect x="120" y="80" width="16" height="13" rx="2" />
+          <rect
+            x="120"
+            y="80"
+            width="16"
+            height="13"
+            rx="2"
+            className="page-art-accent"
+          />
         </>
       )}
       {kind === "projects" && (
@@ -121,7 +131,7 @@ export function PageIllustration({ kind }: { kind: PageIllustrationKind }) {
             rx="7"
             className="fill-background"
           />
-          <circle cx="94" cy="61" r="11" />
+          <circle cx="94" cy="61" r="11" className="page-art-accent" />
           <path d="M73 91c0-11 10-18 21-18s21 7 21 18m20-35h43m-43 15h33m-33 15h27" />
         </>
       )}
@@ -129,7 +139,7 @@ export function PageIllustration({ kind }: { kind: PageIllustrationKind }) {
         <>
           <path d="M86 26h63l21 21v71H86Z" className="fill-background" />
           <path d="M149 26v21h21m-67 9h27m-27 13h49m-49 13h49m-49 13h29" />
-          <path d="M184 67v31m-8-8 8 8 8-8" />
+          <path d="M184 67v31m-8-8 8 8 8-8" className="page-art-accent" />
         </>
       )}
       {kind === "contact" && (

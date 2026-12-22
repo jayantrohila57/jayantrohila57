@@ -181,7 +181,7 @@ export function ProjectListItem({
         previewTitle={project.title}
         description={project.summary}
         aria-label={`View ${project.title}`}
-        className="block min-w-0 rounded-md outline-none motion-safe:transition-transform motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-ring group-data-[density=compact]/browser:hidden"
+        className="block min-w-0 rounded-md outline-none motion-safe:transition-[box-shadow] motion-safe:duration-500 hover:shadow-sm focus-visible:ring-2 focus-visible:ring-ring group-data-[density=compact]/browser:hidden"
       >
         <ProjectPreview project={project} compact />
       </LinkHoverCard>
@@ -205,7 +205,7 @@ export function ProjectListItem({
               <span className="min-w-0 break-words">{project.title}</span>
               <ArrowRight
                 aria-hidden
-                className="size-3.5 shrink-0 text-muted-foreground motion-safe:transition-transform motion-safe:group-hover/project:translate-x-1"
+                className="size-3.5 shrink-0 text-muted-foreground motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover/project:translate-x-0.5"
               />
             </LinkHoverCard>
           </Heading>

@@ -1,5 +1,7 @@
+import { FolderCode, GitFork, Globe, Layers3 } from "lucide-react";
 import type { Metadata } from "next";
 import { CollectionBrowser } from "@/components/site/collection-browser";
+import { PageFacts } from "@/components/site/page-facts";
 import { PageFrame } from "@/components/site/page-frame";
 import { ProjectListItem } from "@/components/site/project-list";
 import { RelatedPages } from "@/components/site/related-pages";
@@ -24,6 +26,30 @@ export default function WorkPage() {
       description={page.description}
       illustration={page.illustration}
     >
+      <PageFacts
+        items={[
+          {
+            label: "Public projects",
+            value: projects.length,
+            icon: FolderCode,
+          },
+          {
+            label: "Live websites",
+            value: projects.filter((p) => !!p.links.live).length,
+            icon: Globe,
+          },
+          {
+            label: "Source repositories",
+            value: projects.filter((p) => !!p.links.github).length,
+            icon: GitFork,
+          },
+          {
+            label: "Project categories",
+            value: page.groups.length,
+            icon: Layers3,
+          },
+        ]}
+      />
       <SectionAccordion sectionIds={[page.sectionId]}>
         <CollapsibleSection id={page.sectionId} title={page.sectionLabel}>
           <CollectionBrowser

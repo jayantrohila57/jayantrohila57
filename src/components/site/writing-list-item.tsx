@@ -16,7 +16,7 @@ export function WritingListItem({ post }: { post: WritingPostMeta }) {
         href={`/writing/${post.slug}`}
         previewTitle={post.title}
         description={post.summary}
-        className="group grid min-w-0 grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-2 rounded-md px-2 py-4 outline-none transition-colors hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring sm:grid-cols-[6.5rem_minmax(0,1fr)_auto] sm:gap-x-5 motion-reduce:transition-none"
+        className="site-link-tile group grid min-w-0 grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-2 rounded-md px-2 py-4 outline-none transition-colors duration-500 focus-visible:ring-2 focus-visible:ring-ring sm:grid-cols-[6.5rem_minmax(0,1fr)_auto] sm:gap-x-5 motion-reduce:transition-none"
       >
         <div className="col-span-full flex items-center gap-2 font-mono text-[11px] text-muted-foreground sm:col-span-1 sm:col-start-1 sm:row-start-1 sm:flex-col sm:items-start">
           <time dateTime={post.publishedAt}>{date}</time>
@@ -49,7 +49,7 @@ export function WritingListItem({ post }: { post: WritingPostMeta }) {
         </div>
         <ArrowUpRight
           aria-hidden
-          className="mt-1 size-4 shrink-0 text-muted-foreground motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 sm:col-start-3 sm:row-start-1"
+          className="mt-1 size-4 shrink-0 text-muted-foreground motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 sm:col-start-3 sm:row-start-1"
         />
       </LinkHoverCard>
     </li>

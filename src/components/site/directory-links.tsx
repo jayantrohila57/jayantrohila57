@@ -84,7 +84,7 @@ export function DirectoryLinks({ links }: { links: readonly NavItem[] }) {
               return (
                 <li key={group.id}>
                   <a
-                    className="flex min-h-9 items-center gap-2 rounded-lg border border-border px-2.5 text-sm font-medium outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:min-h-11 lg:border-transparent"
+                    className="flex min-h-9 items-center gap-2 rounded-lg border border-border px-2.5 text-sm font-medium outline-none transition-colors duration-500 hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:min-h-11 lg:border-transparent"
                     href={`#${group.id}`}
                   >
                     <Icon
@@ -166,10 +166,7 @@ export function DirectoryLinks({ links }: { links: readonly NavItem[] }) {
                   id={group.id}
                   title={group.title}
                   leading={
-                    <span
-                      aria-hidden="true"
-                      className="grid size-8 shrink-0 place-items-center rounded-md bg-muted text-muted-foreground"
-                    >
+                    <span aria-hidden="true" className="site-tile-icon">
                       <Icon className="size-4" />
                     </span>
                   }
@@ -204,7 +201,7 @@ export function DirectoryLinks({ links }: { links: readonly NavItem[] }) {
                                   href={link.href}
                                   previewTitle={link.label}
                                   description={link.description}
-                                  className="group flex h-full min-h-17 items-center gap-3 px-3.5 py-2.5 outline-none transition-colors hover:bg-muted/65 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none"
+                                  className="group flex h-full min-h-17 items-center gap-3 px-3.5 py-2.5 outline-none transition-colors duration-500 hover:bg-muted/25 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none"
                                 >
                                   <LinkBrandMark
                                     href={link.href}

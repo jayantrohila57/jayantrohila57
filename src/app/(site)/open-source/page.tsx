@@ -1,8 +1,17 @@
-import { ArrowUpRight, CalendarDays, GitBranch, Scale } from "lucide-react";
+import {
+  ArrowUpRight,
+  CalendarDays,
+  GitBranch,
+  GitFork,
+  GitPullRequest,
+  PackageCheck,
+  Scale,
+} from "lucide-react";
 import type { Metadata } from "next";
 import { LinkBrandMark } from "@/components/site/brand-mark";
 import { IndexLinks } from "@/components/site/index-links";
 import { LinkHoverCard } from "@/components/site/link-hover-card";
+import { PageFacts } from "@/components/site/page-facts";
 import { PageFrame } from "@/components/site/page-frame";
 import { PageSection } from "@/components/site/page-section";
 import { SectionHeading } from "@/components/site/section-heading";
@@ -41,19 +50,26 @@ export default function OpenSourcePage() {
       description={page.description}
       illustration="projects"
     >
-      <div className="grid grid-cols-2 gap-4 border-y border-border py-4 sm:grid-cols-4">
-        {[
-          ["Public repositories", repositoryRecords.length],
-          ["Identified licenses", licensed],
-          ["Verified releases", releases.length],
-          ["Merged pull requests", publicMergedPullRequestCount],
-        ].map(([label, value]) => (
-          <div key={label}>
-            <p className="text-2xl font-semibold tabular-nums">{value}</p>
-            <p className="text-xs text-muted-foreground">{label}</p>
-          </div>
-        ))}
-      </div>
+      <PageFacts
+        items={[
+          {
+            label: "Public repositories",
+            value: repositoryRecords.length,
+            icon: GitFork,
+          },
+          { label: "Identified licenses", value: licensed, icon: Scale },
+          {
+            label: "Verified releases",
+            value: releases.length,
+            icon: PackageCheck,
+          },
+          {
+            label: "Merged pull requests",
+            value: publicMergedPullRequestCount,
+            icon: GitPullRequest,
+          },
+        ]}
+      />
       <PageSection id="public-repositories" title={page.sectionTitle}>
         <p className="mb-3 text-xs text-muted-foreground">
           {page.snapshotLabel} ·{" "}
@@ -61,13 +77,13 @@ export default function OpenSourcePage() {
             {repositorySnapshotDate}
           </time>
         </p>
-        <ul className="grid gap-x-8 sm:grid-cols-2">
+        <ul className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2">
           {repositoryRecords.map((repo) => {
             const project = projects.find((item) => item.slug === repo.slug);
             return (
               <li
                 key={repo.slug}
-                className="min-w-0 border-b border-border py-4"
+                className="site-link-tile min-w-0 bg-background p-5 last:nth-[odd]:sm:col-span-2"
               >
                 <SectionHeading
                   id={`repository-${repo.slug}`}

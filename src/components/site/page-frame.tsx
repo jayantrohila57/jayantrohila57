@@ -47,7 +47,7 @@ export function PageFrame({
 }) {
   const crumbs = getBreadcrumbs(path);
   const sections = outline ?? pageOutlines[path];
-  const backgroundGrid = variant === "standard" && !aside;
+  const backgroundGrid = variant === "standard";
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pt-6 pb-12 sm:px-6 sm:pt-8 sm:pb-20 lg:px-8">
@@ -85,10 +85,10 @@ export function PageFrame({
       <header
         className={cn(
           aside
-            ? "mt-6 grid gap-6 rounded-2xl border border-border bg-muted/45 p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-10 lg:p-10"
+            ? "mt-6 grid gap-6 border-b border-border py-6 sm:py-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-12"
             : illustration
-              ? "mt-6 grid min-w-0 grid-cols-[minmax(0,1fr)_4rem] items-center gap-2 border-b border-border pb-6 min-[420px]:grid-cols-[minmax(0,1fr)_5rem] sm:mt-8 sm:grid-cols-[minmax(0,1fr)_13rem] sm:gap-8 sm:pb-8"
-              : "mt-6 border-b border-border pb-6 sm:mt-8 sm:pb-8",
+              ? "mt-6 grid min-w-0 items-center gap-2 border-b border-border py-5 sm:mt-6 sm:grid-cols-[minmax(0,1fr)_minmax(12rem,0.55fr)] sm:gap-10 sm:py-8 lg:py-10"
+              : "mt-4 border-b border-border py-6 sm:mt-6 sm:py-8",
           backgroundGrid && "relative isolate",
         )}
       >
@@ -96,11 +96,17 @@ export function PageFrame({
           <div
             aria-hidden="true"
             data-page-title-grid=""
-            className="pointer-events-none absolute inset-0 -z-10 [--title-grid-line:color-mix(in_srgb,var(--foreground)_12%,transparent)] [background-image:linear-gradient(to_right,var(--title-grid-line)_1px,transparent_1px),linear-gradient(to_bottom,var(--title-grid-line)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_78%_48%,black,transparent_72%)]"
+            className="pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2 [--title-grid-line:color-mix(in_srgb,var(--foreground)_10%,transparent)] [background-image:linear-gradient(to_right,var(--title-grid-line)_1px,transparent_1px),linear-gradient(to_bottom,var(--title-grid-line)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_65%_45%,black,transparent_72%)]"
           />
         )}
         <div className="min-w-0">
-          <p className="mb-2.5 font-mono text-[11px] font-medium tracking-[.15em] text-muted-foreground uppercase">
+          <p className="mb-3 flex items-center gap-2 font-mono text-[11px] font-medium tracking-[.15em] text-muted-foreground uppercase">
+            {backgroundGrid && (
+              <span
+                aria-hidden
+                className="size-1.5 shrink-0 rounded-full bg-info"
+              />
+            )}
             {eyebrow}
           </p>
           <SectionHeading
@@ -110,32 +116,31 @@ export function PageFrame({
             className={cn(
               "max-w-3xl leading-tight font-semibold tracking-tight text-balance [overflow-wrap:anywhere]",
               variant === "standard"
-                ? "text-[clamp(1.875rem,10vw,2.25rem)] sm:text-[2.75rem]"
+                ? "text-[clamp(2rem,7vw,2.75rem)] sm:text-[clamp(2.75rem,4.3vw,3.75rem)]"
                 : "text-3xl sm:text-4xl",
             )}
           >
             {title}
           </SectionHeading>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-pretty text-muted-foreground">
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-pretty text-muted-foreground sm:text-base">
             {description}
           </p>
         </div>
         {aside}
-        {illustration && <PageIllustration kind={illustration} />}
+        {illustration && (
+          <div className="page-header-art mx-auto w-full max-w-28 sm:max-w-72 lg:max-w-80">
+            <PageIllustration kind={illustration} />
+          </div>
+        )}
       </header>
       {children && (
-        <div
-          className={cn(
-            "grid min-w-0 gap-7 pt-7 sm:pt-10",
-            sections?.length && "xl:grid-cols-[minmax(0,1fr)_11rem] xl:gap-10",
-          )}
-        >
-          {!!sections?.length && <PageOutline items={sections} />}
+        <div className="grid min-w-0 gap-5 pt-5 sm:gap-8 sm:pt-6">
+          {!!sections?.length && <PageOutline items={sections} inline />}
           <div
             className={cn(
               "grid min-w-0 grid-cols-[minmax(0,1fr)]",
-              sections?.length && "xl:col-start-1 xl:row-start-1",
               pageSectionGap,
+              "has-[>dl[data-page-facts]]:gap-y-9 sm:has-[>dl[data-page-facts]]:gap-y-12",
             )}
           >
             {children}

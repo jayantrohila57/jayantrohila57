@@ -17,7 +17,11 @@ import {
 import { communityRecords, distributionRecords } from "./distribution-data";
 import { educationRecords } from "./education-data";
 import { experienceRecords } from "./experience-data";
-import { freelanceProcess, freelanceServices } from "./freelance";
+import {
+  freelanceProcess,
+  freelanceProcessIntro,
+  freelanceServices,
+} from "./freelance";
 import { legalPages } from "./legal";
 import { directoryLinkCategories } from "./link-categories";
 import type { NavItem } from "./navigation";
@@ -104,7 +108,20 @@ section(
 );
 for (const group of pageRegistry.work.groups)
   section("/work", group.id, group.title, pageRegistry.work.nav.label);
-section("/", anchors.homeExplore, pageRegistry.home.navLabel, "Home");
+section(
+  "/",
+  anchors.homeExplore,
+  pageRegistry.home.navLabel,
+  "Home",
+  pageRegistry.home.explore.intro,
+  [
+    pageRegistry.home.explore.writingDescription,
+    pageRegistry.home.explore.openSourceDescription,
+    ...pageRegistry.home.links.map(
+      (link) => `${link.label} ${link.description}`,
+    ),
+  ].join(" "),
+);
 const engineeringText = engineeringPractices
   .map(({ title, description }) => `${title} ${description}`)
   .join(" ");
@@ -125,10 +142,24 @@ section(
   anchors.homeEngineering,
   pageRegistry.home.engineeringTitle,
   "Home",
-  "",
+  freelanceProcessIntro,
   freelanceProcess
-    .map(({ title, description }) => [title, description].join(" "))
+    .map(({ phase, title, description, checkpoints, outcome }) =>
+      [phase, title, description, ...checkpoints, outcome].join(" "),
+    )
     .join(" "),
+);
+section(
+  "/",
+  anchors.homeWorkflow,
+  pageRegistry.home.workflowCta.title,
+  "Home",
+  pageRegistry.home.workflowCta.description,
+  [
+    pageRegistry.home.workflowCta.eyebrow,
+    pageRegistry.home.workflowCta.primary.label,
+    pageRegistry.home.workflowCta.secondary.label,
+  ].join(" "),
 );
 section(
   "/",
@@ -231,6 +262,13 @@ section(
   pageRegistry.contact.listLabel,
   "Contact",
   pageRegistry.contact.contactNote,
+);
+section(
+  "/contact",
+  anchors.otherContactChannels,
+  pageRegistry.contact.otherChannelsLabel,
+  "Contact",
+  "Telegram, Instagram, X / Twitter, GitHub",
 );
 section(
   "/contact",

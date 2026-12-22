@@ -1,10 +1,14 @@
 import {
   ArrowRight,
+  BookOpen,
   BriefcaseBusiness,
+  Code2,
   FolderCode,
+  Globe,
   GraduationCap,
   type LucideIcon,
   Newspaper,
+  UserRound,
 } from "lucide-react";
 import { LinkHoverCard } from "@/components/site/link-hover-card";
 import { PageSection } from "@/components/site/page-section";
@@ -23,6 +27,9 @@ const icons: Readonly<Record<string, LucideIcon>> = {
   [experienceNav.href]: BriefcaseBusiness,
   [mainNav[0].href]: FolderCode,
   [resumeNav.href]: Newspaper,
+  "/writing": BookOpen,
+  "/skills": Code2,
+  "/about": UserRound,
 };
 
 export function RelatedPages({ items }: { items: readonly NavItem[] }) {
@@ -33,20 +40,17 @@ export function RelatedPages({ items }: { items: readonly NavItem[] }) {
       <nav aria-label={relatedPagesLabel} className="w-full">
         <ul className="grid gap-px overflow-hidden rounded-md border border-border bg-border sm:grid-cols-2">
           {items.map(({ label, href, description }) => {
-            const Icon = icons[href];
+            const Icon = icons[href] ?? Globe;
             return (
               <li key={href} className="min-w-0 bg-background">
                 <LinkHoverCard
                   href={href}
                   previewTitle={label}
                   description={description}
-                  className="group flex min-h-20 items-center gap-3 rounded-md px-2 py-2.5 outline-none transition-colors hover:bg-muted/55 focus-visible:ring-2 focus-visible:ring-ring sm:px-3 motion-reduce:transition-none"
+                  className="site-link-tile group flex h-full min-h-24 items-center gap-3 px-4 py-4 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:px-5"
                 >
                   {Icon && (
-                    <span
-                      aria-hidden="true"
-                      className="grid size-8 shrink-0 place-items-center rounded-md bg-muted text-muted-foreground group-hover:text-foreground"
-                    >
+                    <span aria-hidden="true" className="site-tile-icon">
                       <Icon className="size-4" />
                     </span>
                   )}

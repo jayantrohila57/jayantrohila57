@@ -3,6 +3,7 @@ import { publicIdentity } from "./identity";
 import {
   contactNav,
   educationNav,
+  emailNav,
   experienceNav,
   mainNav,
   openSourceNav,
@@ -29,17 +30,41 @@ export const pageRegistry = {
     servicesTitle: "What I can help you build",
     servicesDescription:
       "Practical engineering for new products, complex interfaces, and AI features.",
-    enquiryLabel: "Have a project in mind?",
-    enquiryValue: "Let’s talk",
-    enquiryDescription: "Discuss your project requirements and next steps.",
+    portfolioProof: {
+      projects: "public projects",
+      writing: "engineering articles",
+    },
     viewAllProjects: "View all projects",
     engineeringTitle: "How we work together",
+    workflowCta: {
+      eyebrow: "Flexible collaboration",
+      title: "Your workflow. My engineering.",
+      description:
+        "Already have a process that works for your team? I can adapt to your tools, delivery cadence and review process. Let’s find an approach that works for you.",
+      primary: { label: "Discuss your workflow", destination: contactNav },
+      secondary: { label: "Send an email", destination: emailNav },
+    },
     toolsTitle: "My engineering stack",
     toolsDescription:
       "A reference architecture showing how I connect product interfaces, APIs, data and AI, then build, test and monitor the system.",
     allSkillsLabel: "Explore all skills",
     labTitle: "Experiments and labs",
     navLabel: "More about my work",
+    explore: {
+      intro:
+        "Get to know how I think, what I build in public, and the experience behind my work.",
+      latestLabel: "Recent writing",
+      repositoriesLabel: "Selected repositories",
+      articlesLabel: "engineering articles",
+      repoCountLabel: "public repositories",
+      seeWriting: "Explore all writing",
+      seeRepositories: "Explore open source",
+      backgroundLabel: "Get to know me",
+      writingDescription:
+        "Practical notes on architecture, product engineering, and lessons learned while building real applications.",
+      openSourceDescription:
+        "Explore the code, developer tools, and experiments I share with the community.",
+    },
     featuredTitle: "Selected projects",
     links: [
       mainNav[1],
@@ -120,6 +145,11 @@ export const pageRegistry = {
       "Connecting product UI to typed APIs and PostgreSQL-backed systems.",
       "Owning implementation from reusable components to testing and delivery.",
     ],
+    strengthTitles: [
+      "Product interfaces",
+      "Typed full-stack systems",
+      "Quality & delivery",
+    ],
     links: [
       experienceNav,
       educationNav,
@@ -183,6 +213,7 @@ export const pageRegistry = {
     description:
       "Get in touch about product engineering, open-source work, or a project.",
     listLabel: "Contact options",
+    otherChannelsLabel: "Other places to connect",
     contactNote:
       "Reach me by email, phone, WhatsApp, or my public profiles. For product engineering and project inquiries, a link to the team, repo, or problem is helpful context.",
     support: {

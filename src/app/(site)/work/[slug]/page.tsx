@@ -74,17 +74,54 @@ export default async function ProjectPage({ params }: Props) {
   ];
   return (
     <PageFrame
+      outline={[
+        { id: anchors.projectFacts, title: pageRegistry.project.factsLabel },
+        { id: anchors.projectLinks, title: pageRegistry.project.linksLabel },
+        ...sections.map(({ id, title }) => ({ id, title })),
+        ...(project.references?.length
+          ? [
+              {
+                id: anchors.projectReferences,
+                title: pageRegistry.project.referencesLabel,
+              },
+            ]
+          : []),
+        ...(contributions.length
+          ? [
+              {
+                id: "development-activity",
+                title: pageRegistry.project.contributionsLabel,
+              },
+            ]
+          : []),
+        ...(project.stack.length
+          ? [
+              {
+                id: anchors.projectStack,
+                title: pageRegistry.project.stackLabel,
+              },
+            ]
+          : []),
+      ]}
       path={`/work/${project.slug}`}
       eyebrow={pageRegistry.project.eyebrow}
       title={project.title}
       description={project.summary}
     >
       <JsonLd data={projectWebPageStructuredData(project)} />
+      <div className="space-y-2">
+        <ProjectPreview project={project} />
+        <p className="text-xs text-muted-foreground">
+          {getProjectPreview(project.slug)?.kind === "repository"
+            ? "Repository illustration"
+            : (getProjectPreview(project.slug)?.label ?? "Project preview")}
+        </p>
+      </div>
       <PageSection
         id={anchors.projectFacts}
         title={pageRegistry.project.factsLabel}
       >
-        <dl className="grid max-w-3xl gap-x-6 gap-y-3 border-y border-border py-3 min-[380px]:grid-cols-2">
+        <dl className="grid gap-px overflow-hidden rounded-lg border border-border bg-border min-[380px]:grid-cols-2 lg:grid-cols-3">
           {[
             ["Status", project.status],
             ["Timeframe", project.caseStudy?.atGlance.duration ?? project.year],
@@ -104,21 +141,15 @@ export default async function ProjectPage({ params }: Props) {
           ]
             .filter(([, value]) => Boolean(value))
             .map(([key, value]) => (
-              <div key={key}>
+              <div key={key} className="min-w-0 bg-background p-4 sm:p-5">
                 <dt className="text-xs text-muted-foreground">{key}</dt>
-                <dd className="mt-0.5 text-sm font-medium">{value}</dd>
+                <dd className="mt-0.5 break-words text-sm font-medium">
+                  {value}
+                </dd>
               </div>
             ))}
         </dl>
       </PageSection>
-      <div className="space-y-2">
-        <ProjectPreview project={project} />
-        <p className="text-xs text-muted-foreground">
-          {getProjectPreview(project.slug)?.kind === "repository"
-            ? "Repository illustration"
-            : (getProjectPreview(project.slug)?.label ?? "Project preview")}
-        </p>
-      </div>
       <PageSection
         id={anchors.projectLinks}
         title={pageRegistry.project.linksLabel}

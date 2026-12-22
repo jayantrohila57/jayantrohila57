@@ -53,21 +53,32 @@ export function PageOutline({
     <nav
       aria-label="On this page"
       className={cn(
-        "min-w-0 border-b border-border pb-3",
+        "min-w-0 border-b border-border pb-2",
+        inline && "sm:flex sm:items-center sm:gap-4",
         !inline &&
           "xl:sticky xl:top-24 xl:col-start-2 xl:row-start-1 xl:self-start xl:max-h-[calc(100svh-7rem)] xl:overflow-y-auto xl:border-b-0 xl:border-s xl:ps-4 xl:pb-0",
       )}
     >
-      <div className="mb-2 flex items-center gap-2 text-xs font-medium text-muted-foreground">
+      <div
+        className={cn(
+          "mb-2 flex items-center gap-2 text-xs font-medium text-muted-foreground",
+          inline && "sm:mb-0 sm:shrink-0",
+        )}
+      >
         <ListTree aria-hidden className="size-3.5" />
         <span>On this page</span>
-        <span className="ms-auto font-mono text-[10px] tabular-nums">
+        <span
+          className={cn(
+            "ms-auto font-mono text-[10px] tabular-nums",
+            inline && "sm:hidden",
+          )}
+        >
           {String(items.length).padStart(2, "0")}
         </span>
       </div>
       <ul
         className={cn(
-          "flex flex-wrap gap-x-1 gap-y-1",
+          "flex flex-wrap gap-x-2 gap-y-1",
           !inline && "xl:flex-col xl:gap-0.5",
         )}
       >
@@ -76,7 +87,7 @@ export function PageOutline({
             <a
               href={`#${id}`}
               aria-current={active === id ? "location" : undefined}
-              className="group flex min-h-9 min-w-0 items-center gap-2 rounded-md px-2 py-1.5 text-xs text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-[current=location]:bg-muted aria-[current=location]:font-medium aria-[current=location]:text-foreground pointer-coarse:min-h-11 motion-reduce:transition-none"
+              className="group flex min-h-9 min-w-0 items-center gap-2 rounded-md px-2 py-1.5 text-xs text-muted-foreground outline-none transition-colors duration-500 hover:bg-muted/55 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-[current=location]:bg-muted aria-[current=location]:font-medium aria-[current=location]:text-info-foreground pointer-coarse:min-h-11 motion-reduce:transition-none"
             >
               <span aria-hidden className="font-mono text-[10px] tabular-nums">
                 {String(index + 1).padStart(2, "0")}

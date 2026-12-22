@@ -216,7 +216,7 @@ export default async function ArticlePage({ params }: Props) {
                     href={`/writing/${item.slug}`}
                     previewTitle={item.title}
                     description={item.summary}
-                    className="block rounded-md p-2 text-sm font-medium outline-none hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring"
+                    className="site-link-tile block rounded-md p-3 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     {item.title}
                     <span className="mt-1 block text-xs font-normal text-muted-foreground">

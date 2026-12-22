@@ -11,7 +11,7 @@ export function EngineeringPractices() {
   );
 
   return (
-    <ul className="grid max-w-4xl gap-x-12 gap-y-6 sm:grid-cols-2">
+    <ul className="grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2">
       {engineeringPractices.map((item, index) => {
         const example = projects.find(
           (project) => project.href === `/work/${item.project}`,
@@ -20,11 +20,11 @@ export function EngineeringPractices() {
         return (
           <li
             key={item.title}
-            className="grid grid-cols-[auto_minmax(0,1fr)] gap-3"
+            className="site-link-tile grid grid-cols-[auto_minmax(0,1fr)] gap-4 bg-background p-5 sm:p-6"
           >
             <span
               aria-hidden="true"
-              className="pt-0.5 font-mono text-xs text-muted-foreground"
+              className="site-tile-icon font-mono text-xs"
             >
               {String(index + 1).padStart(2, "0")}
             </span>

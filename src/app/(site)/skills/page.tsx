@@ -1,14 +1,15 @@
-import { ArrowUpRight, Code2 } from "lucide-react";
+import { ArrowUpRight, Code2, GitFork, Layers3 } from "lucide-react";
 import type { Metadata } from "next";
-import { BrandMark } from "@/components/site/brand-mark";
+import { TechnologyMark } from "@/components/site/brand-mark";
 import { LinkHoverCard } from "@/components/site/link-hover-card";
+import { PageFacts } from "@/components/site/page-facts";
 import { PageFrame } from "@/components/site/page-frame";
 import { PageSection } from "@/components/site/page-section";
 import { SectionHeading } from "@/components/site/section-heading";
 import { generateStaticPageMetadata } from "@/config/metadata";
-import { brandForTechnology } from "@/data/registry/brands";
 import { publicIdentity } from "@/data/registry/identity";
 import { getSkillGroups, skillsPage } from "@/data/registry/skills";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = generateStaticPageMetadata("/skills");
 
@@ -24,6 +25,21 @@ export default function SkillsPage() {
       description={skillsPage.description}
       illustration="projects"
     >
+      <PageFacts
+        items={[
+          { label: "Skills & technologies", value: total, icon: Code2 },
+          { label: "Categories", value: groups.length, icon: Layers3 },
+          {
+            label: "Documented examples",
+            value: new Set(
+              groups.flatMap((g) =>
+                g.skills.flatMap((s) => s.evidence.map((e) => e.href)),
+              ),
+            ).size,
+            icon: GitFork,
+          },
+        ]}
+      />
       <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
         <span>
           <strong className="text-foreground font-semibold">{total}</strong>{" "}
@@ -40,20 +56,31 @@ export default function SkillsPage() {
       </div>
       {groups.map((group) => (
         <PageSection key={group.id} id={group.id} title={group.title}>
-          <ul className="grid gap-x-8 gap-y-1 sm:grid-cols-2">
-            {group.skills.map((skill) => {
-              const brand = brandForTechnology(skill.title);
+          <ul className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-6">
+            {group.skills.map((skill, index) => {
               return (
-                <li key={skill.id} className="min-w-0 py-3">
-                  <div className="flex min-w-0 items-baseline gap-2.5">
-                    {brand ? (
-                      <BrandMark brand={brand} className="size-4" />
-                    ) : (
-                      <Code2
-                        aria-hidden
-                        className="size-4 shrink-0 text-muted-foreground"
+                <li
+                  key={skill.id}
+                  className={cn(
+                    "site-link-tile min-w-0 bg-background p-4 sm:p-5 lg:col-span-2",
+                    group.skills.length % 2 === 1 &&
+                      index === group.skills.length - 1 &&
+                      "sm:col-span-2 lg:col-span-2",
+                    group.skills.length % 3 === 1 &&
+                      index === group.skills.length - 1 &&
+                      "lg:col-span-6",
+                    group.skills.length % 3 === 2 &&
+                      index >= group.skills.length - 2 &&
+                      "lg:col-span-3",
+                  )}
+                >
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <span className="site-tile-icon">
+                      <TechnologyMark
+                        technology={skill.title}
+                        className="size-5"
                       />
-                    )}
+                    </span>
                     <SectionHeading
                       id={skill.id}
                       as="h3"
@@ -62,7 +89,7 @@ export default function SkillsPage() {
                       {skill.title}
                     </SectionHeading>
                   </div>
-                  <div className="mt-1.5 pl-6.5">
+                  <div className="mt-3">
                     {skill.listed && (
                       <p className="text-xs text-muted-foreground">
                         {skillsPage.profileLabel}

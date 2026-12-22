@@ -1,7 +1,13 @@
-import { ArrowUpRight, Landmark } from "lucide-react";
+import {
+  ArrowUpRight,
+  BadgeCheck,
+  GraduationCap,
+  Landmark,
+} from "lucide-react";
 import type { Metadata } from "next";
 import { CredentialRow } from "@/components/site/credential-row";
 import { LinkHoverCard } from "@/components/site/link-hover-card";
+import { PageFacts } from "@/components/site/page-facts";
 import { PageFrame } from "@/components/site/page-frame";
 import { RelatedPages } from "@/components/site/related-pages";
 import {
@@ -32,6 +38,20 @@ export default function EducationPage() {
       description={page.description}
       illustration={page.illustration}
     >
+      <PageFacts
+        items={[
+          {
+            label: "Degrees & diploma",
+            value: degrees.length,
+            icon: GraduationCap,
+          },
+          {
+            label: "Courses & skill badges",
+            value: certificates.length,
+            icon: BadgeCheck,
+          },
+        ]}
+      />
       <SectionAccordion
         sectionIds={[anchors.educationDegrees, anchors.educationCredentials]}
       >
@@ -49,7 +69,7 @@ export default function EducationPage() {
                   period={<p className="font-mono">{period}</p>}
                 >
                   <div className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-3">
-                    <span className="col-start-1 row-start-1 grid size-9 place-items-center self-start rounded-md bg-muted/55 text-muted-foreground">
+                    <span className="col-start-1 row-start-1 site-tile-icon self-start">
                       <Landmark
                         aria-hidden="true"
                         className="size-4.5"

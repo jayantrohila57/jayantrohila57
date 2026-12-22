@@ -30,15 +30,15 @@ export function ExperienceHistory() {
                 <>
                   <p className="font-mono">{entry.period}</p>
                   {entry.current && (
-                    <p className="mt-0.5 font-medium text-foreground">
+                    <p className="mt-0.5 font-medium text-info-foreground">
                       {pageRegistry.experience.currentLabel}
                     </p>
                   )}
                 </>
               }
             >
-              <div className="grid max-w-3xl grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3">
-                <span className="grid size-9 shrink-0 place-items-center rounded-md bg-muted/55 text-muted-foreground">
+              <div className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4">
+                <span className="site-tile-icon">
                   <Building2
                     aria-hidden="true"
                     className="size-4.5"
@@ -50,7 +50,7 @@ export function ExperienceHistory() {
                     as="h3"
                     id={experienceAnchor(entry.organization)}
                     permalink={false}
-                    className="text-base leading-snug font-semibold"
+                    className="text-lg leading-snug font-semibold"
                   >
                     {entry.title}
                   </SectionHeading>
@@ -76,7 +76,7 @@ export function ExperienceHistory() {
                       <ArrowUpRight aria-hidden="true" className="size-3.5" />
                     </LinkHoverCard>
                   </div>
-                  <ul className="mt-2 max-w-2xl list-disc space-y-1.5 ps-4 text-sm leading-relaxed text-muted-foreground">
+                  <ul className="mt-3 max-w-3xl list-disc space-y-2 ps-4 text-sm leading-relaxed text-muted-foreground">
                     {entry.bullets.map((bullet) => (
                       <li key={bullet}>{bullet}</li>
                     ))}

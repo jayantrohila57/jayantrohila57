@@ -58,8 +58,8 @@ function InterestRow({ item }: { item: PersonalItem }) {
       : []),
   ];
   return (
-    <li className="flex min-w-0 items-start gap-3 py-4 sm:gap-4">
-      <span className="grid size-10 shrink-0 place-items-center rounded-md border border-border bg-muted/40 text-muted-foreground">
+    <li className="site-link-tile flex min-w-0 items-start gap-4 p-4 sm:p-5 last:nth-[odd]:sm:col-span-2">
+      <span className="site-tile-icon">
         <Icon aria-hidden className="size-5" />
       </span>
       <div className="min-w-0 flex-1">
@@ -104,7 +104,7 @@ export default function PersonalPage() {
     >
       {personalPage.sections.map((section) => (
         <PageSection key={section.id} id={section.id} title={section.title}>
-          <ul className="grid gap-x-10 sm:grid-cols-2">
+          <ul className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 [&>li]:bg-background">
             {section.items.map((item) => (
               <InterestRow key={item.title} item={item} />
             ))}

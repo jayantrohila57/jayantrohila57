@@ -7,6 +7,11 @@ const p = pageRegistry;
 
 // Existing registry labels and fragment IDs are the single source of truth.
 export const pageOutlines: Record<string, { id: string; title: string }[]> = {
+  "/contact": [
+    item(anchors.contactOptions, p.contact.listLabel),
+    item(anchors.otherContactChannels, p.contact.otherChannelsLabel),
+    item(p.contact.support.id, p.contact.support.title),
+  ],
   "/work": [
     item(p.work.sectionId, p.work.sectionLabel),
     ...p.work.groups.map(({ id, title }) => item(id, title)),

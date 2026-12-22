@@ -6,6 +6,7 @@ import { generateStaticPageMetadata } from "@/config/metadata";
 import { anchors } from "@/data/registry/anchors";
 import {
   contactLinks,
+  primaryContactLinks,
   supportLinks,
 } from "@/data/registry/navigation-registry";
 import { pageRegistry } from "@/data/registry/pages";
@@ -28,7 +29,7 @@ export default function ContactPage() {
         </p>
         <IndexLinks
           label={page.listLabel}
-          items={contactLinks.map((item) => ({
+          items={primaryContactLinks.map((item) => ({
             title: item.label,
             href: item.href,
             description: item.description,
@@ -36,6 +37,32 @@ export default function ContactPage() {
           }))}
         />
       </PageSection>
+      {contactLinks.some(
+        (item) =>
+          !primaryContactLinks.some((primary) => primary.href === item.href),
+      ) && (
+        <PageSection
+          id={anchors.otherContactChannels}
+          title={page.otherChannelsLabel}
+        >
+          <IndexLinks
+            label={page.otherChannelsLabel}
+            items={contactLinks
+              .filter(
+                (item) =>
+                  !primaryContactLinks.some(
+                    (primary) => primary.href === item.href,
+                  ),
+              )
+              .map((item) => ({
+                title: item.label,
+                href: item.href,
+                description: item.description,
+                external: true,
+              }))}
+          />
+        </PageSection>
+      )}
       {supportLinks.length > 0 && (
         <PageSection id={page.support.id} title={page.support.title}>
           <IndexLinks
