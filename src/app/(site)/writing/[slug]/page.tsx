@@ -9,21 +9,25 @@ import {
 } from "@/components/site/article/content";
 import { ArticleTOC } from "@/components/site/article/table-of-contents";
 import { IndexLinks } from "@/components/site/index-links";
+import { JsonLd } from "@/components/site/json-ld";
 import { LinkHoverCard } from "@/components/site/link-hover-card";
 import { PageFrame } from "@/components/site/page-frame";
 import { PageSection } from "@/components/site/page-section";
 import { SectionHeading } from "@/components/site/section-heading";
+import { generateWritingPageMetadata } from "@/config/metadata";
 import { anchors } from "@/data/registry/anchors";
-import { identityPageTitle } from "@/data/registry/identity";
 import { pageRegistry } from "@/data/registry/pages";
 import {
   getRelatedWriting,
   getWritingPost,
   getWritingPosts,
 } from "@/data/registry/writing";
+import { articleStructuredData } from "@/lib/structured-data";
 import { cn } from "@/lib/utils";
 
 type Props = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return getWritingPosts().map(({ slug }) => ({ slug }));
@@ -31,7 +35,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getWritingPost((await params).slug);
-  return post ? { title: identityPageTitle(post.meta.title) } : {};
+  if (!post) notFound();
+  return generateWritingPageMetadata(post.meta);
 }
 
 export default async function ArticlePage({ params }: Props) {
@@ -67,6 +72,7 @@ export default async function ArticlePage({ params }: Props) {
       description={meta.summary}
       variant="reading"
     >
+      <JsonLd data={articleStructuredData(meta)} />
       <div className="grid min-w-0 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-14">
         <div className="min-w-0 max-w-3xl space-y-8">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground">

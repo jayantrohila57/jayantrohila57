@@ -5,12 +5,12 @@ import { PageFrame } from "@/components/site/page-frame";
 import { PageSection } from "@/components/site/page-section";
 import { SectionHeading } from "@/components/site/section-heading";
 import { Timeline, TimelineItem } from "@/components/site/timeline";
-import { identityPageTitle } from "@/data/registry/identity";
+import { generateStaticPageMetadata } from "@/config/metadata";
 import { pageRegistry } from "@/data/registry/pages";
 import { getReleaseUpdates } from "@/data/registry/updates";
 
 const page = pageRegistry.updates;
-export const metadata: Metadata = { title: identityPageTitle(page.nav.label) };
+export const metadata: Metadata = generateStaticPageMetadata("/updates");
 
 export default function UpdatesPage() {
   const updates = getReleaseUpdates();

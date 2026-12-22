@@ -3,14 +3,14 @@ import { IndexLinks } from "@/components/site/index-links";
 import { PageFrame } from "@/components/site/page-frame";
 import { PageSection } from "@/components/site/page-section";
 import { EngineeringPractices } from "@/components/site/profile-content";
+import { generateStaticPageMetadata } from "@/config/metadata";
 import { anchors } from "@/data/registry/anchors";
-import { identityPageTitle } from "@/data/registry/identity";
 import { pageRegistry } from "@/data/registry/pages";
 import { getAllWorkProjects } from "@/data/registry/work";
 import { getWritingPosts } from "@/data/registry/writing";
 
 const page = pageRegistry.writing;
-export const metadata: Metadata = { title: identityPageTitle(page.nav.label) };
+export const metadata: Metadata = generateStaticPageMetadata("/writing");
 
 export default function WritingPage() {
   const posts = getWritingPosts();

@@ -22,10 +22,7 @@ export function projectHasScreenshot(slug: string): boolean {
 }
 
 export function getProjectOgImage(project: PortfolioProject): string {
-  if (projectHasScreenshot(project.slug)) {
-    return getProjectScreenshotPath(project.slug);
-  }
-  return getProjectPreview(project.slug)?.src ?? "/api/image?type=og";
+  return `/og/project/${project.slug}`;
 }
 
 const repositoryPreviewPaths: Readonly<Record<string, string>> = {

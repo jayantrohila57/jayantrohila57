@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { LinkBrandMark } from "@/components/site/brand-mark";
 import { LinkHoverCard } from "@/components/site/link-hover-card";
 import { SiteAvatar } from "@/components/site/site-avatar";
@@ -36,6 +36,7 @@ import {
 import type { HeaderGroup } from "@/data/registry/navigation-registry";
 import type { SearchEntry } from "@/data/registry/search-index";
 import { siteConfig } from "@/data/registry/site";
+import { trackPortfolioEvent } from "@/lib/analytics/events";
 import { cn } from "@/lib/utils";
 
 const focus =
@@ -50,11 +51,45 @@ export function SiteHeader({
 }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const desktopMenu = useRef<string | null>(null);
+
+  function changeMobileNavigation(next: boolean) {
+    if (next !== menuOpen)
+      trackPortfolioEvent({
+        name: "navigation_toggle",
+        target: "mobile_menu",
+        action: next ? "open" : "close",
+        context: "mobile_nav",
+      });
+    setMenuOpen(next);
+  }
+
+  function changeDesktopNavigation(next: string | null) {
+    if (next === desktopMenu.current) return;
+    if (desktopMenu.current)
+      trackPortfolioEvent({
+        name: "navigation_toggle",
+        target: desktopMenu.current,
+        action: "close",
+        context: "desktop_nav",
+      });
+    if (next)
+      trackPortfolioEvent({
+        name: "navigation_toggle",
+        target: next,
+        action: "open",
+        context: "desktop_nav",
+      });
+    desktopMenu.current = next;
+  }
   const isActive = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md">
+    <header
+      data-analytics-context="header"
+      className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md"
+    >
       <div className="mx-auto grid min-h-16 max-w-6xl grid-cols-[1fr_auto] items-center gap-2 px-4 sm:px-6 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-4 lg:px-8">
         <LinkHoverCard
           previewTitle={siteConfig.author.name}
@@ -72,8 +107,10 @@ export function SiteHeader({
           </span>
         </LinkHoverCard>
 
-        <NavigationMenu.Root
+        <NavigationMenu.Root<string>
           aria-label="Primary"
+          data-analytics-context="desktop_nav"
+          onValueChange={changeDesktopNavigation}
           className="hidden justify-self-center lg:block"
           delay={90}
           closeDelay={160}
@@ -97,6 +134,7 @@ export function SiteHeader({
                   </NavigationMenu.Icon>
                 </NavigationMenu.Trigger>
                 <NavigationMenu.Content
+                  data-analytics-context="desktop_nav"
                   className="max-h-[min(74vh,37rem)] w-[min(52rem,calc(100vw-2rem),var(--available-width))] overflow-auto p-3"
                   data-lenis-prevent
                 >
@@ -202,7 +240,11 @@ export function SiteHeader({
             </Button>
           </div>
           <div className="lg:hidden">
-            <Drawer open={menuOpen} onOpenChange={setMenuOpen} position="right">
+            <Drawer
+              open={menuOpen}
+              onOpenChange={changeMobileNavigation}
+              position="right"
+            >
               <DrawerTrigger
                 render={
                   <Button
@@ -215,6 +257,7 @@ export function SiteHeader({
                 <Menu aria-hidden />
               </DrawerTrigger>
               <DrawerPopup
+                data-analytics-context="mobile_nav"
                 showCloseButton={false}
                 className="w-[min(24rem,calc(100vw-1rem))] max-w-full"
                 data-lenis-prevent
@@ -237,12 +280,23 @@ export function SiteHeader({
                         <MobileLink
                           item={homeNav}
                           pathname={pathname}
-                          close={() => setMenuOpen(false)}
+                          close={() => changeMobileNavigation(false)}
                         />
                       </li>
                       {groups.map(({ item, links }) => (
                         <li key={item.href}>
-                          <details>
+                          <details
+                            onToggle={(event) =>
+                              trackPortfolioEvent({
+                                name: "navigation_toggle",
+                                target: item.href,
+                                action: event.currentTarget.open
+                                  ? "open"
+                                  : "close",
+                                context: "mobile_nav",
+                              })
+                            }
+                          >
                             <summary
                               className={cn(
                                 focus,
@@ -261,7 +315,7 @@ export function SiteHeader({
                                     label: `${item.label} overview`,
                                   }}
                                   pathname={pathname}
-                                  close={() => setMenuOpen(false)}
+                                  close={() => changeMobileNavigation(false)}
                                 />
                               </li>
                               {links.map((link) => (
@@ -269,7 +323,7 @@ export function SiteHeader({
                                   <MobileLink
                                     item={link}
                                     pathname={pathname}
-                                    close={() => setMenuOpen(false)}
+                                    close={() => changeMobileNavigation(false)}
                                   />
                                 </li>
                               ))}
@@ -282,7 +336,7 @@ export function SiteHeader({
                           <MobileLink
                             item={item}
                             pathname={pathname}
-                            close={() => setMenuOpen(false)}
+                            close={() => changeMobileNavigation(false)}
                           />
                         </li>
                       ))}

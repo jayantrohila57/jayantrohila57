@@ -15,6 +15,7 @@ import {
   SectionAccordion,
 } from "@/components/site/section-accordion";
 import { SectionHeading } from "@/components/site/section-heading";
+import { CookieSettings } from "@/components/site/site-analytics";
 import { SiteAvatar } from "@/components/site/site-avatar";
 import { ThemePicker } from "@/components/site/site-preferences";
 import {
@@ -238,7 +239,13 @@ export function SiteFooter() {
                                       ))}
                                   </ul>
                                   {more.length > 0 && (
-                                    <details className="group/more">
+                                    <details
+                                      data-analytics-section={footerSectionAnchor(
+                                        group.id,
+                                        section.id,
+                                      )}
+                                      className="group/more"
+                                    >
                                       <summary
                                         className={`flex min-h-6 w-fit cursor-pointer list-none items-center gap-1 rounded-sm text-xs font-medium hover:underline hover:underline-offset-4 pointer-coarse:min-h-11 [&::-webkit-details-marker]:hidden ${focus}`}
                                       >
@@ -316,9 +323,13 @@ export function SiteFooter() {
               {legalLinks.map((item) => (
                 <FooterLink key={item.href} item={item} />
               ))}
+              <CookieSettings />
             </nav>
             <div className="flex items-center gap-1">
-              <ThemePicker label="Footer appearance" />
+              <ThemePicker
+                label="Footer appearance"
+                analyticsContext="footer"
+              />
               <a
                 href={rssNav.href}
                 aria-label={rssNav.label}

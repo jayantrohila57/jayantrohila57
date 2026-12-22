@@ -1,96 +1,92 @@
-/** Search-oriented titles and descriptions (absolute titles — no layout template suffix). */
-
+/** Public, route-specific search copy; also supplies the sitemap allowlist. */
 export const homePageTitle =
-  "Jayant Rohila — Product Engineer | React, Next.js & AI Features";
-
+  "Jayant Rohila — Product Engineer | React, Next.js & AI";
 export const homePageDescription =
-  "Jayant Rohila is a Product Engineer in Noida building SaaS interfaces and AI features with React, Next.js, and TypeScript. Case studies and open source.";
+  "Jayant Rohila is a Product Engineer in Noida building SaaS interfaces, full-stack products and AI features with React, Next.js and TypeScript.";
+
+type PageSeo = { title: string; description: string; noIndex?: boolean };
 
 export const staticPageSeo = {
-  work: {
-    title: "Work & projects — Jayant Rohila | React, Next.js & TypeScript",
-    description:
-      "Open-source case studies and side projects — Loftlancer, Feature Kits, Modelry, Lucsum, and more.",
+  "/": {
+    title: homePageTitle,
+    description: homePageDescription,
   },
-  writing: {
-    title: "Writing — Jayant Rohila | Case studies & engineering notes",
+  "/work": {
+    title: "Projects & case studies | Jayant Rohila",
     description:
-      "Engineering notes on Next.js caching, layout systems, smooth scrolling and accessible UI, plus case studies from Loftlancer, Feature Kits, Modelry and Lucsum.",
+      "Explore Jayant Rohila’s public projects, from SaaS and AI apps to developer tools, infrastructure labs and game experiments.",
   },
-  elsewhere: {
-    title: "Elsewhere — Jayant Rohila | GitHub, LinkedIn & profiles",
+  "/writing": {
+    title: "Engineering articles & notes | Jayant Rohila",
     description:
-      "Public profile links for Jayant Rohila — GitHub, LinkedIn, work GitHub, and HackerRank.",
+      "Read Jayant Rohila’s writing on frontend engineering, Next.js, AI agents, retrieval, observability and software delivery.",
   },
-  interests: {
-    title: "Interests — Jayant Rohila",
+  "/elsewhere": {
+    title: "Social profiles & public links | Jayant Rohila",
     description:
-      "Personal interests (music, anime, travel, tech) — secondary section, coming later on jayantrohila.com.",
+      "Find Jayant Rohila’s official public profiles on GitHub, LinkedIn, developer communities, social media and creator platforms.",
   },
-  engineering: {
-    title: "Engineering approach — Jayant Rohila | Product UI & typed APIs",
+  "/about": {
+    title: "About Jayant Rohila — Product Engineer",
     description:
-      "How Jayant Rohila builds product UI, type-safe tRPC/REST layers, reusable systems, and delivery workflows across open-source portfolio projects.",
+      "Meet Jayant Rohila, a Product Engineer in Noida with experience at aiQmen and Binmile in React, Next.js and full-stack product development.",
   },
-  about: {
-    title: "About Jayant Rohila — Product Engineer, Noida",
+  "/experience": {
+    title: "Professional experience | Jayant Rohila",
     description:
-      "Experience at aiQmen and Binmile, education, and strengths in React, Next.js, TypeScript, and complex product interfaces — Jayant Rohila portfolio.",
+      "Jayant Rohila’s career history, engineering roles, responsibilities and technology stacks across product development and software teams.",
   },
-  contact: {
-    title: "Contact Jayant Rohila — Product Engineer, Noida",
+  "/education": {
+    title: "Education & certifications | Jayant Rohila",
     description:
-      "Email, GitHub, and LinkedIn for frontend, full-stack and AI product engineering roles. Jayant Rohila — open to opportunities across India (in-office, hybrid, remote).",
+      "Explore Jayant Rohila’s computer science education, verified certificates, professional learning milestones and issuing organizations.",
   },
-  resume: {
-    title: "Résumé — Jayant Rohila | Product Engineer",
+  "/contact": {
+    title: "Contact Jayant Rohila — Product Engineer",
     description:
-      "Download or print Jayant Rohila’s résumé: Product Engineer at aiQmen, former Associate Software Developer at Binmile, Next.js and React portfolio.",
+      "Connect with Jayant Rohila about frontend and full-stack engineering, product development, collaboration or open-source work.",
   },
-  experiments: {
-    title: "More projects — Jayant Rohila | Side projects & experiments",
+  "/resume": {
+    title: "Résumé & CV | Jayant Rohila",
     description:
-      "Stats On Spotify and other public side projects by Jayant Rohila.",
+      "View and download Jayant Rohila’s résumé, with professional experience, education, technical skills and selected projects.",
   },
-} as const;
+  "/skills": {
+    title: "Technical skills & stack | Jayant Rohila",
+    description:
+      "Explore Jayant Rohila’s technical skills in frontend systems, APIs, databases, AI engineering, delivery and developer tooling.",
+  },
+  "/personal": {
+    title: "Personal interests & setup | Jayant Rohila",
+    description:
+      "A personal look at Jayant Rohila’s interests in music, photography, gaming, creative experiments and his everyday technology setup.",
+  },
+  "/updates": {
+    title: "Project releases & updates | Jayant Rohila",
+    description:
+      "Follow verified release notes and milestones for Jayant Rohila’s open-source developer tools and projects.",
+  },
+  "/open-source": {
+    title: "Open-source repositories & contributions | Jayant Rohila",
+    description:
+      "Browse Jayant Rohila’s public GitHub repositories, open-source contributions, licensing, packages and release history.",
+  },
+  "/privacy": {
+    title: "Privacy policy | Jayant Rohila",
+    description:
+      "Learn how jayantrohila.com handles information, website preferences, newsletter subscriptions and privacy choices.",
+  },
+  "/terms": {
+    title: "Terms & conditions | Jayant Rohila",
+    description:
+      "Read the terms for using Jayant Rohila’s portfolio, articles, public resources and external links.",
+  },
+  "/subscriptions": {
+    title: "Manage newsletter subscription | Jayant Rohila",
+    description:
+      "Review or manage your newsletter subscription on jayantrohila.com.",
+    noIndex: true,
+  },
+} satisfies Record<string, PageSeo>;
 
-export function projectSeoTitle(
-  projectTitle: string,
-  subtitle: string,
-): string {
-  return `${projectTitle} — ${subtitle} | Jayant Rohila`;
-}
-
-export const projectPageSeo: Record<
-  string,
-  { title: string; description: string }
-> = {
-  loftlancer: {
-    title: projectSeoTitle("Loftlancer", "Planning and validation workspace"),
-    description:
-      "Loftlancer is a planning, validation and delivery workspace for freelance software builders by Jayant Rohila.",
-  },
-  lucsum: {
-    title: projectSeoTitle(
-      "Lucsum",
-      "Streetwear storefront & Razorpay checkout",
-    ),
-    description:
-      "Full-stack Next.js storefront with Better Auth, Drizzle, tRPC, and server-authoritative Razorpay checkout — open-source commerce case study by Jayant Rohila.",
-  },
-  modelry: {
-    title: projectSeoTitle("Modelry", "AI lab with streaming chat & credits"),
-    description:
-      "Modelry is an interactive AI lab by Jayant Rohila — streaming chat on the Vercel AI SDK with Ollama or Gemini, threads, attachments, and a credits ledger, built with Next.js, tRPC, Drizzle, and Better Auth.",
-  },
-  "feature-kit": {
-    title: projectSeoTitle("Feature Kits", "React & Next.js UI kits"),
-    description:
-      "Feature Kits — form, data-table, layout, and uploader kits for React and Next.js, distributed as a shadcn registry with Fumadocs docs. Open source by Jayant Rohila.",
-  },
-  "stats-on-spotify": {
-    title: projectSeoTitle("Stats on Spotify", "Listening analytics dashboard"),
-    description:
-      "Stats On Spotify turns listening history into dashboard summaries and charts — a Next.js data UI side project by Jayant Rohila (demo sign-in is limited to approved Spotify accounts).",
-  },
-};
+export type StaticPagePath = keyof typeof staticPageSeo;

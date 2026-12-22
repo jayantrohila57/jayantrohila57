@@ -5,13 +5,12 @@ import { LinkHoverCard } from "@/components/site/link-hover-card";
 import { PageFrame } from "@/components/site/page-frame";
 import { PageSection } from "@/components/site/page-section";
 import { SectionHeading } from "@/components/site/section-heading";
+import { generateStaticPageMetadata } from "@/config/metadata";
 import { brandForTechnology } from "@/data/registry/brands";
-import { identityPageTitle, publicIdentity } from "@/data/registry/identity";
+import { publicIdentity } from "@/data/registry/identity";
 import { getSkillGroups, skillsPage } from "@/data/registry/skills";
 
-export const metadata: Metadata = {
-  title: identityPageTitle(skillsPage.nav.label),
-};
+export const metadata: Metadata = generateStaticPageMetadata("/skills");
 
 export default function SkillsPage() {
   const groups = getSkillGroups();
@@ -84,7 +83,10 @@ export default function SkillsPage() {
                         </LinkHoverCard>
                       ))}
                       {skill.evidence.length > 4 && (
-                        <details className="group/more text-xs text-muted-foreground">
+                        <details
+                          data-analytics-section={skill.id}
+                          className="group/more text-xs text-muted-foreground"
+                        >
                           <summary className="cursor-pointer font-medium hover:text-foreground">
                             +{skill.evidence.length - 4} more
                           </summary>

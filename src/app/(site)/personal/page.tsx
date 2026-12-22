@@ -18,7 +18,7 @@ import { LinkBrandMark } from "@/components/site/brand-mark";
 import { LinkHoverCard } from "@/components/site/link-hover-card";
 import { PageFrame } from "@/components/site/page-frame";
 import { PageSection } from "@/components/site/page-section";
-import { identityPageTitle } from "@/data/registry/identity";
+import { generateStaticPageMetadata } from "@/config/metadata";
 import {
   type PersonalItem,
   personalPage,
@@ -41,9 +41,7 @@ const icons = {
   controller: Gamepad2,
 };
 
-export const metadata: Metadata = {
-  title: identityPageTitle(personalPage.nav.label),
-};
+export const metadata: Metadata = generateStaticPageMetadata("/personal");
 
 function InterestRow({ item }: { item: PersonalItem }) {
   const Icon = icons[item.icon];

@@ -6,6 +6,7 @@ import { LinkHoverCard } from "@/components/site/link-hover-card";
 import { PageFrame } from "@/components/site/page-frame";
 import { PageSection } from "@/components/site/page-section";
 import { SectionHeading } from "@/components/site/section-heading";
+import { generateStaticPageMetadata } from "@/config/metadata";
 import {
   contributionHistoryHref,
   contributionRecords,
@@ -16,7 +17,6 @@ import {
   distributionRecords,
   distributionSnapshotDate,
 } from "@/data/registry/distribution-data";
-import { identityPageTitle } from "@/data/registry/identity";
 import { updatesNav } from "@/data/registry/navigation";
 import { pageRegistry } from "@/data/registry/pages";
 import {
@@ -27,7 +27,7 @@ import { getReleaseUpdates } from "@/data/registry/updates";
 import { getAllWorkProjects } from "@/data/registry/work";
 
 const page = pageRegistry.openSource;
-export const metadata: Metadata = { title: identityPageTitle(page.nav.label) };
+export const metadata: Metadata = generateStaticPageMetadata("/open-source");
 
 export default function OpenSourcePage() {
   const projects = getAllWorkProjects();
@@ -174,7 +174,10 @@ export default function OpenSourcePage() {
                   ))}
                 </ul>
                 {records.length > 4 && (
-                  <details className="mt-2 text-xs text-muted-foreground">
+                  <details
+                    data-analytics-section={`contributions-${project.slug}`}
+                    className="mt-2 text-xs text-muted-foreground"
+                  >
                     <summary className="cursor-pointer font-medium hover:text-foreground">
                       Show {records.length - 4} more merged changes
                     </summary>

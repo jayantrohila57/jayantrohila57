@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 500" width="1600" height="500" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="name">
+<title id="name">Mount Fuji with two drifting clouds</title>
+<style>@media (prefers-reduced-motion: no-preference) { .left { animation: drift-left 14s ease-in-out infinite alternate; } .right { animation: drift-right 18s ease-in-out infinite alternate; } } @keyframes drift-left { from { transform: translateX(-3px); } to { transform: translateX(12px); } } @keyframes drift-right { from { transform: translateX(4px); } to { transform: translateX(-10px); } }</style><defs>
+<path id="west" d="M420 154h47c4-15 19-23 34-18 13-35 66-36 80 1 15-9 34-2 40 17h42a7 7 0 0 1 0 14H420a7 7 0 0 1 0-14Z" />
+<path id="east" d="M920 108h37c5-12 17-17 28-13 11-28 52-30 65 1 13-6 26-1 30 12h28a6 6 0 0 1 0 12H920a6 6 0 0 1 0-12Z" />
+<mask id="sky" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="500">
+<rect width="1600" height="500" fill="white" stroke="none" />
+<g fill="black" stroke="black"><use href="#west" class="left" /><use href="#east" class="right" /></g>
+</mask>
+</defs>
+<rect width="1600" height="500" fill="transparent" stroke="none" />
+<g mask="url(#sky)">
+<path d="M42 453C252 413 427 334 563 223Q655 148 729 55L749 58 768 51 791 54 809 49 830 56 852 54 869 57Q947 153 1030 218C1173 331 1350 416 1558 453" stroke-width="3.2" />
+<path d="M563 223l82-38-13 23 62-52-14 48 54-62-12 38 24-14 9 36 32-82 8 53 15-14 27 47 2-63 40 47-9-37 55 56-7-37 58 38-12-21 66 29" />
+<g stroke-width="2" opacity=".66">
+<path d="M746 78l-29 38-30 25M767 86l-9 31M823 78l19 34M856 82l34 42 23 18" />
+<path d="M680 204q-46 61-144 121M644 227l-32 31-45 26M755 202l-24 49-34 42M795 208l-6 49M879 190l34 60 51 48M925 209l32 34M986 233q48 53 143 98" />
+</g>
+</g>
+<g class="left"><use href="#west" /><path d="M458 181h59m13 0h10" stroke-width="2" /></g>
+<g class="right"><use href="#east" /><path d="M1035 133h38" stroke-width="2" /></g>
+</svg>

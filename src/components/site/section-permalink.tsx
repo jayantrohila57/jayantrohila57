@@ -2,6 +2,7 @@
 
 import { Check, Copy, Hash } from "lucide-react";
 import { type MouseEvent, useEffect, useRef, useState } from "react";
+import { trackPortfolioEvent } from "@/lib/analytics/events";
 import { cn } from "@/lib/utils";
 
 export function SectionPermalink({
@@ -20,8 +21,14 @@ export function SectionPermalink({
     if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey)
       return;
     const url = event.currentTarget.href;
+    const context = event.currentTarget.closest("footer")
+      ? "footer"
+      : event.currentTarget.closest("[data-site-cta]")
+        ? "cta"
+        : "content";
     try {
       await navigator.clipboard.writeText(url);
+      trackPortfolioEvent({ name: "anchor_copy", id, context });
       setCopied(true);
       clearTimeout(reset.current);
       reset.current = setTimeout(() => setCopied(false), 1600);
@@ -33,6 +40,7 @@ export function SectionPermalink({
   return (
     <a
       href={`#${id}`}
+      data-analytics-ignore-link=""
       aria-label={action}
       title={copied ? "Link copied" : action}
       className={cn(

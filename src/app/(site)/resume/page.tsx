@@ -7,14 +7,14 @@ import { PageFrame } from "@/components/site/page-frame";
 import { PageSection } from "@/components/site/page-section";
 import { RelatedPages } from "@/components/site/related-pages";
 import { Button } from "@/components/ui/button";
+import { generateStaticPageMetadata } from "@/config/metadata";
 import { anchors } from "@/data/registry/anchors";
-import { identityPageTitle } from "@/data/registry/identity";
 import { pageRegistry } from "@/data/registry/pages";
 import { resumeData, resumeProjectSlugs } from "@/data/registry/resume-data";
 import { getAllWorkProjects } from "@/data/registry/work";
 
 const page = pageRegistry.resume;
-export const metadata: Metadata = { title: identityPageTitle(page.nav.label) };
+export const metadata: Metadata = generateStaticPageMetadata("/resume");
 
 export default function ResumePage() {
   return (

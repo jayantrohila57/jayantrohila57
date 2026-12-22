@@ -11,6 +11,7 @@ import {
   PopoverPopup,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { trackPortfolioEvent } from "@/lib/analytics/events";
 
 export function SiteThemeProvider({ children }: { children: ReactNode }) {
   return (
@@ -66,7 +67,13 @@ const modes = [
 
 const noop = () => () => {};
 
-export function ThemePicker({ label = "Appearance" }: { label?: string } = {}) {
+export function ThemePicker({
+  label = "Appearance",
+  analyticsContext = "header",
+}: {
+  label?: string;
+  analyticsContext?: "header" | "footer";
+} = {}) {
   const { theme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(
     noop,
@@ -94,7 +101,15 @@ export function ThemePicker({ label = "Appearance" }: { label?: string } = {}) {
             className="flex min-h-9 w-full items-center gap-2 rounded-md px-2 text-left text-sm hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:min-h-11"
             key={id}
             aria-pressed={activeMode === id}
-            onClick={() => setTheme(id)}
+            onClick={() => {
+              if (activeMode !== id)
+                trackPortfolioEvent({
+                  name: "theme_change",
+                  mode: id,
+                  context: analyticsContext,
+                });
+              setTheme(id);
+            }}
           >
             <Icon aria-hidden className="size-4" />
             {label}

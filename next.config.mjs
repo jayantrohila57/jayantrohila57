@@ -1,4 +1,5 @@
 import { createMDX } from "fumadocs-mdx/next";
+import { isIndexingEnabled } from "./src/lib/seo/indexing.mjs";
 
 /** @type {import('next').NextConfig} */
 const securityHeaders = [
@@ -17,11 +18,11 @@ const securityHeaders = [
       "form-action 'self'",
       "frame-ancestors 'none'",
       "object-src 'none'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com",
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https:",
       "font-src 'self' data: https://fonts.gstatic.com",
-      "connect-src 'self'",
+      "connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://va.vercel-scripts.com",
     ].join("; "),
   },
 ];
@@ -31,14 +32,29 @@ const config = {
   productionBrowserSourceMaps: false,
   poweredByHeader: false,
   async headers() {
+    const noindex = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
     return [
-      {
-        source: "/:path*",
-        headers: [
-          ...securityHeaders,
-          { key: "X-Robots-Tag", value: "noindex, nofollow" },
-        ],
-      },
+      { source: "/:path*", headers: securityHeaders },
+      ...(isIndexingEnabled()
+        ? [
+            // A production deployment URL or an accidental alias is not canonical.
+            {
+              source: "/:path*",
+              missing: [{ type: "host", value: "jayantrohila\\.com" }],
+              headers: noindex,
+            },
+            ...[
+              "/mira-lab/:path*",
+              "/subscriptions/:path*",
+              "/api/:path*",
+              "/resume.pdf",
+              "/sw.js",
+            ].map((source) => ({
+              source,
+              headers: noindex,
+            })),
+          ]
+        : [{ source: "/:path*", headers: noindex }]),
     ];
   },
   async redirects() {

@@ -5,7 +5,7 @@ import { LinkHoverCard } from "@/components/site/link-hover-card";
 import { PageFrame } from "@/components/site/page-frame";
 import { PageSection } from "@/components/site/page-section";
 import { Button } from "@/components/ui/button";
-import { identityPageTitle } from "@/data/registry/identity";
+import { generateStaticPageMetadata } from "@/config/metadata";
 import { legalPages } from "@/data/registry/legal";
 import { emailNav } from "@/data/registry/navigation";
 import {
@@ -15,10 +15,7 @@ import {
 } from "@/lib/newsletter/store";
 
 const page = legalPages.subscriptions;
-export const metadata: Metadata = {
-  title: identityPageTitle(page.nav.label),
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = generateStaticPageMetadata("/subscriptions");
 
 async function unsubscribe() {
   "use server";

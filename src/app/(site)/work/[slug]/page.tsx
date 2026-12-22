@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BrandMark } from "@/components/site/brand-mark";
 import { IndexLinks } from "@/components/site/index-links";
+import { JsonLd } from "@/components/site/json-ld";
 import { PageFrame } from "@/components/site/page-frame";
 import { PageSection } from "@/components/site/page-section";
 import { ProjectArchitecture } from "@/components/site/project-architecture";
@@ -9,10 +10,10 @@ import {
   ProjectPreview,
   RepositoryActions,
 } from "@/components/site/project-list";
+import { generateProjectPageMetadata } from "@/config/metadata";
 import { anchors, technologyAnchor } from "@/data/registry/anchors";
 import { brandForTechnology } from "@/data/registry/brands";
 import { getProjectContributions } from "@/data/registry/contribution-data";
-import { identityPageTitle } from "@/data/registry/identity";
 import { publicDirectory } from "@/data/registry/navigation-registry";
 import { pageRegistry } from "@/data/registry/pages";
 import { getProjectPreview } from "@/data/registry/project-media";
@@ -22,8 +23,11 @@ import {
   repositorySnapshotDate,
 } from "@/data/registry/repository-data";
 import { getAllWorkProjects, getWorkProject } from "@/data/registry/work";
+import { projectWebPageStructuredData } from "@/lib/structured-data";
 
 type Props = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return getAllWorkProjects().map(({ slug }) => ({ slug }));
@@ -31,7 +35,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = getWorkProject((await params).slug);
-  return project ? { title: identityPageTitle(project.title) } : {};
+  if (!project) notFound();
+  return generateProjectPageMetadata(project);
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -76,6 +81,7 @@ export default async function ProjectPage({ params }: Props) {
       title={project.title}
       description={project.summary}
     >
+      <JsonLd data={projectWebPageStructuredData(project)} />
       <PageSection
         id={anchors.projectFacts}
         title={pageRegistry.project.factsLabel}

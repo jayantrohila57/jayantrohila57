@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/site/legal-page";
-import { identityPageTitle } from "@/data/registry/identity";
-import { termsNav } from "@/data/registry/legal";
-export const metadata: Metadata = { title: identityPageTitle(termsNav.label) };
+import { generateStaticPageMetadata } from "@/config/metadata";
+export const metadata: Metadata = generateStaticPageMetadata("/terms");
 export default function TermsPage() {
   return <LegalPage kind="terms" />;
 }

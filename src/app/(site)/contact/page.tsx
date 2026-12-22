@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { IndexLinks } from "@/components/site/index-links";
 import { PageFrame } from "@/components/site/page-frame";
 import { PageSection } from "@/components/site/page-section";
+import { generateStaticPageMetadata } from "@/config/metadata";
 import { anchors } from "@/data/registry/anchors";
-import { identityPageTitle } from "@/data/registry/identity";
 import {
   contactLinks,
   supportLinks,
@@ -11,7 +11,7 @@ import {
 import { pageRegistry } from "@/data/registry/pages";
 
 const page = pageRegistry.contact;
-export const metadata: Metadata = { title: identityPageTitle(page.nav.label) };
+export const metadata: Metadata = generateStaticPageMetadata("/contact");
 
 export default function ContactPage() {
   return (

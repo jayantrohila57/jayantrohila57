@@ -9,6 +9,7 @@ import {
 } from "@/components/site/page-section-styles";
 import { SectionPermalink } from "@/components/site/section-permalink";
 import { AccordionPrimitive } from "@/components/ui/accordion";
+import { trackPortfolioEvent } from "@/lib/analytics/events";
 import { cn } from "@/lib/utils";
 
 export function SectionAccordion({
@@ -51,7 +52,20 @@ export function SectionAccordion({
     <AccordionPrimitive.Root
       multiple
       value={open}
-      onValueChange={setOpen}
+      onValueChange={(next) => {
+        for (const id of sectionIds) {
+          const wasOpen = open.includes(id);
+          const isOpen = next.includes(id);
+          if (wasOpen !== isOpen)
+            trackPortfolioEvent({
+              name: "section_toggle",
+              id,
+              action: isOpen ? "expand" : "collapse",
+              context: variant === "footer" ? "footer" : "content",
+            });
+        }
+        setOpen(next);
+      }}
       className={cn(
         variant === "footer"
           ? "space-y-2"

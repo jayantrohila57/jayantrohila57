@@ -26,7 +26,7 @@ export function getBackHref(crumbs: BreadcrumbCrumb[]): string {
 }
 
 export function breadcrumbListStructuredData(crumbs: BreadcrumbCrumb[]) {
-  return JSON.stringify({
+  return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: crumbs.map((crumb, index) => ({
@@ -37,7 +37,7 @@ export function breadcrumbListStructuredData(crumbs: BreadcrumbCrumb[]) {
         ? getAbsoluteUrl(crumb.href === "/" ? "" : crumb.href)
         : undefined,
     })),
-  });
+  };
 }
 
 export function allWorkSlugsHaveProjects() {

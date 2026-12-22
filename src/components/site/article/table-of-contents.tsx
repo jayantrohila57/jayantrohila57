@@ -2,6 +2,7 @@
 
 import { AnchorProvider, TOCItem, type TOCItemType } from "fumadocs-core/toc";
 import { ChevronDown, ListTree } from "lucide-react";
+import { trackPortfolioEvent } from "@/lib/analytics/events";
 import { cn } from "@/lib/utils";
 
 export function ArticleTOC({
@@ -14,7 +15,11 @@ export function ArticleTOC({
   if (!toc.length) return null;
   const list = (
     <AnchorProvider toc={toc} single>
-      <nav aria-label="On this page" className="min-w-0">
+      <nav
+        aria-label="On this page"
+        data-analytics-context="toc"
+        className="min-w-0"
+      >
         <ul className="border-s border-border">
           {toc.map((item) => (
             <li key={item.url}>
@@ -36,7 +41,18 @@ export function ArticleTOC({
     </AnchorProvider>
   );
   return mobile ? (
-    <details className="group rounded-lg border border-border lg:hidden">
+    <details
+      id="article-toc"
+      className="group rounded-lg border border-border lg:hidden"
+      onToggle={(event) =>
+        trackPortfolioEvent({
+          name: "section_toggle",
+          id: "article-toc",
+          action: event.currentTarget.open ? "expand" : "collapse",
+          context: "toc",
+        })
+      }
+    >
       <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 p-3 text-sm font-medium [&::-webkit-details-marker]:hidden">
         <ListTree aria-hidden="true" className="size-4" />
         On this page

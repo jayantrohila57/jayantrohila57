@@ -9,6 +9,7 @@ export type WritingPostMeta = {
   slug: string;
   title: string;
   publishedAt: string;
+  updatedAt?: string;
   summary: string;
   tags: string[];
   category: string;
@@ -37,6 +38,7 @@ export function getWritingPosts(): WritingPostMeta[] {
         slug,
         title: doc.title,
         publishedAt: doc.date,
+        updatedAt: doc.updated,
         summary: doc.summary,
         tags: doc.tags ?? [],
         category: doc.category,

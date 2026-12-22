@@ -10,9 +10,9 @@ import {
 } from "@/components/site/section-accordion";
 import { SectionHeading } from "@/components/site/section-heading";
 import { Timeline, TimelineItem } from "@/components/site/timeline";
+import { generateStaticPageMetadata } from "@/config/metadata";
 import { anchors, institutionAnchor } from "@/data/registry/anchors";
 import { educationRecords } from "@/data/registry/education-data";
-import { identityPageTitle } from "@/data/registry/identity";
 import { pageRegistry } from "@/data/registry/pages";
 
 const page = pageRegistry.education;
@@ -21,7 +21,7 @@ const certificates = educationRecords.filter(
   (item) => item.kind === "certification",
 );
 
-export const metadata: Metadata = { title: identityPageTitle(page.nav.label) };
+export const metadata: Metadata = generateStaticPageMetadata("/education");
 
 export default function EducationPage() {
   return (

@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { DirectoryLinks } from "@/components/site/directory-links";
 import { PageFrame } from "@/components/site/page-frame";
-import { identityPageTitle } from "@/data/registry/identity";
+import { generateStaticPageMetadata } from "@/config/metadata";
 import { directoryLinkCategories } from "@/data/registry/link-categories";
 import { publicDirectory } from "@/data/registry/navigation-registry";
 import { pageRegistry } from "@/data/registry/pages";
 
 const page = pageRegistry.elsewhere;
-export const metadata: Metadata = { title: identityPageTitle(page.nav.label) };
+export const metadata: Metadata = generateStaticPageMetadata("/elsewhere");
 
 export default function ElsewherePage() {
   return (

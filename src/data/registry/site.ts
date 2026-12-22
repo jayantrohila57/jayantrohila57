@@ -66,7 +66,6 @@ export const siteConfig = {
       "noida",
     ],
     locale: "en_IN",
-    robots: "index" as const,
   },
 
   theme: {
@@ -93,14 +92,18 @@ export const siteConfig = {
 export const baseViewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 5,
-  userScalable: true,
-  themeColor: siteConfig.theme.background,
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    {
+      media: "(prefers-color-scheme: dark)",
+      color: siteConfig.theme.background,
+    },
+  ],
+  colorScheme: "light dark",
   viewportFit: "cover",
   interactiveWidget: "resizes-content",
 };
 
 export function getAbsoluteUrl(path = "") {
-  return `${siteConfig.siteUrl}${path}`;
+  return new URL(path || "/", siteConfig.siteUrl).href;
 }

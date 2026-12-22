@@ -108,6 +108,14 @@ export const legalPages = {
         ],
       },
       {
+        id: "analytics",
+        title: "Optional analytics",
+        body: [
+          "If you choose Allow analytics, Google Analytics (including Google Tag Manager where configured) and optionally Vercel Web Analytics may receive page visits, basic device and browser information, referring site, and limited interactions including navigation and link selections, site-search opening and the selected public result, résumé downloads, contact-link type, newsletter signup success, theme selection, section expansion/collapse, section-link copies and coarse scroll milestones. Link targets are restricted to this website’s known public pages and section identifiers or listed public external website paths. The website does not send newsletter email addresses, phone numbers, contact-link values, search terms, typed text, URL query strings, or other form values as analytics event parameters.",
+          "Analytics and advertising storage are denied by default. Google tags are not loaded before analytics consent; advertising and personalized advertising are not enabled. Change your preference any time using Cookie settings in the footer. Withdrawal stops future measurement on this site and removes accessible Google Analytics cookies; it does not automatically erase previously collected data.",
+        ],
+      },
+      {
         id: "third-party",
         title: "Hosting & external links",
         body: [

@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { IndexLinks } from "@/components/site/index-links";
+import { JsonLd } from "@/components/site/json-ld";
 import { PageFrame } from "@/components/site/page-frame";
 import { PageSection } from "@/components/site/page-section";
+import { generateStaticPageMetadata } from "@/config/metadata";
 import { anchors } from "@/data/registry/anchors";
-import { identityPageTitle } from "@/data/registry/identity";
 import { pageRegistry } from "@/data/registry/pages";
+import { profilePageStructuredData } from "@/lib/structured-data";
 
 const page = pageRegistry.about;
-export const metadata: Metadata = { title: identityPageTitle(page.nav.label) };
+export const metadata: Metadata = generateStaticPageMetadata("/about");
 
 export default function AboutPage() {
   return (
@@ -18,6 +20,7 @@ export default function AboutPage() {
       description={page.description}
       illustration={page.illustration}
     >
+      <JsonLd data={profilePageStructuredData()} />
       <PageSection id={anchors.aboutStrengths} title={page.strengthsLabel}>
         <ul className="max-w-3xl list-disc space-y-2 ps-5 text-sm leading-relaxed text-muted-foreground">
           {page.strengths.map((strength) => (

@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from "react";
+import { JsonLd } from "@/components/site/json-ld";
 import { LinkHoverCard } from "@/components/site/link-hover-card";
 import {
   PageIllustration,
@@ -15,7 +16,10 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { anchors } from "@/data/registry/anchors";
-import { getBreadcrumbs } from "@/lib/breadcrumbs";
+import {
+  breadcrumbListStructuredData,
+  getBreadcrumbs,
+} from "@/lib/breadcrumbs";
 import { cn } from "@/lib/utils";
 
 export function PageFrame({
@@ -42,7 +46,10 @@ export function PageFrame({
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pt-6 pb-12 sm:px-6 sm:pt-8 sm:pb-20 lg:px-8">
-      <Breadcrumb>
+      {crumbs.length >= 2 && (
+        <JsonLd data={breadcrumbListStructuredData(crumbs)} />
+      )}
+      <Breadcrumb data-analytics-context="breadcrumb">
         <BreadcrumbList className="min-w-0 gap-2">
           {crumbs.map((crumb, i) => (
             <Fragment key={crumb.href ?? crumb.label}>

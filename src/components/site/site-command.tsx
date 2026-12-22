@@ -38,6 +38,7 @@ import { brandForHref } from "@/data/registry/brands";
 import { searchSite, searchSummary } from "@/data/registry/search";
 import type { SearchEntry } from "@/data/registry/search-index";
 import { searchZones, zoneForSearchEntry } from "@/data/registry/search-zones";
+import { trackPortfolioEvent } from "@/lib/analytics/events";
 
 const icons = { pages: LayoutGrid, work: FolderCode, profiles: Globe };
 type ResultGroup = (typeof searchZones)[number] & {
@@ -120,7 +121,12 @@ export function SiteCommand({ items }: { items: readonly SearchEntry[] }) {
     return () => window.removeEventListener("keydown", handleKey);
   }, []);
 
+  useEffect(() => {
+    if (open) trackPortfolioEvent({ name: "search_open" });
+  }, [open]);
+
   function visit(item: SearchEntry) {
+    trackPortfolioEvent({ name: "search_result_select", href: item.href });
     setOpen(false);
     if (
       item.kind === "external" ||

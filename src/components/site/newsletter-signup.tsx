@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { anchors } from "@/data/registry/anchors";
 import { privacyNav, subscriptionsNav } from "@/data/registry/legal";
 import { newsletterCopy as copy } from "@/data/registry/pages";
+import { trackPortfolioEvent } from "@/lib/analytics/events";
 
 export function NewsletterSignup() {
   const [status, setStatus] = useState<
@@ -37,6 +38,7 @@ export function NewsletterSignup() {
         setMessage(response.status === 400 ? copy.invalidEmail : copy.error);
         return;
       }
+      trackPortfolioEvent({ name: "newsletter_signup" });
       form.reset();
       setStatus("success");
       setMessage(copy.success);

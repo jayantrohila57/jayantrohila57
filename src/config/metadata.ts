@@ -1,153 +1,167 @@
 import type { Metadata } from "next";
+import { publicIdentity } from "@/data/registry/identity";
+import { type StaticPagePath, staticPageSeo } from "@/data/registry/page-seo";
+import type { PortfolioProject } from "@/data/registry/portfolio-types";
 import { getAbsoluteUrl, siteConfig } from "@/data/registry/site";
-import { getGoogleSiteVerification } from "@/lib/google-site-verification";
+import type { WritingPostMeta } from "@/data/registry/writing";
+import {
+  getGoogleSiteVerification,
+  getYandexSiteVerification,
+} from "@/lib/google-site-verification";
 import { toMetaDescription } from "@/lib/meta-description";
+import { isIndexingEnabled } from "@/lib/seo/indexing.mjs";
 
-const ogImageUrl = `${siteConfig.siteUrl}/api/image?type=og`;
-const twitterImageUrl = `${siteConfig.siteUrl}/api/image?type=twitter`;
-const googleSiteVerification = getGoogleSiteVerification();
+export const socialImageSize = { width: 1200, height: 630 } as const;
+export const rootSocialImage = "/opengraph-image";
+export const feedAlternates = {
+  "application/rss+xml": getAbsoluteUrl("/rss.xml"),
+};
 
-export const baseMetadata: Metadata = {
-  title: {
-    default: siteConfig.siteTitle,
-    template: `%s · ${siteConfig.siteName}`,
-  },
-  description: siteConfig.siteDescription,
-  keywords: siteConfig.seo.keywords,
-  authors: [{ name: siteConfig.author.name }],
-  creator: siteConfig.author.name,
-  publisher: siteConfig.author.name,
-  metadataBase: new URL(siteConfig.siteUrl),
-  alternates: {
-    canonical: siteConfig.siteUrl,
-  },
-  openGraph: {
-    type: "website",
-    locale: siteConfig.seo.locale,
-    url: siteConfig.siteUrl,
-    title: siteConfig.siteTitle,
-    description: siteConfig.siteDescription,
-    siteName: siteConfig.siteName,
-    images: [
-      {
-        url: ogImageUrl,
-        width: 1280,
-        height: 720,
-        alt: `${siteConfig.siteName} — Product Engineer: React/Next.js, full-stack, AI features`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteConfig.siteTitle,
-    description: siteConfig.siteDescription,
-    images: [twitterImageUrl],
-    creator: "@jayant_rohila",
-  },
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: "black-translucent",
-    title: siteConfig.siteName,
-  },
-  formatDetection: {
-    telephone: false,
-  },
-  robots: {
-    index: siteConfig.seo.robots === "index",
+export function metadataRobots(noIndex = false): Metadata["robots"] {
+  if (noIndex || !isIndexingEnabled()) return { index: false, follow: false };
+  return {
+    index: true,
     follow: true,
     googleBot: {
-      index: siteConfig.seo.robots === "index",
+      index: true,
       follow: true,
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
     },
+  };
+}
+
+const verification = getGoogleSiteVerification();
+const yandexVerification = getYandexSiteVerification();
+
+export const baseMetadata: Metadata = {
+  metadataBase: new URL(publicIdentity.siteUrl),
+  title: {
+    default: siteConfig.siteTitle,
+    template: `%s · ${siteConfig.siteName}`,
   },
-  icons: {
-    icon: "/api/image?type=icon&size=192",
-    shortcut: "/api/image?type=icon&size=192",
-    apple: "/api/image?type=apple&size=180",
-  },
-  manifest: "/manifest.webmanifest",
-  other: {
-    "msapplication-config": "/browserconfig.xml",
-    "msapplication-TileColor": siteConfig.theme.background,
-    "theme-color": siteConfig.theme.background,
-    "mobile-web-app-capable": "yes",
-    "apple-mobile-web-app-capable": "yes",
-    "apple-mobile-web-app-status-bar-style": "black-translucent",
-    "apple-mobile-web-app-title": siteConfig.siteName,
-    "application-name": siteConfig.siteName,
-    "msapplication-starturl": "/",
-    "msapplication-TileImage": "/api/image?type=icon&size=150",
-  },
-  verification: googleSiteVerification
-    ? {
-        google: googleSiteVerification,
-      }
-    : undefined,
+  description: toMetaDescription(siteConfig.siteDescription),
+  authors: [{ name: publicIdentity.name, url: publicIdentity.siteUrl }],
+  creator: publicIdentity.name,
+  publisher: publicIdentity.name,
+  alternates: { types: feedAlternates },
+  applicationName: publicIdentity.name,
+  robots: metadataRobots(),
+  verification:
+    verification || yandexVerification
+      ? { google: verification, yandex: yandexVerification }
+      : undefined,
+  formatDetection: { telephone: false },
   category: "technology",
-  classification: "portfolio",
-  referrer: "origin-when-cross-origin",
+  manifest: "/manifest.webmanifest",
+  openGraph: {
+    type: "website",
+    siteName: publicIdentity.name,
+    locale: siteConfig.seo.locale,
+    title: siteConfig.siteTitle,
+    description: toMetaDescription(siteConfig.siteDescription),
+    images: [
+      { url: rootSocialImage, ...socialImageSize, alt: siteConfig.siteTitle },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    creator: "@jayant_rohila",
+    title: siteConfig.siteTitle,
+    description: toMetaDescription(siteConfig.siteDescription),
+    images: [{ url: rootSocialImage, alt: siteConfig.siteTitle }],
+  },
 };
 
 export function generatePageMetadata(options: {
-  title?: string;
-  description?: string;
-  path?: string;
-  images?: string[];
-  keywords?: string[];
+  title: string;
+  description: string;
+  path: string;
+  image?: string;
   noIndex?: boolean;
-  /** Open Graph type — "article" for blog posts. */
-  ogType?: "website" | "article";
-  /** When true, do not apply the `%s · SiteName` layout template. */
-  absoluteTitle?: boolean;
+  article?: {
+    publishedAt: string;
+    updatedAt?: string;
+    tags: string[];
+    category: string;
+  };
 }): Metadata {
-  const {
-    title,
-    description,
-    path = "",
-    images,
-    keywords = [],
-    noIndex = false,
-    absoluteTitle = true,
-    ogType = "website",
-  } = options;
-
+  const { title, path, article, image = rootSocialImage } = options;
+  const description = toMetaDescription(options.description);
   const url = getAbsoluteUrl(path);
-  const pageTitle = title || siteConfig.siteTitle;
-  const pageDescription = toMetaDescription(
-    description || siteConfig.siteDescription,
-  );
-  const pageKeywords = [...siteConfig.seo.keywords, ...keywords];
-
+  const images = [{ url: image, ...socialImageSize, alt: title }];
   return {
-    title: absoluteTitle ? { absolute: pageTitle } : pageTitle,
-    description: pageDescription,
-    keywords: pageKeywords,
+    title: { absolute: title },
+    description,
+    alternates: { canonical: url, types: feedAlternates },
+    robots: metadataRobots(options.noIndex),
     openGraph: {
-      ...baseMetadata.openGraph,
-      type: ogType,
-      title: pageTitle,
-      description: pageDescription,
+      siteName: publicIdentity.name,
+      locale: siteConfig.seo.locale,
+      title,
+      description,
       url,
-      images:
-        images?.map((img) => ({
-          url: img,
-          width: 1280,
-          height: 720,
-          alt: pageTitle,
-        })) || baseMetadata.openGraph?.images,
+      images,
+      ...(article
+        ? {
+            type: "article",
+            publishedTime: article.publishedAt,
+            modifiedTime: article.updatedAt,
+            authors: [publicIdentity.siteUrl],
+            tags: article.tags,
+            section: article.category,
+          }
+        : { type: "website" }),
     },
     twitter: {
-      ...baseMetadata.twitter,
-      title: pageTitle,
-      description: pageDescription,
-      images: images || baseMetadata.twitter?.images,
+      card: "summary_large_image",
+      creator: "@jayant_rohila",
+      title,
+      description,
+      images: [{ url: image, alt: title }],
     },
-    alternates: {
-      canonical: url,
-    },
-    robots: noIndex ? { index: false, follow: false } : baseMetadata.robots,
   };
+}
+
+export function generateStaticPageMetadata(path: StaticPagePath): Metadata {
+  const entry = staticPageSeo[path];
+  return generatePageMetadata({
+    ...entry,
+    path,
+    noIndex: "noIndex" in entry ? entry.noIndex : false,
+    image:
+      path === "/" || path === "/subscriptions"
+        ? rootSocialImage
+        : `/og/page${path}`,
+  });
+}
+
+export function generateProjectPageMetadata(
+  project: PortfolioProject,
+): Metadata {
+  return generatePageMetadata({
+    title:
+      project.slug === "jayantrohila57"
+        ? "Portfolio website case study | Jayant Rohila"
+        : `${project.title} — Project case study | ${publicIdentity.name}`,
+    description: project.ogDescription ?? project.summary,
+    path: `/work/${project.slug}`,
+    image: `/og/project/${project.slug}`,
+  });
+}
+
+export function generateWritingPageMetadata(post: WritingPostMeta): Metadata {
+  return generatePageMetadata({
+    title: `${post.title} | ${publicIdentity.name}`,
+    description: post.summary,
+    path: `/writing/${post.slug}`,
+    image: `/og/writing/${post.slug}`,
+    article: {
+      publishedAt: post.publishedAt,
+      updatedAt: post.updatedAt,
+      tags: post.tags,
+      category: post.category,
+    },
+  });
 }
