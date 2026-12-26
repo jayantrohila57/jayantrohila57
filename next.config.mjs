@@ -17,11 +17,11 @@ const securityHeaders = [
       "form-action 'self'",
       "frame-ancestors 'none'",
       "object-src 'none'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https:",
       "font-src 'self' data: https://fonts.gstatic.com",
-      "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://vitals.vercel-insights.com https://va.vercel-scripts.com",
+      "connect-src 'self'",
     ].join("; "),
   },
 ];
@@ -30,36 +30,14 @@ const config = {
   reactStrictMode: true,
   productionBrowserSourceMaps: false,
   poweredByHeader: false,
-  experimental: {
-    optimizePackageImports: [
-      "lucide-react",
-      "lenis",
-      "radix-ui",
-      "@radix-ui/react-dialog",
-      "cmdk",
-    ],
-  },
   async headers() {
     return [
       {
         source: "/:path*",
-        headers: securityHeaders,
-      },
-    ];
-  },
-  async rewrites() {
-    return [
-      {
-        source: "/favicon.ico",
-        destination: "/api/image?type=icon&size=32",
-      },
-      {
-        source: "/apple-touch-icon.png",
-        destination: "/api/image?type=apple&size=180",
-      },
-      {
-        source: "/apple-touch-icon.jpg",
-        destination: "/api/image?type=apple&size=180",
+        headers: [
+          ...securityHeaders,
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
       },
     ];
   },
