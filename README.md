@@ -30,3 +30,12 @@ If you find my work useful, consider supporting its development:
 ## License
 
 See [LICENSE](./LICENSE).
+
+
+## Project completion
+
+**MVP: 100% (4/4)** · **Overall: 80% (4/5)** — milestone-based estimate, 2026-12-28.
+
+The portfolio MVP covers profile and project content, navigation, responsive website, and live deployment at [jayantrohila.com](https://jayantrohila.com). The remaining checkpoint is ongoing portfolio content and discoverability maintenance. This is a scope-based estimate; no claim of complete personal record coverage.
+
+Milestones are equally weighted; this is an evidence-based scope snapshot, not a time estimate or certification of untested functionality.
